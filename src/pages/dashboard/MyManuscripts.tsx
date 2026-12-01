@@ -101,7 +101,7 @@ export default function MyManuscripts() {
     return titleMatch || domainMatch || statusMatch || codeMatch || subjectMatch;
   });
 
-  const handleRevisionFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleRevisionFileChange = async (e: React.ChangeEvent<HTMLInputElement>, m: Manuscript) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -110,7 +110,12 @@ export default function MyManuscripts() {
     setRevisionError('');
 
     try {
-      const uploaded = await uploadJournalFile(file, 'manuscripts');
+      const revisionFolder = m.editorial_decision === 'major_revision' ? 'major-revision' : 'minor-revision';
+      const uploaded = await uploadJournalFile(file, {
+        folder: revisionFolder,
+        trackingCode: getManuscriptDisplayCode(m),
+        version: (m.version || 1) + 1,
+      });
       setRevisionFileUrl(uploaded.publicUrl);
       toast.success('Revision file uploaded successfully.');
     } catch (err: any) {
@@ -168,7 +173,7 @@ export default function MyManuscripts() {
     }
   };
 
-  const handleFinalWordChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFinalWordChange = async (e: React.ChangeEvent<HTMLInputElement>, m: Manuscript) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const lower = file.name.toLowerCase();
@@ -183,7 +188,12 @@ export default function MyManuscripts() {
     setUploadingFinalWord(true);
     setFinalError('');
     try {
-      const uploaded = await uploadJournalFile(file, 'manuscripts/final');
+      const uploaded = await uploadJournalFile(file, {
+        folder: 'accepted',
+        trackingCode: `${getManuscriptDisplayCode(m)}/final`,
+        version: (m.version || 1) + 1,
+        tag: 'word',
+      });
       setFinalWordUrl(uploaded.publicUrl);
       toast.success('Formatted Word file uploaded.');
     } catch (err: any) {
@@ -196,7 +206,7 @@ export default function MyManuscripts() {
     }
   };
 
-  const handleFinalPdfChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFinalPdfChange = async (e: React.ChangeEvent<HTMLInputElement>, m: Manuscript) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const lower = file.name.toLowerCase();
@@ -211,7 +221,12 @@ export default function MyManuscripts() {
     setUploadingFinalPdf(true);
     setFinalError('');
     try {
-      const uploaded = await uploadJournalFile(file, 'manuscripts/final');
+      const uploaded = await uploadJournalFile(file, {
+        folder: 'accepted',
+        trackingCode: `${getManuscriptDisplayCode(m)}/final`,
+        version: (m.version || 1) + 1,
+        tag: 'pdf',
+      });
       setFinalPdfUrl(uploaded.publicUrl);
       toast.success('Formatted PDF file uploaded.');
     } catch (err: any) {
@@ -477,7 +492,7 @@ export default function MyManuscripts() {
                           ) : (
                             <>
                               <p className="text-xs text-[#667082] mb-2">Select your updated manuscript file</p>
-                              <input type="file" accept=".pdf,.doc,.docx" onChange={(e) => handleRevisionFileChange(e)} id={`revision-file-${m.id}`} className="hidden" />
+                              <input type="file" accept=".pdf,.doc,.docx" onChange={(e) => handleRevisionFileChange(e, m)} id={`revision-file-${m.id}`} className="hidden" />
                               <label htmlFor={`revision-file-${m.id}`} className="inline-block px-3 py-1.5 bg-[#f1f0ec] text-xs font-bold text-[#102342] rounded-none cursor-pointer hover:bg-[#eeece7]">
                                 Choose File
                               </label>
@@ -571,7 +586,7 @@ export default function MyManuscripts() {
                                   type="file"
                                   accept=".doc,.docx"
                                   id={`final-word-${m.id}`}
-                                  onChange={handleFinalWordChange}
+                                  onChange={(e) => handleFinalWordChange(e, m)}
                                   className="hidden"
                                 />
                                 <label
@@ -608,7 +623,7 @@ export default function MyManuscripts() {
                                   type="file"
                                   accept=".pdf"
                                   id={`final-pdf-${m.id}`}
-                                  onChange={handleFinalPdfChange}
+                                  onChange={(e) => handleFinalPdfChange(e, m)}
                                   className="hidden"
                                 />
                                 <label

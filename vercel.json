@@ -16,6 +16,7 @@
     { "src": "/api/oai", "dest": "/api/oai.ts" },
     { "src": "/api/send-email", "dest": "/api/send-email.ts" },
     { "src": "/api/r2-presign", "dest": "/api/r2-presign.ts" },
+    { "src": "/api/r2-categorize", "dest": "/api/r2-categorize.ts" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]

@@ -3,13 +3,28 @@ import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
 const ALLOWED_FOLDERS = new Set([
-  'manuscripts',
-  'manuscripts/final',
+  'submitted',
+  'submitted/_staging',
+  'minor-revision',
+  'major-revision',
+  'accepted',
+  'rejected',
+  'published',
   'plagiarism-reports',
   'recruitment-cvs',
+  'manuscripts',
+  'manuscripts/final',
 ]);
 
 const ALLOWED_EXTENSIONS = new Set(['.pdf', '.doc', '.docx']);
+
+function sanitizePathSegment(value: string, maxLen = 80): string {
+  return value
+    .replace(/[^a-zA-Z0-9._-]/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^[_.-]+|[_.-]+$/g, '')
+    .slice(0, maxLen);
+}
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader('Access-Control-Allow-Credentials', 'true');
@@ -41,12 +56,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
 
-  const { fileName, contentType, folder } = req.body || {};
+  const { fileName, contentType, folder, trackingCode, version, tag } = req.body || {};
   if (!fileName || typeof fileName !== 'string') {
     return res.status(400).json({ error: 'Missing required field: fileName' });
   }
 
-  const safeFolder = typeof folder === 'string' && ALLOWED_FOLDERS.has(folder) ? folder : 'manuscripts';
+  const safeFolder = typeof folder === 'string' && ALLOWED_FOLDERS.has(folder) ? folder : 'submitted';
   const extMatch = fileName.toLowerCase().match(/\.[a-z0-9]+$/);
   const ext = extMatch ? extMatch[0] : '';
   if (!ALLOWED_EXTENSIONS.has(ext)) {
@@ -57,7 +72,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     .replace(/[^a-zA-Z0-9._-]/g, '_')
     .replace(/_+/g, '_')
     .slice(0, 120);
-  const key = `${safeFolder}/${Date.now()}-${sanitizedName}`;
+
+  const safeCode =
+    typeof trackingCode === 'string' && trackingCode.trim()
+      ? trackingCode
+          .split('/')
+          .map((seg) => sanitizePathSegment(seg, 60))
+          .filter(Boolean)
+          .join('/')
+      : '';
+
+  const safeVersion = Number.isFinite(Number(version)) && Number(version) > 0 ? Math.floor(Number(version)) : 1;
+  const safeTag = typeof tag === 'string' && tag.trim() ? `-${sanitizePathSegment(tag, 20)}` : '';
+  const uniqueSuffix = Math.random().toString(36).slice(2, 6);
+
+  const key = `${safeFolder}/${safeCode ? `${safeCode}/` : ''}v${safeVersion}-${Date.now()}-${uniqueSuffix}${safeTag}-${sanitizedName}`;
   const mimeType =
     typeof contentType === 'string' && contentType.trim()
       ? contentType.trim()

@@ -7,7 +7,7 @@ import { supabase } from '@/lib/supabase';
 import { sendSubmissionEmail, sendCoAuthorConsentEmail } from '@/lib/email';
 import { DOMAIN_DISCIPLINES, findSubject } from '@/data/disciplines';
 import { parsePdfManuscript } from '@/lib/pdfParser';
-import { uploadJournalFile } from '@/lib/storage';
+import { uploadJournalFile, categorizeFileInR2 } from '@/lib/storage';
 import type { Domain } from '@/types';
 
 interface Author {
@@ -261,7 +261,10 @@ export default function SubmitManuscriptPage() {
     setError('');
 
     try {
-      const uploaded = await uploadJournalFile(file, 'manuscripts');
+      const uploaded = await uploadJournalFile(file, {
+        folder: 'submitted/_staging',
+        version: 1,
+      });
       setFileUrl(uploaded.publicUrl);
       toast.success('Manuscript file uploaded successfully.');
 
@@ -312,7 +315,10 @@ export default function SubmitManuscriptPage() {
     setError('');
 
     try {
-      const uploaded = await uploadJournalFile(file, 'plagiarism-reports');
+      const uploaded = await uploadJournalFile(file, {
+        folder: 'plagiarism-reports',
+        version: 1,
+      });
       setPlagiarismFileUrl(uploaded.publicUrl);
       toast.success('Plagiarism report uploaded successfully.');
     } catch (err: any) {
@@ -357,6 +363,36 @@ export default function SubmitManuscriptPage() {
     }
     const trackingCode = `${prefix}-${String(seq).padStart(2, '0')}`;
 
+    // Organize uploaded manuscript & plagiarism report under submitted/<trackingCode>/ without overwriting
+    let finalFileUrl = fileUrl;
+    if (fileUrl) {
+      const categorizedMs = await categorizeFileInR2({
+        sourceUrl: fileUrl,
+        category: 'submitted',
+        trackingCode,
+        version: 1,
+        fileName,
+        deleteStagingSource: true,
+      });
+      if (categorizedMs?.publicUrl) {
+        finalFileUrl = categorizedMs.publicUrl;
+      }
+    }
+
+    let finalPlagiarismUrl = plagiarismFileUrl;
+    if (plagiarismFileUrl) {
+      const categorizedPlag = await categorizeFileInR2({
+        sourceUrl: plagiarismFileUrl,
+        category: 'plagiarism-reports',
+        trackingCode,
+        version: 1,
+        fileName: plagiarismFileName,
+      });
+      if (categorizedPlag?.publicUrl) {
+        finalPlagiarismUrl = categorizedPlag.publicUrl;
+      }
+    }
+
     const insertPayload: any = {
       submitter_id: profile.id,
       title,
@@ -365,9 +401,9 @@ export default function SubmitManuscriptPage() {
       reference_text: references,
       domain_id: domainId || null,
       status: 'submitted',
-      file_url: fileUrl,
+      file_url: finalFileUrl,
       file_name: fileName,
-      plagiarism_report_url: plagiarismFileUrl,
+      plagiarism_report_url: finalPlagiarismUrl,
       plagiarism_report_name: plagiarismFileName,
       conflict_of_interest: conflictOfInterest,
       funding_received: fundingReceived,
@@ -407,7 +443,7 @@ export default function SubmitManuscriptPage() {
       await supabase.from('manuscript_versions').insert({
         manuscript_id: data.id,
         version: 1,
-        file_url: fileUrl,
+        file_url: finalFileUrl,
         file_name: fileName,
       });
       for (let i = 0; i < authors.length; i++) {

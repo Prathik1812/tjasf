@@ -7,6 +7,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/components/Toast';
 import { sendDecisionEmail, sendEditorAssignmentEmail, sendReviewReminderEmail, sendReviewerInvitation } from '@/lib/email';
 import { getManuscriptDisplayCode } from '@/data/disciplines';
+import { categorizeFileInR2, type R2Category } from '@/lib/storage';
 import type { Manuscript, Profile, Review, ManuscriptStatus, ReviewStatus, ReviewDecision, Domain } from '@/types';
 
 const DECISION_LABELS: Record<ReviewDecision, string> = {
@@ -244,6 +245,47 @@ export default function ManuscriptEditorPage() {
     }
   };
 
+  const mirrorManuscriptStatusToR2 = async (ms: Manuscript, category: R2Category) => {
+    const code = getManuscriptDisplayCode(ms);
+    const ver = ms.version || 1;
+    const fallbackPdf = fileVersions.find((v) => v.file_name.startsWith('[FINAL PDF]'));
+    const fallbackWord = fileVersions.find((v) => v.file_name.startsWith('[FINAL WORD]'));
+
+    const activeFileUrl =
+      category === 'published'
+        ? ms.final_pdf_url || fallbackPdf?.file_url || ms.file_url
+        : ms.file_url;
+    const activeFileName =
+      category === 'published'
+        ? ms.final_pdf_name || (fallbackPdf ? fallbackPdf.file_name.replace(/^\[FINAL PDF\]\s*/, '') : ms.file_name)
+        : ms.file_name;
+
+    if (activeFileUrl) {
+      await categorizeFileInR2({
+        sourceUrl: activeFileUrl,
+        category,
+        trackingCode: code,
+        version: ver,
+        fileName: activeFileName || 'manuscript.pdf',
+      });
+    }
+
+    if (category === 'published') {
+      const wordUrl = ms.final_word_url || fallbackWord?.file_url;
+      const wordName = ms.final_word_name || (fallbackWord ? fallbackWord.file_name.replace(/^\[FINAL WORD\]\s*/, '') : '');
+      if (wordUrl) {
+        await categorizeFileInR2({
+          sourceUrl: wordUrl,
+          category: 'published',
+          trackingCode: code,
+          version: ver,
+          fileName: wordName || 'manuscript.docx',
+          tag: 'word',
+        });
+      }
+    }
+  };
+
   const updateStatus = async (status: ManuscriptStatus) => {
     if (!manuscript) return;
     setUpdating(true);
@@ -251,7 +293,14 @@ export default function ManuscriptEditorPage() {
     const updatedMs = { ...manuscript, status };
     setManuscript(updatedMs);
 
-    if (status === 'published') {
+    if (status === 'accepted') {
+      await mirrorManuscriptStatusToR2(updatedMs, 'accepted');
+    } else if (status === 'rejected') {
+      await mirrorManuscriptStatusToR2(updatedMs, 'rejected');
+    } else if (status === 'revision_requested') {
+      await mirrorManuscriptStatusToR2(updatedMs, 'minor-revision');
+    } else if (status === 'published') {
+      await mirrorManuscriptStatusToR2(updatedMs, 'published');
       await syncPublishedArticleRecord(updatedMs);
     }
 
@@ -323,13 +372,22 @@ export default function ManuscriptEditorPage() {
       return;
     }
 
-    setManuscript({
+    const updatedMs: Manuscript = {
       ...manuscript,
       status: targetStatus,
       editorial_decision: choice,
       decision_notes: decisionNotes,
       decision_at: nowIso,
-    });
+    };
+    setManuscript(updatedMs);
+
+    const decisionToR2Category: Record<ReviewDecision, R2Category> = {
+      accept: 'accepted',
+      minor_revision: 'minor-revision',
+      major_revision: 'major-revision',
+      reject: 'rejected',
+    };
+    await mirrorManuscriptStatusToR2(updatedMs, decisionToR2Category[choice]);
 
     const defaultFeedbackMap: Record<ReviewDecision, string> = {
       accept:
