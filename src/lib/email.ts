@@ -114,26 +114,57 @@ export async function sendReviewerInvitation(reviewerName: string, reviewerEmail
 
 // Decision alert
 export async function sendDecisionEmail(authorName: string, authorEmail: string, manuscriptTitle: string, manuscriptId: string, decision: string, comments: string) {
-  const isRevision = decision === 'revision_requested';
+  const normalized = decision.toLowerCase();
+  const isAccepted = ['accept', 'accepted', 'published'].includes(normalized);
+  const isRevision = ['minor_revision', 'major_revision', 'revision_requested'].includes(normalized);
+  const decisionLabel =
+    normalized === 'accept' || normalized === 'accepted'
+      ? 'ACCEPTED'
+      : normalized === 'minor_revision'
+        ? 'MINOR REVISION REQUESTED'
+        : normalized === 'major_revision'
+          ? 'MAJOR REVISION REQUESTED'
+          : normalized === 'revision_requested'
+            ? 'REVISION REQUESTED'
+            : normalized === 'reject' || normalized === 'rejected'
+              ? 'REJECTED'
+              : decision.replace(/_/g, ' ').toUpperCase();
+
+  const decisionColor = isAccepted ? '#15803d' : isRevision ? '#c2410c' : '#b91c1c';
+  const nextStepNote = isAccepted
+    ? '<p><strong>Next Step Required:</strong> Your manuscript has been accepted for publication. Please format your paper according to the official TJASF template and log into your <strong>My Manuscripts</strong> portal to submit both your <strong>final formatted Word (.doc/.docx)</strong> and <strong>final PDF (.pdf)</strong> files.</p>'
+    : isRevision
+      ? '<p>Please log into your <strong>My Manuscripts</strong> portal to review all feedback and submit your revised manuscript.</p>'
+      : '<p>Please log into your Author portal to view details.</p>';
+
   const fallbackHtml = `
     <div style="font-family: sans-serif; line-height: 1.6; color: #27334a; max-width: 600px; margin: 0 auto; border: 1px solid #e6e5e0; padding: 24px; border-radius: 8px;">
       <h2 style="color: #102342; border-bottom: 2px solid #eb5526; padding-bottom: 8px;">Editorial Decision Notification</h2>
       <p>Dear ${authorName},</p>
       <p>A decision has been reached regarding your manuscript <strong>"${manuscriptTitle}"</strong> (${manuscriptId}) submitted to <strong>The Journal of Advanced Scientific Frontiers (TJASF)</strong>.</p>
       <div style="background-color: #fbfaf8; border: 1px solid #e6e5e0; padding: 16px; margin: 16px 0; border-radius: 6px;">
-        <p style="margin: 0;"><strong>Decision:</strong> <span style="text-transform: uppercase; font-weight: bold; color: ${decision.toLowerCase() === 'accepted' || decision.toLowerCase() === 'published' ? 'green' : 'red'}">${decision.replace(/_/g, ' ')}</span></p>
+        <p style="margin: 0;"><strong>Decision:</strong> <span style="text-transform: uppercase; font-weight: bold; color: ${decisionColor}">${decisionLabel}</span></p>
       </div>
       ${comments ? `
         <div style="margin: 16px 0;">
-          <strong>Comments / Feedback:</strong>
-          <pre style="white-space: pre-wrap; font-family: sans-serif; margin-top: 8px;">${comments}</pre>
+          <strong>Editorial &amp; Reviewer Comments:</strong>
+          <pre style="white-space: pre-wrap; font-family: sans-serif; margin-top: 8px; background: #fbfaf8; padding: 12px; border: 1px solid #e6e5e0;">${comments}</pre>
         </div>
       ` : ''}
-      <p>Please log into your Author portal to view details and check the next steps.</p>
+      ${nextStepNote}
       <p style="margin-top: 24px;">Kind regards,</p>
       <p><strong>TJASF Editorial Board</strong><br><a href="https://www.tjasf.com">www.tjasf.com</a></p>
     </div>
   `;
+
+  if (isAccepted || comments.trim()) {
+    return sendEmail({
+      to: authorEmail,
+      subject: `TJASF: Editorial Decision (${decisionLabel}) - ${manuscriptId}`,
+      html: fallbackHtml,
+    });
+  }
+
   const { subject, html } = await compileEmail(
     isRevision ? 'decision_revision' : 'decision_rejection',
     { '{author_name}': authorName, '{manuscript_title}': manuscriptTitle, '{manuscript_id}': manuscriptId },

@@ -1,13 +1,67 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, UserPlus, Trash2, Search, X, Star } from 'lucide-react';
+import { ArrowLeft, UserPlus, Trash2, Search, X, Star, CheckCircle2, FileText, Award, MessageSquare } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { StatusBadge } from '@/components/DashboardLayout';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/components/Toast';
 import { sendDecisionEmail, sendEditorAssignmentEmail, sendReviewReminderEmail, sendReviewerInvitation } from '@/lib/email';
 import { getManuscriptDisplayCode } from '@/data/disciplines';
-import type { Manuscript, Profile, Review, ManuscriptStatus, ReviewStatus, Domain } from '@/types';
+import type { Manuscript, Profile, Review, ManuscriptStatus, ReviewStatus, ReviewDecision, Domain } from '@/types';
+
+const DECISION_LABELS: Record<ReviewDecision, string> = {
+  accept: 'Accept',
+  minor_revision: 'Minor Revision',
+  major_revision: 'Major Revision',
+  reject: 'Rejected',
+};
+
+function computeReviewModeDecision(reviewsList: Review[]) {
+  const submittedReviews = reviewsList.filter((r) => r.status === 'submitted');
+  const counts: Record<ReviewDecision, number> = {
+    accept: 0,
+    minor_revision: 0,
+    major_revision: 0,
+    reject: 0,
+  };
+
+  let decisionCount = 0;
+  submittedReviews.forEach((r) => {
+    if (r.decision && counts[r.decision] !== undefined) {
+      counts[r.decision] += 1;
+      decisionCount += 1;
+    }
+  });
+
+  const maxCount = Math.max(counts.accept, counts.minor_revision, counts.major_revision, counts.reject);
+  const topDecisions: ReviewDecision[] = maxCount > 0
+    ? (Object.keys(counts) as ReviewDecision[]).filter((k) => counts[k] === maxCount)
+    : [];
+
+  return {
+    submittedCount: submittedReviews.length,
+    decisionCount,
+    counts,
+    maxCount,
+    topDecisions,
+  };
+}
+
+function parseStructuredReview(rawComments: string) {
+  const gradesMatch = rawComments.match(/^\[GRADES - ([^\]]+)\]\s*/);
+  if (!gradesMatch) {
+    return { grades: [] as { label: string; score: string }[], body: rawComments };
+  }
+  const grades = gradesMatch[1]
+    .split('|')
+    .map((part) => {
+      const [label, score] = part.split(':');
+      return label && score ? { label: label.trim(), score: score.trim() } : null;
+    })
+    .filter((item): item is { label: string; score: string } => Boolean(item));
+  const body = rawComments.replace(/^\[GRADES - [^\]]+\]\s*/, '').trim();
+  return { grades, body };
+}
 
 export default function ManuscriptEditorPage() {
   const { id } = useParams();
@@ -18,6 +72,7 @@ export default function ManuscriptEditorPage() {
   const [submitter, setSubmitter] = useState<Profile | null>(null);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [reviewers, setReviewers] = useState<Profile[]>([]);
+  const [reviewerProfilesMap, setReviewerProfilesMap] = useState<Record<string, Profile>>({});
   const [editors, setEditors] = useState<Profile[]>([]);
   const [domains, setDomains] = useState<Domain[]>([]);
   const [selectedReviewer, setSelectedReviewer] = useState('');
@@ -27,7 +82,9 @@ export default function ManuscriptEditorPage() {
   const [editorSearch, setEditorSearch] = useState('');
   const [reviewerSearch, setReviewerSearch] = useState('');
   const [showPdfPreview, setShowPdfPreview] = useState(false);
+  const [showFinalPdfPreview, setShowFinalPdfPreview] = useState(false);
   const [fileVersions, setFileVersions] = useState<{ id: string, version: number, file_url: string, file_name: string, created_at: string }[]>([]);
+  const [decisionNotes, setDecisionNotes] = useState('');
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
   const [showRecommendations, setShowRecommendations] = useState(false);
@@ -45,14 +102,29 @@ export default function ManuscriptEditorPage() {
       if (!id) return;
       const { data: ms } = await supabase.from('manuscripts').select('*').eq('id', id).maybeSingle();
       if (ms) {
-        setManuscript(ms as Manuscript);
-        if ((ms as Manuscript).keywords) {
-          setRefineKeywords((ms as Manuscript).keywords);
+        const typedMs = ms as Manuscript;
+        setManuscript(typedMs);
+        setDecisionNotes(typedMs.decision_notes || '');
+        if (typedMs.keywords) {
+          setRefineKeywords(typedMs.keywords);
         }
-        const { data: sub } = await supabase.from('profiles').select('*').eq('id', (ms as Manuscript).submitter_id).maybeSingle();
+        const { data: sub } = await supabase.from('profiles').select('*').eq('id', typedMs.submitter_id).maybeSingle();
         if (sub) setSubmitter(sub as Profile);
-        const { data: revs } = await supabase.from('reviews').select('*').eq('manuscript_id', id);
-        if (revs) setReviews(revs as Review[]);
+        const { data: revs } = await supabase.from('reviews').select('*').eq('manuscript_id', id).order('invited_at', { ascending: false });
+        if (revs) {
+          setReviews(revs as Review[]);
+          const revIds = Array.from(new Set((revs as Review[]).map((r) => r.reviewer_id).filter(Boolean)));
+          if (revIds.length > 0) {
+            const { data: revProfiles } = await supabase.from('profiles').select('*').in('id', revIds);
+            if (revProfiles) {
+              const map: Record<string, Profile> = {};
+              (revProfiles as Profile[]).forEach((p) => {
+                map[p.id] = p;
+              });
+              setReviewerProfilesMap(map);
+            }
+          }
+        }
         const { data: revwrs } = await supabase.from('profiles').select('*').in('role', ['reviewer', 'section_editor']);
         if (revwrs) setReviewers(revwrs as Profile[]);
         const { data: eds } = await supabase.from('profiles').select('*').in('role', ['section_editor', 'editor_in_chief', 'associate_editor', 'editorial_board_member']);
@@ -119,14 +191,16 @@ export default function ManuscriptEditorPage() {
   const updateStatus = async (status: ManuscriptStatus) => {
     if (!manuscript) return;
     setUpdating(true);
-    await supabase.from('manuscripts').update({ status }).eq('id', manuscript.id);
+    await supabase.from('manuscripts').update({ status, updated_at: new Date().toISOString() }).eq('id', manuscript.id);
     setManuscript({ ...manuscript, status });
 
-    // Send automated status update email to author (only for rejection or revision requests)
-    if (submitter && ['rejected', 'revision_requested'].includes(status)) {
+    // Send automated status update email to author for decisions
+    if (submitter && ['accepted', 'rejected', 'revision_requested'].includes(status)) {
       let decisionFeedback = '';
-      if (status === 'rejected') {
-        decisionFeedback = 'The editorial board has completed desk screening. Regrettably, the manuscript was not accepted for publication at this time.';
+      if (status === 'accepted') {
+        decisionFeedback = 'Congratulations! Your manuscript has been accepted for publication. Please format your paper using the TJASF template and submit both your final Word (.doc/.docx) and PDF (.pdf) documents.';
+      } else if (status === 'rejected') {
+        decisionFeedback = 'The editorial board has completed review. Regrettably, the manuscript was not accepted for publication at this time.';
       } else if (status === 'revision_requested') {
         decisionFeedback = 'Reviewers have requested revisions. Please log into your author portal to view comments and upload your revised file.';
       }
@@ -136,7 +210,7 @@ export default function ManuscriptEditorPage() {
           submitter.full_name,
           submitter.email || '',
           manuscript.title,
-          manuscript.tracking_code || manuscript.id.substring(0, 8).toUpperCase(),
+          getManuscriptDisplayCode(manuscript),
           status,
           decisionFeedback
         );
@@ -150,6 +224,130 @@ export default function ManuscriptEditorPage() {
     }
 
     setUpdating(false);
+  };
+
+  const applyEditorialDecision = async (choice: ReviewDecision) => {
+    if (!manuscript) return;
+    const targetStatus: ManuscriptStatus =
+      choice === 'accept'
+        ? 'accepted'
+        : choice === 'reject'
+          ? 'rejected'
+          : 'revision_requested';
+
+    setUpdating(true);
+    const nowIso = new Date().toISOString();
+    const payload: Record<string, unknown> = {
+      status: targetStatus,
+      editorial_decision: choice,
+      decision_notes: decisionNotes,
+      decision_at: nowIso,
+      updated_at: nowIso,
+    };
+
+    let { error: updErr } = await supabase.from('manuscripts').update(payload).eq('id', manuscript.id);
+    if (updErr && updErr.message?.toLowerCase().includes('column')) {
+      const fallbackRes = await supabase
+        .from('manuscripts')
+        .update({ status: targetStatus, updated_at: nowIso })
+        .eq('id', manuscript.id);
+      updErr = fallbackRes.error;
+    }
+
+    if (updErr) {
+      toast.error('Failed to update editorial decision: ' + updErr.message);
+      setUpdating(false);
+      return;
+    }
+
+    setManuscript({
+      ...manuscript,
+      status: targetStatus,
+      editorial_decision: choice,
+      decision_notes: decisionNotes,
+      decision_at: nowIso,
+    });
+
+    const defaultFeedbackMap: Record<ReviewDecision, string> = {
+      accept:
+        'Congratulations! Following peer review and editorial evaluation, your manuscript has been accepted for publication. Please format your paper according to the official TJASF template and submit BOTH your final Word (.doc/.docx) and final PDF (.pdf) documents in your My Manuscripts portal.',
+      minor_revision:
+        'Following peer review, the Associate Editor has requested Minor Revisions. Please review all reviewer feedback and upload your revised manuscript in your My Manuscripts portal.',
+      major_revision:
+        'Following peer review, the Associate Editor has requested Major Revisions. Please carefully address all reviewer concerns and upload your revised manuscript in your My Manuscripts portal.',
+      reject:
+        'Thank you for submitting your work to TJASF. Following peer review and editorial evaluation, we regret that your manuscript cannot be accepted for publication at this time.',
+    };
+
+    if (submitter && submitter.email) {
+      try {
+        const emailDecision =
+          choice === 'accept' ? 'accepted' : choice === 'reject' ? 'rejected' : choice;
+        await sendDecisionEmail(
+          submitter.full_name,
+          submitter.email,
+          manuscript.title,
+          getManuscriptDisplayCode(manuscript),
+          emailDecision,
+          decisionNotes.trim() || defaultFeedbackMap[choice]
+        );
+        toast.success(`Decision "${DECISION_LABELS[choice]}" recorded and emailed to ${submitter.email}.`);
+      } catch (err) {
+        console.error('Failed to send decision email:', err);
+        toast.info(`Decision "${DECISION_LABELS[choice]}" saved (email notification failed).`);
+      }
+    } else {
+      toast.success(`Decision "${DECISION_LABELS[choice]}" saved.`);
+    }
+
+    setUpdating(false);
+  };
+
+  const clearPendingReviewerRequests = async () => {
+    if (!manuscript) return;
+    const pendingList = reviews.filter((r) => r.status === 'pending_invitation');
+    if (pendingList.length === 0) return;
+    if (
+      !window.confirm(
+        `Clear all ${pendingList.length} pending reviewer request(s) who have not accepted yet?`
+      )
+    ) {
+      return;
+    }
+
+    setUpdating(true);
+    const { error: delErr } = await supabase
+      .from('reviews')
+      .delete()
+      .eq('manuscript_id', manuscript.id)
+      .eq('status', 'pending_invitation');
+
+    if (delErr) {
+      toast.error('Failed to clear pending requests: ' + delErr.message);
+    } else {
+      setReviews(reviews.filter((r) => r.status !== 'pending_invitation'));
+      toast.success(`Cleared ${pendingList.length} pending reviewer request(s).`);
+    }
+    setUpdating(false);
+  };
+
+  const populateNotesFromReviews = () => {
+    const submitted = reviews.filter((r) => r.status === 'submitted');
+    if (submitted.length === 0) {
+      toast.info('No submitted reviews available to copy yet.');
+      return;
+    }
+    const compiled = submitted
+      .map((r, idx) => {
+        const revProfile = reviewerProfilesMap[r.reviewer_id] || reviewers.find((p) => p.id === r.reviewer_id);
+        const label = revProfile ? `Reviewer ${idx + 1} (${revProfile.full_name})` : `Reviewer ${idx + 1}`;
+        const rec = r.decision ? DECISION_LABELS[r.decision] : 'No recommendation';
+        const { body } = parseStructuredReview(r.comments || '');
+        return `--- ${label} | Recommendation: ${rec} ---\n${body || 'No comments provided.'}`;
+      })
+      .join('\n\n');
+    setDecisionNotes(compiled);
+    toast.success('Copied all reviewer comments into decision feedback.');
   };
 
   const inviteEditor = async (editorId: string) => {
@@ -224,13 +422,17 @@ export default function ManuscriptEditorPage() {
       due_date: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
     });
 
+    if (rev) {
+      setReviewerProfilesMap((prev) => ({ ...prev, [rev.id]: rev }));
+    }
+
     if (rev && rev.email) {
       try {
         await sendReviewerInvitation(
           rev.full_name,
           rev.email,
           manuscript.title,
-          manuscript.tracking_code || manuscript.id.substring(0, 8).toUpperCase(),
+          getManuscriptDisplayCode(manuscript),
           manuscript.abstract || ''
         );
       } catch (err) {
@@ -238,7 +440,7 @@ export default function ManuscriptEditorPage() {
       }
     }
 
-    const { data: revs } = await supabase.from('reviews').select('*').eq('manuscript_id', manuscript.id);
+    const { data: revs } = await supabase.from('reviews').select('*').eq('manuscript_id', manuscript.id).order('invited_at', { ascending: false });
     if (revs) setReviews(revs as Review[]);
     toast.success(`Reviewer assigned! An invitation email has been sent to ${rev?.email || 'the reviewer'}.`);
     setSelectedReviewer('');
@@ -249,6 +451,7 @@ export default function ManuscriptEditorPage() {
     if (shortlist.length === 0 || !manuscript) return;
     setUpdating(true);
     let successCount = 0;
+    const newlyInvited: Record<string, Profile> = {};
     
     for (const revId of shortlist) {
       try {
@@ -267,11 +470,13 @@ export default function ManuscriptEditorPage() {
           due_date: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
         });
 
+        newlyInvited[reviewer.id] = reviewer;
+
         await sendReviewerInvitation(
           reviewer.full_name,
           reviewer.email || '',
           manuscript.title,
-          manuscript.id.substring(0, 8).toUpperCase(),
+          getManuscriptDisplayCode(manuscript),
           manuscript.abstract || ''
         );
         successCount++;
@@ -280,9 +485,12 @@ export default function ManuscriptEditorPage() {
       }
     }
     
+    if (Object.keys(newlyInvited).length > 0) {
+      setReviewerProfilesMap((prev) => ({ ...prev, ...newlyInvited }));
+    }
     toast.success(`Successfully sent invitations to ${successCount} shortlisted reviewers!`);
     
-    const { data: revs } = await supabase.from('reviews').select('*').eq('manuscript_id', manuscript.id);
+    const { data: revs } = await supabase.from('reviews').select('*').eq('manuscript_id', manuscript.id).order('invited_at', { ascending: false });
     if (revs) setReviews(revs as Review[]);
     
     setShortlist([]);
@@ -324,7 +532,7 @@ export default function ManuscriptEditorPage() {
   const sendReminder = async (reviewId: string) => {
     const rev = reviews.find((r) => r.id === reviewId);
     if (!rev || !manuscript) return;
-    const reviewer = reviewers.find((p) => p.id === rev.reviewer_id);
+    const reviewer = reviewerProfilesMap[rev.reviewer_id] || reviewers.find((p) => p.id === rev.reviewer_id);
     if (!reviewer) return;
 
     setUpdating(true);
@@ -333,7 +541,7 @@ export default function ManuscriptEditorPage() {
         reviewer.full_name,
         reviewer.email || '',
         manuscript.title,
-        manuscript.id.substring(0, 8).toUpperCase(),
+        getManuscriptDisplayCode(manuscript),
         rev.due_date || new Date().toISOString()
       );
       toast.success(`Reminder email sent successfully to Dr. ${reviewer.full_name}!`);
@@ -1093,19 +1301,19 @@ ${referencesXml}
   const isAuthorizedEditor = activeUser && (
     ['editor_in_chief', 'admin'].includes(activeUser.role) ||
     manuscript.editor_id === activeUser.id ||
-    editorAssignments.some((ea) => ea.editor_id === activeUser.id && ea.status === 'pending')
+    editorAssignments.some((ea) => ea.editor_id === activeUser.id && ['pending', 'accepted'].includes(ea.status))
   );
 
   if (!isAuthorizedEditor) {
     return (
-      <div className="max-w-md mx-auto mt-12 bg-white border border-[#e6e5e0] rounded-lg p-8 text-center shadow-sm">
-        <h2 className="font-semibold text-lg text-[#102342] mb-3">Assignment Claimed</h2>
+      <div className="max-w-md mx-auto mt-12 bg-white border border-[#e6e5e0] rounded-none p-8 text-center shadow-sm">
+        <h2 className="font-['Playfair_Display'] font-semibold text-lg text-[#102342] mb-3">Assignment Claimed</h2>
         <p className="text-sm text-[#667082] leading-relaxed mb-6">
           This paper has already been assigned to another editor. We will assign you another paper in the future.
         </p>
         <button
           onClick={() => navigate('/dashboard/editor')}
-          className="px-5 py-2.5 bg-[#eb5526] hover:bg-[#d7461c] text-white text-xs font-bold rounded-lg cursor-pointer transition-colors shadow-sm"
+          className="px-5 py-2.5 bg-[#eb5526] hover:bg-[#d7461c] text-white text-xs font-bold rounded-none cursor-pointer transition-colors shadow-sm"
         >
           Return to Workspace
         </button>
@@ -1113,17 +1321,43 @@ ${referencesXml}
     );
   }
 
+  const submittedReviews = reviews.filter((r) => r.status === 'submitted');
+  const pendingInvitationsCount = reviews.filter((r) => r.status === 'pending_invitation').length;
+  const acceptedInProgressCount = reviews.filter((r) => ['in_progress', 'accepted'].includes(r.status)).length;
+  const declinedReviewsCount = reviews.filter((r) => r.status === 'declined').length;
+  const modeSummary = computeReviewModeDecision(reviews);
+
+  // Resolve final Word & PDF URLs from dedicated columns OR fileVersions fallback
+  const fallbackWordVersion = fileVersions.find((v) => v.file_name.startsWith('[FINAL WORD]'));
+  const fallbackPdfVersion = fileVersions.find((v) => v.file_name.startsWith('[FINAL PDF]'));
+  const finalWordUrl = manuscript.final_word_url || fallbackWordVersion?.file_url || '';
+  const finalWordName = manuscript.final_word_name || (fallbackWordVersion ? fallbackWordVersion.file_name.replace(/^\[FINAL WORD\]\s*/, '') : '');
+  const finalPdfUrl = manuscript.final_pdf_url || fallbackPdfVersion?.file_url || '';
+  const finalPdfName = manuscript.final_pdf_name || (fallbackPdfVersion ? fallbackPdfVersion.file_name.replace(/^\[FINAL PDF\]\s*/, '') : '');
+
+  const currentDecisionLabel = manuscript.editorial_decision
+    ? DECISION_LABELS[manuscript.editorial_decision]
+    : manuscript.status === 'accepted'
+      ? 'Accepted'
+      : manuscript.status === 'rejected'
+        ? 'Rejected'
+        : manuscript.status === 'revision_requested'
+          ? 'Revision Requested'
+          : manuscript.status === 'published'
+            ? 'Published'
+            : null;
+
   return (
     <div className="space-y-6">
       <button onClick={() => navigate('/dashboard/editor')} className="inline-flex items-center gap-2 text-xs font-bold text-[#eb5526] hover:text-[#d7461c]">
         <ArrowLeft size={16} /> Back to Workspace
       </button>
 
-      <div className="bg-white rounded-lg border border-[#e6e5e0] p-6">
+      <div className="bg-white rounded-none border border-[#e6e5e0] p-6">
         <div className="flex items-center justify-between mb-4">
           <div className="min-w-0 flex-1 mr-4">
             <div className="flex flex-wrap items-center gap-3 mb-2">
-              <span className="font-mono text-xs bg-orange-50 text-[#eb5526] px-2.5 py-0.5 rounded font-bold border border-orange-200">
+              <span className="font-mono text-xs bg-orange-50 text-[#eb5526] px-2.5 py-0.5 rounded-none font-bold border border-orange-200">
                 {getManuscriptDisplayCode(manuscript)}
               </span>
               {manuscript.subject_name && (
@@ -1132,8 +1366,13 @@ ${referencesXml}
                 </span>
               )}
               {manuscript.fast_track && (
-                <span className="bg-[#eb5526] text-white text-[9px] font-bold px-1.5 py-0.5 rounded tracking-wide uppercase">
+                <span className="bg-[#eb5526] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-none tracking-wide uppercase">
                   Fast-Track
+                </span>
+              )}
+              {manuscript.editorial_decision && ['minor_revision', 'major_revision'].includes(manuscript.editorial_decision) && (
+                <span className="bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-none uppercase tracking-wider">
+                  {DECISION_LABELS[manuscript.editorial_decision]}
                 </span>
               )}
             </div>
@@ -1148,7 +1387,7 @@ ${referencesXml}
             {['accepted', 'published'].includes(manuscript.status) && (
               <button
                 onClick={exportJatsXml}
-                className="px-3.5 py-2 bg-[#102342] text-white hover:bg-[#1a345e] text-xs font-bold rounded-lg transition-colors cursor-pointer"
+                className="px-3.5 py-2 bg-[#102342] text-white hover:bg-[#1a345e] text-xs font-bold rounded-none transition-colors cursor-pointer"
               >
                 Export JATS XML
               </button>
@@ -1158,7 +1397,7 @@ ${referencesXml}
               <button
                 onClick={handleDeleteManuscript}
                 disabled={updating}
-                className="px-3 py-1.5 border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold rounded-lg transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                className="px-3 py-1.5 border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold rounded-none transition-colors cursor-pointer inline-flex items-center gap-1.5"
                 title="Permanently delete test manuscript (Admin Only)"
               >
                 <Trash2 size={13} />
@@ -1169,16 +1408,16 @@ ${referencesXml}
         </div>
         <div className="space-y-3">
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wide text-[#667082] mb-1">Abstract</h3>
+            <h3 className="font-['Playfair_Display'] text-xs font-bold uppercase tracking-wide text-[#667082] mb-1">Abstract</h3>
             <p className="text-sm text-[#27334a] leading-relaxed">{manuscript.abstract}</p>
           </div>
           {manuscript.keywords && manuscript.keywords.length > 0 && (
             <div className="flex flex-wrap gap-2">
-              {manuscript.keywords.map((kw, i) => <span key={i} className="px-3 py-1 bg-[#f1f0ec] rounded-full text-xs text-[#667082]">{kw}</span>)}
+              {manuscript.keywords.map((kw, i) => <span key={i} className="px-3 py-1 bg-[#f1f0ec] rounded-none text-xs text-[#667082]">{kw}</span>)}
             </div>
           )}
           <div className="flex flex-col gap-3 mt-3">
-            <div className="flex gap-6">
+            <div className="flex gap-6 flex-wrap">
               {manuscript.file_url && (
                 <a href={manuscript.file_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-[#eb5526] font-semibold hover:underline">
                   Download manuscript ({manuscript.file_name || 'file'})
@@ -1194,12 +1433,12 @@ ${referencesXml}
               <div>
                 <button
                   onClick={() => setShowPdfPreview(!showPdfPreview)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#eb5526] text-[#eb5526] hover:bg-[#eb5526] hover:text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#eb5526] text-[#eb5526] hover:bg-[#eb5526] hover:text-white text-xs font-bold rounded-none transition-colors cursor-pointer"
                 >
                   {showPdfPreview ? 'Hide PDF Preview' : 'Show PDF Preview'}
                 </button>
                 {showPdfPreview && (
-                  <div className="mt-3 border border-[#e6e5e0] rounded-lg overflow-hidden bg-gray-50">
+                  <div className="mt-3 border border-[#e6e5e0] rounded-none overflow-hidden bg-gray-50">
                     <iframe
                       src={manuscript.file_url}
                       className="w-full h-[600px] border-0"
@@ -1210,13 +1449,13 @@ ${referencesXml}
               </div>
             )}
           </div>
-          {fileVersions.length > 1 && (
+          {fileVersions.length > 0 && (
             <div className="mt-3.5 border-t border-[#f1f0ec] pt-3.5">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#667082] block mb-2">Historical File Archives:</span>
               <div className="space-y-2">
                 {fileVersions.map((v) => (
                   <div key={v.id} className="flex items-center gap-3 text-xs">
-                    <span className="font-semibold text-[#102342] bg-[#f1f0ec] px-2 py-0.5 rounded">v{v.version}</span>
+                    <span className="font-semibold text-[#102342] bg-[#f1f0ec] px-2 py-0.5 rounded-none">v{v.version}</span>
                     <a href={v.file_url} target="_blank" rel="noopener noreferrer" className="text-[#eb5526] hover:underline font-medium">
                       Download {v.file_name}
                     </a>
@@ -1229,28 +1468,394 @@ ${referencesXml}
         </div>
       </div>
 
-      {activeUser?.role !== 'editorial_board_member' && (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-6">
-          <h2 className="font-semibold text-[#102342] mb-4">Update Status</h2>
-          <div className="flex flex-wrap gap-2">
-            {(
-              activeUser && ['editor_in_chief', 'admin'].includes(activeUser.role)
-                ? ['submitted', 'technical_screening', 'desk_review', 'under_review', 'revision_requested', 'accepted', 'rejected', 'published']
-                : ['submitted', 'technical_screening', 'desk_review', 'under_review', 'revision_requested']
-            ).map((s) => (
-              <button key={s} onClick={() => updateStatus(s as any)} disabled={updating || manuscript.status === s} className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors capitalize ${manuscript.status === s ? 'bg-[#eb5526] text-white' : 'bg-[#f1f0ec] text-[#667082] hover:bg-[#eeece7]'} disabled:opacity-50`}>
-                {s.replace(/_/g, ' ')}
+      {/* Final Camera-Ready Word & PDF Submission Box (for Accepted / Published Manuscripts) */}
+      {['accepted', 'published'].includes(manuscript.status) && (
+        <div className="bg-white rounded-none border border-emerald-200 p-6 space-y-4">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h2 className="font-['Playfair_Display'] font-semibold text-lg text-[#102342] flex items-center gap-2">
+                <CheckCircle2 size={18} className="text-emerald-600" />
+                Final Camera-Ready Submission (Word &amp; PDF)
+              </h2>
+              <p className="text-xs text-[#667082] mt-0.5">
+                Formatted publication files submitted by the author after manuscript acceptance.
+              </p>
+            </div>
+            {finalWordUrl && finalPdfUrl ? (
+              <span className="px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold uppercase tracking-wider rounded-none">
+                Word &amp; PDF Received
+              </span>
+            ) : (
+              <span className="px-2.5 py-1 bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold uppercase tracking-wider rounded-none">
+                Awaiting Final Formatted Files
+              </span>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="border border-[#e6e5e0] bg-[#fbfaf8] p-4 rounded-none">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#667082] block mb-1.5">
+                Formatted Word Document (.doc / .docx)
+              </span>
+              {finalWordUrl ? (
+                <a
+                  href={finalWordUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-[#eb5526] hover:underline break-all"
+                >
+                  <FileText size={15} /> {finalWordName || 'Download Final Word File'}
+                </a>
+              ) : (
+                <p className="text-xs text-[#667082] italic">Not uploaded yet by author.</p>
+              )}
+            </div>
+
+            <div className="border border-[#e6e5e0] bg-[#fbfaf8] p-4 rounded-none">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#667082] block mb-1.5">
+                Formatted PDF Document (.pdf)
+              </span>
+              {finalPdfUrl ? (
+                <div className="space-y-2">
+                  <a
+                    href={finalPdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs font-bold text-[#eb5526] hover:underline break-all"
+                  >
+                    <FileText size={15} /> {finalPdfName || 'Download Final PDF File'}
+                  </a>
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => setShowFinalPdfPreview(!showFinalPdfPreview)}
+                      className="text-[11px] font-bold text-[#102342] hover:text-[#eb5526] underline cursor-pointer"
+                    >
+                      {showFinalPdfPreview ? 'Hide Final PDF Preview' : 'Preview Final PDF'}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <p className="text-xs text-[#667082] italic">Not uploaded yet by author.</p>
+              )}
+            </div>
+          </div>
+
+          {showFinalPdfPreview && finalPdfUrl && (
+            <div className="border border-[#e6e5e0] rounded-none overflow-hidden bg-gray-50">
+              <iframe src={finalPdfUrl} className="w-full h-[550px] border-0" title="Final Formatted PDF Preview" />
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Peer Reviews Summary, Highest Mode Decision & All Reviewer Comments */}
+      <div className="bg-white rounded-none border border-[#e6e5e0] p-6 space-y-6">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-[#f1f0ec] pb-4">
+          <div>
+            <h2 className="font-['Playfair_Display'] font-semibold text-xl text-[#102342] flex items-center gap-2">
+              <Award size={20} className="text-[#eb5526]" />
+              Peer Review Evaluations &amp; Mode Decision
+            </h2>
+            <p className="text-xs text-[#667082] mt-1">
+              {submittedReviews.length} submitted review(s) out of {reviews.length} total invitation(s).
+            </p>
+          </div>
+          {currentDecisionLabel && (
+            <div className="flex items-center gap-2 bg-[#fbfaf8] border border-[#e6e5e0] px-3.5 py-2 rounded-none">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#667082]">Final Editorial Decision:</span>
+              <span className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-none ${
+                manuscript.status === 'accepted' || manuscript.status === 'published'
+                  ? 'bg-green-100 text-green-800'
+                  : manuscript.status === 'rejected'
+                    ? 'bg-red-100 text-red-800'
+                    : 'bg-orange-100 text-orange-800'
+              }`}>
+                {currentDecisionLabel}
+              </span>
+            </div>
+          )}
+        </div>
+
+        {/* Highest Mode Recommendation Summary Box */}
+        <div className="border border-[#e6e5e0] bg-[#fbfaf8] p-5 rounded-none space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#667082] block">
+                Calculated Decision (Highest Mode of Reviews)
+              </span>
+              {modeSummary.decisionCount === 0 ? (
+                <p className="font-['Playfair_Display'] text-base font-semibold text-[#102342] mt-1">
+                  Awaiting Submitted Reviewer Recommendations
+                </p>
+              ) : modeSummary.topDecisions.length === 1 ? (
+                <p className="font-['Playfair_Display'] text-lg font-semibold text-[#102342] mt-1">
+                  Highest Mode:{' '}
+                  <span className="text-[#eb5526]">
+                    {DECISION_LABELS[modeSummary.topDecisions[0]]}
+                  </span>{' '}
+                  <span className="font-sans text-xs font-normal text-[#667082]">
+                    ({modeSummary.maxCount} of {modeSummary.decisionCount} submitted review{modeSummary.decisionCount === 1 ? '' : 's'})
+                  </span>
+                </p>
+              ) : (
+                <p className="font-['Playfair_Display'] text-lg font-semibold text-[#102342] mt-1">
+                  Tied Highest Mode:{' '}
+                  <span className="text-[#eb5526]">
+                    {modeSummary.topDecisions.map((d) => DECISION_LABELS[d]).join(' / ')}
+                  </span>{' '}
+                  <span className="font-sans text-xs font-normal text-[#667082]">
+                    ({modeSummary.maxCount} vote{modeSummary.maxCount === 1 ? '' : 's'} each)
+                  </span>
+                </p>
+              )}
+            </div>
+
+            {modeSummary.topDecisions.length === 1 && activeUser?.role !== 'editorial_board_member' && (
+              <button
+                type="button"
+                onClick={() => applyEditorialDecision(modeSummary.topDecisions[0])}
+                disabled={updating}
+                className="px-4 py-2 bg-[#102342] hover:bg-[#eb5526] text-white text-xs font-bold rounded-none transition-colors cursor-pointer disabled:opacity-40 whitespace-nowrap"
+              >
+                Apply Mode Decision ({DECISION_LABELS[modeSummary.topDecisions[0]]})
               </button>
-            ))}
+            )}
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[#e6e5e0]">
+            {(Object.keys(DECISION_LABELS) as ReviewDecision[]).map((key) => {
+              const count = modeSummary.counts[key];
+              const isMode = modeSummary.maxCount > 0 && count === modeSummary.maxCount;
+              return (
+                <div
+                  key={key}
+                  className={`p-3 border rounded-none flex items-center justify-between ${
+                    isMode
+                      ? 'bg-orange-50 border-[#eb5526]'
+                      : 'bg-white border-[#e6e5e0]'
+                  }`}
+                >
+                  <span className={`text-xs font-semibold ${isMode ? 'text-[#eb5526]' : 'text-[#27334a]'}`}>
+                    {DECISION_LABELS[key]}
+                  </span>
+                  <span className={`font-mono text-sm font-bold px-2 py-0.5 rounded-none ${
+                    isMode ? 'bg-[#eb5526] text-white' : 'bg-[#f1f0ec] text-[#102342]'
+                  }`}>
+                    {count}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* All Individual Reviewer Comments */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="font-['Playfair_Display'] font-semibold text-base text-[#102342] flex items-center gap-2">
+              <MessageSquare size={17} className="text-[#eb5526]" />
+              All Reviewer Comments &amp; Evaluations ({submittedReviews.length})
+            </h3>
+            {submittedReviews.length > 0 && activeUser?.role !== 'editorial_board_member' && (
+              <button
+                type="button"
+                onClick={populateNotesFromReviews}
+                className="text-xs font-bold text-[#eb5526] hover:underline cursor-pointer"
+              >
+                Copy All Comments to Decision Feedback
+              </button>
+            )}
+          </div>
+
+          {submittedReviews.length === 0 ? (
+            <div className="border border-dashed border-[#d8d8d1] bg-[#fbfaf8] p-6 text-center rounded-none">
+              <p className="text-xs text-[#667082]">
+                No reviewer evaluations have been submitted yet. Submitted comments from all reviewers will appear here individually.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {submittedReviews.map((r, idx) => {
+                const reviewer = reviewerProfilesMap[r.reviewer_id] || reviewers.find((p) => p.id === r.reviewer_id);
+                const parsed = parseStructuredReview(r.comments || '');
+                return (
+                  <div key={r.id} className="border border-[#e6e5e0] bg-[#fbfaf8] p-5 rounded-none space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#e6e5e0] pb-3">
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <span className="font-mono text-[11px] font-bold bg-[#102342] text-white px-2 py-0.5 rounded-none">
+                          Reviewer #{idx + 1}
+                        </span>
+                        <span className="font-semibold text-sm text-[#102342]">
+                          {reviewer?.full_name || 'Reviewer'}
+                        </span>
+                        {reviewer?.email && (
+                          <span className="text-xs text-[#667082]">({reviewer.email})</span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2.5">
+                        {r.decision && (
+                          <span className={`px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-none border ${
+                            r.decision === 'accept'
+                              ? 'bg-green-50 text-green-700 border-green-200'
+                              : r.decision === 'reject'
+                                ? 'bg-red-50 text-red-700 border-red-200'
+                                : 'bg-amber-50 text-amber-800 border-amber-200'
+                          }`}>
+                            {DECISION_LABELS[r.decision]}
+                          </span>
+                        )}
+                        {r.submitted_at && (
+                          <span className="text-[11px] text-[#667082]">
+                            {new Date(r.submitted_at).toLocaleDateString('en-GB')}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {parsed.grades.length > 0 && (
+                      <div className="flex flex-wrap gap-2">
+                        {parsed.grades.map((g, gIdx) => (
+                          <span key={gIdx} className="inline-flex items-center gap-1.5 bg-white border border-[#e6e5e0] px-2.5 py-1 text-[11px] rounded-none">
+                            <span className="text-[#667082] font-medium">{g.label}:</span>
+                            <span className="font-bold text-[#eb5526]">{g.score}</span>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <div>
+                      <strong className="text-[11px] uppercase tracking-wider text-[#102342] block mb-1">
+                        Comments to Authors:
+                      </strong>
+                      <pre className="whitespace-pre-wrap font-sans bg-white p-3.5 border border-[#e6e5e0] rounded-none text-[#27334a] text-xs leading-relaxed">
+                        {parsed.body || 'No written comments provided.'}
+                      </pre>
+                    </div>
+
+                    {r.confidential_notes && (
+                      <div>
+                        <strong className="text-[11px] uppercase tracking-wider text-red-800 block mb-1">
+                          Confidential Notes to Editor:
+                        </strong>
+                        <pre className="whitespace-pre-wrap font-sans bg-red-50 p-3.5 border border-red-200 rounded-none text-red-900 text-xs leading-relaxed">
+                          {r.confidential_notes}
+                        </pre>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Associate Editor / Editorial Decision & Pipeline Status Controls */}
+      {activeUser?.role !== 'editorial_board_member' && (
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-6 space-y-6">
+          <div>
+            <h2 className="font-['Playfair_Display'] font-semibold text-xl text-[#102342] mb-1">
+              Associate Editor Final Decision
+            </h2>
+            <p className="text-xs text-[#667082]">
+              After reviewing all reviewer evaluations above, choose the official editorial decision to notify the author.
+            </p>
+          </div>
+
+          <div>
+            <label className="block font-['Playfair_Display'] text-xs font-semibold text-[#102342] mb-1.5">
+              Editorial Decision Feedback to Author (Optional)
+            </label>
+            <textarea
+              rows={4}
+              value={decisionNotes}
+              onChange={(e) => setDecisionNotes(e.target.value)}
+              placeholder="Summarize reviewer comments or add specific revision/acceptance instructions for the author..."
+              className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-xs outline-none focus:border-[#eb5526] bg-white text-[#27334a]"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button
+              type="button"
+              onClick={() => applyEditorialDecision('accept')}
+              disabled={updating}
+              className={`py-3 px-4 text-xs font-bold uppercase tracking-wider rounded-none border transition-colors cursor-pointer disabled:opacity-40 ${
+                manuscript.status === 'accepted'
+                  ? 'bg-emerald-700 text-white border-emerald-700'
+                  : 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-700 hover:text-white'
+              }`}
+            >
+              Accept
+            </button>
+            <button
+              type="button"
+              onClick={() => applyEditorialDecision('minor_revision')}
+              disabled={updating}
+              className={`py-3 px-4 text-xs font-bold uppercase tracking-wider rounded-none border transition-colors cursor-pointer disabled:opacity-40 ${
+                manuscript.status === 'revision_requested' && manuscript.editorial_decision === 'minor_revision'
+                  ? 'bg-amber-600 text-white border-amber-600'
+                  : 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-600 hover:text-white'
+              }`}
+            >
+              Minor Revision
+            </button>
+            <button
+              type="button"
+              onClick={() => applyEditorialDecision('major_revision')}
+              disabled={updating}
+              className={`py-3 px-4 text-xs font-bold uppercase tracking-wider rounded-none border transition-colors cursor-pointer disabled:opacity-40 ${
+                manuscript.status === 'revision_requested' && manuscript.editorial_decision === 'major_revision'
+                  ? 'bg-[#eb5526] text-white border-[#eb5526]'
+                  : 'bg-orange-50 text-[#c2410c] border-orange-300 hover:bg-[#eb5526] hover:text-white'
+              }`}
+            >
+              Major Revision
+            </button>
+            <button
+              type="button"
+              onClick={() => applyEditorialDecision('reject')}
+              disabled={updating}
+              className={`py-3 px-4 text-xs font-bold uppercase tracking-wider rounded-none border transition-colors cursor-pointer disabled:opacity-40 ${
+                manuscript.status === 'rejected'
+                  ? 'bg-red-700 text-white border-red-700'
+                  : 'bg-red-50 text-red-700 border-red-300 hover:bg-red-700 hover:text-white'
+              }`}
+            >
+              Rejected
+            </button>
+          </div>
+
+          <div className="border-t border-[#f1f0ec] pt-4">
+            <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#667082] mb-2.5">Pipeline Stage</h3>
+            <div className="flex flex-wrap gap-2">
+              {(
+                activeUser && ['editor_in_chief', 'admin'].includes(activeUser.role)
+                  ? ['submitted', 'technical_screening', 'desk_review', 'under_review', 'published']
+                  : ['submitted', 'technical_screening', 'desk_review', 'under_review']
+              ).map((s) => (
+                <button
+                  key={s}
+                  onClick={() => updateStatus(s as any)}
+                  disabled={updating || manuscript.status === s}
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-none transition-colors capitalize cursor-pointer ${
+                    manuscript.status === s ? 'bg-[#102342] text-white' : 'bg-[#f1f0ec] text-[#667082] hover:bg-[#eeece7]'
+                  } disabled:opacity-50`}
+                >
+                  {s.replace(/_/g, ' ')}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       )}
 
       {/* Assign Editor - Only for Editor-in-Chief, Admin, and Section Editors */}
       {activeUser && ['editor_in_chief', 'admin', 'section_editor'].includes(activeUser.role) && (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-6 space-y-6">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-6 space-y-6">
           <div>
-            <h2 className="font-semibold text-[#102342] text-base mb-1">Editorial Assignment Invitations</h2>
+            <h2 className="font-['Playfair_Display'] font-semibold text-[#102342] text-lg mb-1">Editorial Assignment Invitations</h2>
             <p className="text-xs text-[#667082]">
               {activeUser.role === 'section_editor' 
                 ? 'Invite Editorial Board Members to coordinate the review process.' 
@@ -1260,7 +1865,7 @@ ${referencesXml}
 
           {/* Current Invitations List */}
           {editorAssignments.length > 0 && (
-            <div className="border border-[#e6e5e0] rounded-lg p-4 bg-[#fbfaf8]/50 space-y-3">
+            <div className="border border-[#e6e5e0] rounded-none p-4 bg-[#fbfaf8]/50 space-y-3">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#102342] block">Current Invitation Statuses</span>
               <div className="divide-y divide-[#f1f0ec]">
                 {editorAssignments.map((ea) => {
@@ -1272,7 +1877,7 @@ ${referencesXml}
                         <span className="text-[#667082] ml-2">({editor?.email})</span>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                        <span className={`px-2 py-0.5 rounded-none text-[10px] font-bold uppercase ${
                           ea.status === 'accepted' ? 'bg-green-50 text-green-700' :
                           ea.status === 'declined' ? 'bg-red-50 text-red-700' :
                           'bg-amber-50 text-amber-700'
@@ -1291,14 +1896,14 @@ ${referencesXml}
           )}
 
           {/* Match & Invite new editor Toggle banner */}
-          <div className="flex items-center justify-between p-4 bg-amber-50/20 border border-[#e6e5e0] rounded-lg">
+          <div className="flex items-center justify-between p-4 bg-amber-50/20 border border-[#e6e5e0] rounded-none">
             <div>
               <h4 className="font-bold text-xs text-[#102342]">Editor Suggestion & Recommendations</h4>
               <p className="text-[10px] text-[#667082] mt-0.5">Springer Nature style editor matching based on manuscript keywords, H-Index, and citation metrics.</p>
             </div>
             <button
               onClick={() => setShowEditorRecommendations(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#102342] text-white hover:bg-[#1a345e] text-xs font-bold rounded-lg cursor-pointer transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#102342] text-white hover:bg-[#1a345e] text-xs font-bold rounded-none cursor-pointer transition-colors shadow-sm"
             >
               <Search size={14} /> Find & Invite Editors
             </button>
@@ -1306,82 +1911,175 @@ ${referencesXml}
         </div>
       )}
 
-      <div className="bg-white rounded-lg border border-[#e6e5e0] p-6">
-        <h2 className="font-semibold text-[#102342] mb-4">Assigned Reviewers</h2>
+      {/* Reviewer Requests & Status Table */}
+      <div className="bg-white rounded-none border border-[#e6e5e0] p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 className="font-['Playfair_Display'] font-semibold text-xl text-[#102342]">
+              Reviewer Invitations &amp; Requests Table
+            </h2>
+            <p className="text-xs text-[#667082] mt-0.5">
+              Track every reviewer invited by email, their acceptance response, and clear unanswered requests.
+            </p>
+          </div>
+          {pendingInvitationsCount > 0 && (
+            <button
+              type="button"
+              onClick={clearPendingReviewerRequests}
+              disabled={updating}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-red-300 bg-red-50 hover:bg-red-600 hover:text-white text-red-700 text-xs font-bold rounded-none transition-colors cursor-pointer disabled:opacity-40 whitespace-nowrap self-start sm:self-auto"
+            >
+              <Trash2 size={14} />
+              Clear Pending Requests ({pendingInvitationsCount})
+            </button>
+          )}
+        </div>
+
+        {/* Summary Counters */}
+        {reviews.length > 0 && (
+          <div className="flex flex-wrap gap-2 text-[11px]">
+            <span className="px-2.5 py-1 bg-[#f1f0ec] text-[#102342] font-semibold rounded-none">
+              Total Sent: {reviews.length}
+            </span>
+            <span className="px-2.5 py-1 bg-amber-50 text-amber-800 border border-amber-200 font-semibold rounded-none">
+              Requested (Pending): {pendingInvitationsCount}
+            </span>
+            <span className="px-2.5 py-1 bg-blue-50 text-blue-800 border border-blue-200 font-semibold rounded-none">
+              Accepted / In Progress: {acceptedInProgressCount}
+            </span>
+            <span className="px-2.5 py-1 bg-green-50 text-green-800 border border-green-200 font-semibold rounded-none">
+              Submitted: {submittedReviews.length}
+            </span>
+            <span className="px-2.5 py-1 bg-red-50 text-red-800 border border-red-200 font-semibold rounded-none">
+              Declined: {declinedReviewsCount}
+            </span>
+          </div>
+        )}
+
         {reviews.length > 0 ? (
-          <div className="space-y-3 mb-4">
-            {reviews.map((r) => {
-              const reviewer = reviewers.find((p) => p.id === r.reviewer_id);
-              return (
-                <div key={r.id} className="flex items-start justify-between border-b border-[#f1f0ec] py-4 last:border-0">
-                  <div className="min-w-0 flex-1 mr-4">
-                    <p className="text-sm font-medium text-[#102342] flex items-center gap-2">
-                      {reviewer?.full_name || 'Unknown reviewer'}
-                      {reviewer && isExpertMatch(reviewer) && (
-                        <span className="px-2 py-0.5 bg-green-50 text-green-700 rounded text-[9px] font-bold uppercase tracking-wider">Expert Match</span>
-                      )}
-                    </p>
-                    <div className="flex gap-3 text-xs text-[#667082] mt-0.5">
-                      <StatusBadge status={r.status} />
-                      {r.decision && <span className="font-semibold text-[#102342] capitalize">Decision: {r.decision.replace(/_/g, ' ')}</span>}
-                    </div>
-                    {r.status === 'submitted' && (
-                      <div className="mt-3 bg-[#fbfaf8] border border-[#e6e5e0] rounded-lg p-3.5 space-y-2 text-xs text-[#27334a] max-w-[700px]">
-                        {r.comments && (
-                          <div>
-                            <strong className="text-[#102342] block mb-1">Review Report (Grades & Comments):</strong>
-                            <pre className="whitespace-pre-wrap font-sans bg-white p-2.5 border border-[#f1f0ec] rounded text-[#27334a] text-xs leading-relaxed">{r.comments}</pre>
-                          </div>
+          <div className="overflow-x-auto border border-[#e6e5e0] rounded-none">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="bg-[#fbfaf8] border-b border-[#e6e5e0] text-[10px] uppercase tracking-wider text-[#667082]">
+                  <th className="py-3 px-4 font-bold">Reviewer</th>
+                  <th className="py-3 px-4 font-bold">Request Sent</th>
+                  <th className="py-3 px-4 font-bold">Status</th>
+                  <th className="py-3 px-4 font-bold">Recommendation</th>
+                  <th className="py-3 px-4 font-bold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#f1f0ec]">
+                {reviews.map((r) => {
+                  const reviewer = reviewerProfilesMap[r.reviewer_id] || reviewers.find((p) => p.id === r.reviewer_id);
+                  const invitedDate = r.invited_at || r.created_at;
+                  const daysSince = Math.max(
+                    0,
+                    Math.floor((Date.now() - new Date(invitedDate).getTime()) / (1000 * 60 * 60 * 24))
+                  );
+                  const statusDisplay =
+                    r.status === 'pending_invitation'
+                      ? 'Requested'
+                      : r.status === 'in_progress'
+                        ? 'Accepted (In Progress)'
+                        : r.status === 'submitted'
+                          ? 'Submitted'
+                          : r.status === 'declined'
+                            ? 'Declined'
+                            : r.status.replace(/_/g, ' ');
+                  const statusBadgeStyle =
+                    r.status === 'pending_invitation'
+                      ? 'bg-amber-50 text-amber-800 border-amber-200'
+                      : r.status === 'in_progress' || r.status === 'accepted'
+                        ? 'bg-blue-50 text-blue-800 border-blue-200'
+                        : r.status === 'submitted'
+                          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                          : 'bg-red-50 text-red-700 border-red-200';
+
+                  return (
+                    <tr key={r.id} className="hover:bg-[#fbfaf8]/60">
+                      <td className="py-3 px-4">
+                        <div className="font-semibold text-[#102342] flex items-center gap-2 flex-wrap">
+                          <span>{reviewer?.full_name || 'Unknown reviewer'}</span>
+                          {reviewer && isExpertMatch(reviewer) && (
+                            <span className="px-1.5 py-0.5 bg-green-50 text-green-700 border border-green-200 rounded-none text-[9px] font-bold uppercase tracking-wider">
+                              Expert Match
+                            </span>
+                          )}
+                        </div>
+                        {reviewer?.email && (
+                          <div className="text-[11px] text-[#667082] mt-0.5">{reviewer.email}</div>
                         )}
-                        {r.confidential_notes && (
-                          <div className="mt-2.5 text-red-800">
-                            <strong>Confidential Notes to Editor:</strong>
-                            <pre className="whitespace-pre-wrap font-sans bg-red-50 p-2.5 border border-red-100 rounded text-xs mt-1 leading-relaxed">{r.confidential_notes}</pre>
-                          </div>
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap text-[#27334a]">
+                        <div>{new Date(invitedDate).toLocaleDateString('en-GB')}</div>
+                        <div className={`text-[10px] ${r.status === 'pending_invitation' && daysSince >= 7 ? 'text-red-600 font-bold' : 'text-[#667082]'}`}>
+                          {daysSince === 0 ? 'Today' : `${daysSince}d ago`}
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        <span className={`inline-block px-2 py-0.5 border text-[10px] font-bold uppercase tracking-wider rounded-none ${statusBadgeStyle}`}>
+                          {statusDisplay}
+                        </span>
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        {r.decision ? (
+                          <span className="font-semibold text-[#102342]">
+                            {DECISION_LABELS[r.decision]}
+                          </span>
+                        ) : (
+                          <span className="text-[#7e8da4]">—</span>
                         )}
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-3">
-                    {['pending_invitation', 'in_progress'].includes(r.status) && (
-                      <button
-                        onClick={() => sendReminder(r.id)}
-                        disabled={updating}
-                        title="Send Review Reminder Email"
-                        className="text-xs px-2.5 py-1 bg-amber-50 text-amber-700 hover:bg-amber-100 font-semibold rounded transition-colors cursor-pointer"
-                      >
-                        Remind
-                      </button>
-                    )}
-                    <button onClick={() => removeReview(r.id)} disabled={updating} className="text-red-400 hover:text-red-600 disabled:opacity-30 cursor-pointer">
-                      <Trash2 size={16} />
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap text-right">
+                        <div className="inline-flex items-center gap-2">
+                          {['pending_invitation', 'in_progress'].includes(r.status) && (
+                            <button
+                              onClick={() => sendReminder(r.id)}
+                              disabled={updating}
+                              title="Send Review Reminder Email"
+                              className="text-[11px] px-2.5 py-1 bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100 font-bold rounded-none transition-colors cursor-pointer"
+                            >
+                              Remind
+                            </button>
+                          )}
+                          <button
+                            onClick={() => removeReview(r.id)}
+                            disabled={updating}
+                            title="Remove Reviewer"
+                            className="p-1 text-red-400 hover:text-red-600 disabled:opacity-30 cursor-pointer"
+                          >
+                            <Trash2 size={15} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         ) : (
-          <p className="text-sm text-[#667082] mb-4">No reviewers assigned yet.</p>
+          <p className="text-sm text-[#667082]">No reviewer requests sent yet.</p>
         )}
-        <div className="mt-4 border-t border-[#f1f0ec] pt-4 space-y-4">
-          <div className="flex items-center justify-between p-4 bg-amber-50/20 border border-[#e6e5e0] rounded-lg">
+
+        <div className="border-t border-[#f1f0ec] pt-4 space-y-4">
+          <div className="flex items-center justify-between p-4 bg-amber-50/20 border border-[#e6e5e0] rounded-none">
             <div>
               <h4 className="font-bold text-xs text-[#102342]">Reviewer Recommendation Engine</h4>
               <p className="text-[10px] text-[#667082] mt-0.5">Springer Nature style candidate matching based on manuscript keywords, H-Index, and citation metrics.</p>
             </div>
             <button
               onClick={() => setShowRecommendations(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#102342] text-white hover:bg-[#1a345e] text-xs font-bold rounded-lg cursor-pointer transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#102342] text-white hover:bg-[#1a345e] text-xs font-bold rounded-none cursor-pointer transition-colors shadow-sm"
             >
-              <Search size={14} /> Find & Shortlist Reviewers
+              <Search size={14} /> Find &amp; Shortlist Reviewers
             </button>
           </div>
 
           <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-[#667082] mb-1.5">Direct Selection Fallback</label>
+            <label className="block text-[10px] font-bold uppercase tracking-wider text-[#667082] mb-1.5">Direct Selection &amp; Send Email Invitation</label>
             <div className="flex gap-2">
-              <select value={selectedReviewer} onChange={(e) => setSelectedReviewer(e.target.value)} className="flex-1 border border-[#d8d8d1] rounded-lg px-4 py-2 text-xs outline-none focus:border-[#eb5526] bg-white text-[#27334a]">
+              <select value={selectedReviewer} onChange={(e) => setSelectedReviewer(e.target.value)} className="flex-1 border border-[#d8d8d1] rounded-none px-4 py-2 text-xs outline-none focus:border-[#eb5526] bg-white text-[#27334a]">
                 <option value="">Select a reviewer...</option>
                 {filteredReviewers.map((r) => {
                   const activeCount = reviewerWorkloads[r.id] || 0;
@@ -1393,8 +2091,8 @@ ${referencesXml}
                   );
                 })}
               </select>
-              <button onClick={assignReviewer} disabled={!selectedReviewer || updating} className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#eb5526] text-white text-xs font-bold rounded-lg hover:bg-[#d7461c] disabled:opacity-30 cursor-pointer">
-                <UserPlus size={14} /> Assign
+              <button onClick={assignReviewer} disabled={!selectedReviewer || updating} className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#eb5526] text-white text-xs font-bold rounded-none hover:bg-[#d7461c] disabled:opacity-30 cursor-pointer">
+                <UserPlus size={14} /> Send Invite
               </button>
             </div>
           </div>

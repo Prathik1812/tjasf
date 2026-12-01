@@ -95,6 +95,14 @@ export interface Manuscript {
   editor_id: string | null;
   version: number;
   fast_track?: boolean;
+  editorial_decision?: ReviewDecision | null;
+  decision_notes?: string | null;
+  decision_at?: string | null;
+  final_word_url?: string | null;
+  final_word_name?: string | null;
+  final_pdf_url?: string | null;
+  final_pdf_name?: string | null;
+  final_submitted_at?: string | null;
   created_at: string;
   updated_at: string;
 }

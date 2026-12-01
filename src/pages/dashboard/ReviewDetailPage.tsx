@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { StatusBadge } from '@/components/DashboardLayout';
 import { sendReviewerResponseEmail } from '@/lib/email';
+import { getManuscriptDisplayCode } from '@/data/disciplines';
 import type { Review, Manuscript, ReviewDecision, ReviewStatus, Profile } from '@/types';
 
 export default function ReviewDetailPage() {
@@ -76,8 +77,9 @@ export default function ReviewDetailPage() {
   const acceptReview = async () => {
     if (!review || !manuscript) return;
     setSaving(true);
-    await supabase.from('reviews').update({ status: 'in_progress' as ReviewStatus, responded_at: new Date().toISOString() }).eq('id', review.id);
-    setReview({ ...review, status: 'in_progress' });
+    const respondedAt = new Date().toISOString();
+    await supabase.from('reviews').update({ status: 'in_progress' as ReviewStatus, responded_at: respondedAt }).eq('id', review.id);
+    setReview({ ...review, status: 'in_progress', responded_at: respondedAt });
     
     try {
       const emailTo = editor?.email || 'editorial@tjasf.com';
@@ -87,7 +89,7 @@ export default function ReviewDetailPage() {
         emailTo,
         edName,
         manuscript.title,
-        manuscript.id.substring(0, 8).toUpperCase(),
+        getManuscriptDisplayCode(manuscript),
         'accepted'
       );
     } catch (mailErr) {
@@ -100,8 +102,9 @@ export default function ReviewDetailPage() {
   const declineReview = async () => {
     if (!review) return;
     setSaving(true);
-    await supabase.from('reviews').update({ status: 'declined' as ReviewStatus, responded_at: new Date().toISOString() }).eq('id', review.id);
-    setReview({ ...review, status: 'declined' });
+    const respondedAt = new Date().toISOString();
+    await supabase.from('reviews').update({ status: 'declined' as ReviewStatus, responded_at: respondedAt }).eq('id', review.id);
+    setReview({ ...review, status: 'declined', responded_at: respondedAt });
 
     try {
       const emailTo = editor?.email || 'editorial@tjasf.com';
@@ -111,7 +114,7 @@ export default function ReviewDetailPage() {
         emailTo,
         edName,
         manuscript?.title || 'Manuscript',
-        review.manuscript_id.substring(0, 8).toUpperCase(),
+        manuscript ? getManuscriptDisplayCode(manuscript) : review.manuscript_id.substring(0, 8).toUpperCase(),
         'declined'
       );
     } catch (mailErr) {
@@ -124,15 +127,23 @@ export default function ReviewDetailPage() {
   const submitReview = async () => {
     if (!review || !decision) return;
     setSaving(true);
+    const submittedAt = new Date().toISOString();
     const structuredComments = `[GRADES - Originality: ${originality}/5 | Methodology: ${methodology}/5 | Clarity: ${clarity}/5 | Literature: ${literature}/5 | Impact: ${impact}/5]\n\n${comments}`;
     await supabase.from('reviews').update({
       status: 'submitted' as ReviewStatus,
       decision: decision as ReviewDecision,
       comments: structuredComments,
       confidential_notes: confidentialNotes,
-      submitted_at: new Date().toISOString(),
+      submitted_at: submittedAt,
     }).eq('id', review.id);
-    setReview({ ...review, status: 'submitted', decision: decision as ReviewDecision });
+    setReview({
+      ...review,
+      status: 'submitted',
+      decision: decision as ReviewDecision,
+      comments: structuredComments,
+      confidential_notes: confidentialNotes,
+      submitted_at: submittedAt,
+    });
 
     try {
       const emailTo = editor?.email || 'editorial@tjasf.com';
@@ -142,7 +153,7 @@ export default function ReviewDetailPage() {
         emailTo,
         edName,
         manuscript?.title || 'Manuscript',
-        review.manuscript_id.substring(0, 8).toUpperCase(),
+        manuscript ? getManuscriptDisplayCode(manuscript) : review.manuscript_id.substring(0, 8).toUpperCase(),
         'submitted'
       );
     } catch (mailErr) {

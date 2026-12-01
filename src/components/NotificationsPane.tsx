@@ -230,11 +230,17 @@ export default function NotificationsPane({
             const idKey = `author-${m.id}-${m.status}-${m.version}`;
 
             if (m.status === 'revision_requested') {
+              const revLabel =
+                (m as any).editorial_decision === 'minor_revision'
+                  ? 'Minor Revision'
+                  : (m as any).editorial_decision === 'major_revision'
+                    ? 'Major Revision'
+                    : 'Revision';
               items.push({
                 id: idKey,
                 type: 'decision',
-                title: 'Revision Requested by Editor',
-                message: `Revisions requested for "${m.title}". Please upload your revised manuscript.`,
+                title: `${revLabel} Requested by Editor`,
+                message: `${revLabel} requested for "${m.title}". Please upload your revised manuscript.`,
                 link: `/dashboard/manuscripts`,
                 createdAt: m.updated_at || m.created_at,
                 read: readIds.has(idKey),
@@ -245,12 +251,12 @@ export default function NotificationsPane({
               items.push({
                 id: idKey,
                 type: 'decision',
-                title: 'Manuscript Accepted!',
-                message: `Congratulations! "${m.title}" has been accepted for publication.`,
+                title: 'Manuscript Accepted — Submit Final Word & PDF',
+                message: `Congratulations! "${m.title}" has been accepted. Please format it and submit your final Word (.doc/.docx) and PDF files.`,
                 link: `/dashboard/manuscripts`,
                 createdAt: m.updated_at || m.created_at,
                 read: readIds.has(idKey),
-                priority: 'normal',
+                priority: 'high',
                 trackingCode: code
               });
             } else if (m.status === 'under_review') {
