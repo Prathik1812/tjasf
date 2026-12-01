@@ -6,6 +6,7 @@ import { useToast } from '@/components/Toast';
 import { supabase } from '@/lib/supabase';
 import { StatusBadge } from '@/components/DashboardLayout';
 import { getManuscriptDisplayCode } from '@/data/disciplines';
+import { uploadJournalFile } from '@/lib/storage';
 import type { Manuscript, Domain } from '@/types';
 
 interface VersionRecord {
@@ -109,12 +110,8 @@ export default function MyManuscripts() {
     setRevisionError('');
 
     try {
-      const filePath = `manuscripts/${Date.now()}-${file.name}`;
-      const { error: upErr } = await supabase.storage.from('manuscripts').upload(filePath, file);
-      if (upErr) throw upErr;
-
-      const { data: pubData } = supabase.storage.from('manuscripts').getPublicUrl(filePath);
-      setRevisionFileUrl(pubData.publicUrl);
+      const uploaded = await uploadJournalFile(file, 'manuscripts');
+      setRevisionFileUrl(uploaded.publicUrl);
       toast.success('Revision file uploaded successfully.');
     } catch (err: any) {
       setRevisionError('Failed to upload file: ' + (err.message || err));
@@ -186,11 +183,8 @@ export default function MyManuscripts() {
     setUploadingFinalWord(true);
     setFinalError('');
     try {
-      const filePath = `manuscripts/final/${Date.now()}-${file.name}`;
-      const { error: upErr } = await supabase.storage.from('manuscripts').upload(filePath, file);
-      if (upErr) throw upErr;
-      const { data: pubData } = supabase.storage.from('manuscripts').getPublicUrl(filePath);
-      setFinalWordUrl(pubData.publicUrl);
+      const uploaded = await uploadJournalFile(file, 'manuscripts/final');
+      setFinalWordUrl(uploaded.publicUrl);
       toast.success('Formatted Word file uploaded.');
     } catch (err: any) {
       setFinalError('Failed to upload Word file: ' + (err.message || err));
@@ -217,11 +211,8 @@ export default function MyManuscripts() {
     setUploadingFinalPdf(true);
     setFinalError('');
     try {
-      const filePath = `manuscripts/final/${Date.now()}-${file.name}`;
-      const { error: upErr } = await supabase.storage.from('manuscripts').upload(filePath, file);
-      if (upErr) throw upErr;
-      const { data: pubData } = supabase.storage.from('manuscripts').getPublicUrl(filePath);
-      setFinalPdfUrl(pubData.publicUrl);
+      const uploaded = await uploadJournalFile(file, 'manuscripts/final');
+      setFinalPdfUrl(uploaded.publicUrl);
       toast.success('Formatted PDF file uploaded.');
     } catch (err: any) {
       setFinalError('Failed to upload PDF file: ' + (err.message || err));

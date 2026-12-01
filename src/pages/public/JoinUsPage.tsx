@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ChevronRight, ChevronLeft, Upload, Trash2, FileText, Info } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { uploadJournalFile } from '@/lib/storage';
 
 const DOMAINS = [
   "Artificial Intelligence",
@@ -142,12 +143,8 @@ export default function JoinUsPage() {
     setError('');
 
     try {
-      const filePath = `recruitment-cvs/${Date.now()}-${file.name}`;
-      const { error: upErr } = await supabase.storage.from('manuscripts').upload(filePath, file);
-      if (upErr) throw upErr;
-
-      const { data: pubData } = supabase.storage.from('manuscripts').getPublicUrl(filePath);
-      setCvFileUrl(pubData.publicUrl);
+      const uploaded = await uploadJournalFile(file, 'recruitment-cvs');
+      setCvFileUrl(uploaded.publicUrl);
     } catch (err: any) {
       setError('Failed to upload CV file: ' + (err.message || err));
       setCvFileName('');

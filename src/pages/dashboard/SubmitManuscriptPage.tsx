@@ -7,6 +7,7 @@ import { supabase } from '@/lib/supabase';
 import { sendSubmissionEmail, sendCoAuthorConsentEmail } from '@/lib/email';
 import { DOMAIN_DISCIPLINES, findSubject } from '@/data/disciplines';
 import { parsePdfManuscript } from '@/lib/pdfParser';
+import { uploadJournalFile } from '@/lib/storage';
 import type { Domain } from '@/types';
 
 interface Author {
@@ -260,15 +261,8 @@ export default function SubmitManuscriptPage() {
     setError('');
 
     try {
-      const filePath = `manuscripts/${Date.now()}-${file.name}`;
-      const { error: upErr } = await supabase.storage.from('manuscripts').upload(filePath, file);
-      if (upErr) {
-        setError('Failed to upload file: ' + upErr.message);
-        toast.error('Failed to upload file: ' + upErr.message);
-        return;
-      }
-      const { data: pubData } = supabase.storage.from('manuscripts').getPublicUrl(filePath);
-      setFileUrl(pubData.publicUrl);
+      const uploaded = await uploadJournalFile(file, 'manuscripts');
+      setFileUrl(uploaded.publicUrl);
       toast.success('Manuscript file uploaded successfully.');
 
       // Extract details dynamically if fields are still empty and document is TJASF compliant
@@ -317,18 +311,19 @@ export default function SubmitManuscriptPage() {
     setUploadingPlagiarism(true);
     setError('');
 
-    const filePath = `plagiarism-reports/${Date.now()}-${file.name}`;
-    const { error: upErr } = await supabase.storage.from('manuscripts').upload(filePath, file);
-    if (upErr) {
-      setError('Failed to upload plagiarism report: ' + upErr.message);
-      toast.error('Failed to upload plagiarism report: ' + upErr.message);
+    try {
+      const uploaded = await uploadJournalFile(file, 'plagiarism-reports');
+      setPlagiarismFileUrl(uploaded.publicUrl);
+      toast.success('Plagiarism report uploaded successfully.');
+    } catch (err: any) {
+      setError('Failed to upload plagiarism report: ' + (err.message || err));
+      toast.error('Failed to upload plagiarism report: ' + (err.message || err));
+      setPlagiarismFileName('');
+      setPlagiarismFileUrl('');
+    } finally {
       setUploadingPlagiarism(false);
-      return;
+      e.target.value = '';
     }
-    const { data: pubData } = supabase.storage.from('manuscripts').getPublicUrl(filePath);
-    setPlagiarismFileUrl(pubData.publicUrl);
-    setUploadingPlagiarism(false);
-    toast.success('Plagiarism report uploaded successfully.');
   };
 
   const handleSubmit = async () => {
