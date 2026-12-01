@@ -188,11 +188,72 @@ export default function ManuscriptEditorPage() {
     );
   };
 
+  const syncPublishedArticleRecord = async (ms: Manuscript) => {
+    try {
+      const { data: existingArticle } = await supabase
+        .from('articles')
+        .select('id')
+        .eq('manuscript_id', ms.id)
+        .maybeSingle();
+
+      const { data: msAuthors } = await supabase
+        .from('manuscript_authors')
+        .select('name, sort_order')
+        .eq('manuscript_id', ms.id)
+        .order('sort_order', { ascending: true });
+
+      const authorsText =
+        msAuthors && msAuthors.length > 0
+          ? msAuthors.map((a: { name: string }) => a.name).filter(Boolean).join(', ')
+          : submitter?.full_name || 'TJASF Author';
+
+      const domainLabel =
+        domains.find((d) => d.id === ms.domain_id)?.name || ms.subject_name || 'Research';
+
+      const fallbackPdf = fileVersions.find((v) => v.file_name.startsWith('[FINAL PDF]'));
+      const pdfUrlToUse = ms.final_pdf_url || fallbackPdf?.file_url || ms.file_url || '';
+
+      const { data: latestIssue } = await supabase
+        .from('issues')
+        .select('id')
+        .order('publication_date', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      const articlePayload = {
+        manuscript_id: ms.id,
+        issue_id: latestIssue?.id || null,
+        title: ms.title,
+        authors: authorsText,
+        abstract: ms.abstract || '',
+        keywords: ms.keywords || [],
+        reference_text: ms.reference_text || '',
+        domain: domainLabel,
+        pdf_url: pdfUrlToUse,
+        article_id: getManuscriptDisplayCode(ms),
+        publication_date: new Date().toISOString().slice(0, 10),
+      };
+
+      if (existingArticle) {
+        await supabase.from('articles').update(articlePayload).eq('id', existingArticle.id);
+      } else {
+        await supabase.from('articles').insert(articlePayload);
+      }
+    } catch (syncErr) {
+      console.warn('Could not sync published article record:', syncErr);
+    }
+  };
+
   const updateStatus = async (status: ManuscriptStatus) => {
     if (!manuscript) return;
     setUpdating(true);
     await supabase.from('manuscripts').update({ status, updated_at: new Date().toISOString() }).eq('id', manuscript.id);
-    setManuscript({ ...manuscript, status });
+    const updatedMs = { ...manuscript, status };
+    setManuscript(updatedMs);
+
+    if (status === 'published') {
+      await syncPublishedArticleRecord(updatedMs);
+    }
 
     // Send automated status update email to author for decisions
     if (submitter && ['accepted', 'rejected', 'revision_requested'].includes(status)) {
@@ -219,6 +280,8 @@ export default function ManuscriptEditorPage() {
         console.error('Failed to send status update email:', err);
         toast.info(`Status updated to ${status.replace(/_/g, ' ')}.`);
       }
+    } else if (status === 'published') {
+      toast.success('Manuscript published and added to public journal articles!');
     } else {
       toast.success(`Manuscript status updated to ${status.replace(/_/g, ' ')}.`);
     }

@@ -217,6 +217,26 @@ function sortPageItems(items: PdfItem[]): PdfItem[] {
   });
 }
 
+async function loadPdfProxy(typedArray: Uint8Array): Promise<pdfjsLib.PDFDocumentProxy> {
+  try {
+    const loadingTask = pdfjs.getDocument({
+      data: typedArray,
+      useSystemFonts: true,
+      disableFontFace: true,
+    });
+    return await loadingTask.promise;
+  } catch (loadErr) {
+    console.warn('Standard PDF worker failed, retrying with fallback settings:', loadErr);
+    const fallbackTask = pdfjs.getDocument({
+      data: typedArray,
+      useSystemFonts: true,
+      disableFontFace: true,
+      disableWorker: true,
+    } as any);
+    return await fallbackTask.promise;
+  }
+}
+
 /**
  * Extracts metadata from an academic PDF manuscript and validates
  * strictly against the official TJASF journal template.
@@ -225,25 +245,7 @@ export async function parsePdfManuscript(file: File): Promise<ExtractedManuscrip
   try {
     const arrayBuffer = await file.arrayBuffer();
     const typedArray = new Uint8Array(arrayBuffer);
-
-    let pdf: pdfjsLib.PDFDocumentProxy;
-    try {
-      const loadingTask = pdfjs.getDocument({
-        data: typedArray,
-        useSystemFonts: true,
-        disableFontFace: true,
-      });
-      pdf = await loadingTask.promise;
-    } catch (loadErr) {
-      console.warn('Standard PDF worker failed, retrying with fallback settings:', loadErr);
-      const fallbackTask = pdfjs.getDocument({
-        data: typedArray,
-        useSystemFonts: true,
-        disableFontFace: true,
-        disableWorker: true,
-      } as any);
-      pdf = await fallbackTask.promise;
-    }
+    const pdf = await loadPdfProxy(typedArray);
 
     if (!pdf || pdf.numPages === 0) return null;
 
@@ -732,6 +734,144 @@ export async function parsePdfManuscript(file: File): Promise<ExtractedManuscrip
     };
   } catch (err) {
     console.error('parsePdfManuscript error:', err);
+    return null;
+  }
+}
+
+export interface ArticleSectionBlock {
+  heading: string;
+  content: string;
+}
+
+export interface ExtractedArticleSections {
+  introduction: string;
+  sections: ArticleSectionBlock[];
+  figures: string[];
+  footnotes: string[];
+}
+
+/**
+ * Extracts readable sections (Introduction, body headings, figure captions, footnotes)
+ * from a published article PDF URL for structured web article display.
+ */
+export async function extractArticleSectionsFromUrl(
+  pdfUrl: string
+): Promise<ExtractedArticleSections | null> {
+  if (!pdfUrl || !pdfUrl.toLowerCase().includes('.pdf')) return null;
+
+  try {
+    const response = await fetch(pdfUrl);
+    if (!response.ok) return null;
+    const arrayBuffer = await response.arrayBuffer();
+    const typedArray = new Uint8Array(arrayBuffer);
+    const pdf = await loadPdfProxy(typedArray);
+    if (!pdf || pdf.numPages === 0) return null;
+
+    const pageTexts: string[] = [];
+    const maxPages = Math.min(pdf.numPages, 15);
+    for (let p = 1; p <= maxPages; p++) {
+      const page = await pdf.getPage(p);
+      const content = await page.getTextContent();
+      const rawItems: PdfItem[] = [];
+      for (const item of content.items as any[]) {
+        if (item.str && item.str.trim()) {
+          rawItems.push({
+            str: item.str.trim(),
+            height: Math.abs(item.transform?.[3] || item.height || 10),
+            y: Math.round((item.transform?.[5] || 0) * 10) / 10,
+            x: Math.round((item.transform?.[4] || 0) * 10) / 10,
+          });
+        }
+      }
+      const sorted = sortPageItems(rawItems);
+      let pageStr = '';
+      let prevY = sorted.length > 0 ? sorted[0].y : 0;
+      for (const it of sorted) {
+        if (Math.abs(it.y - prevY) > 6) {
+          pageStr += '\n' + it.str;
+        } else {
+          pageStr += (pageStr.endsWith('\n') || pageStr === '' ? '' : ' ') + it.str;
+        }
+        prevY = it.y;
+      }
+      pageTexts.push(pageStr);
+    }
+
+    const fullText = pageTexts.join('\n');
+
+    // Locate Introduction start
+    const introStartMatch = fullText.match(/(?:^|\n)\s*((?:I|1)\.\s*INTRODUCTION|INTRODUCTION)\b/i);
+    let bodyText = '';
+    if (introStartMatch && introStartMatch.index !== undefined) {
+      bodyText = fullText.slice(introStartMatch.index).trim();
+    } else {
+      // Fallback: start after Keywords / Index Terms
+      const kwIdx = fullText.search(/(?:index\s*terms|keywords|key\s*words)\s*[-–—:]/i);
+      bodyText = kwIdx !== -1 ? fullText.slice(kwIdx).trim() : fullText;
+    }
+
+    // Stop before References section
+    const refStopIdx = bodyText.search(/\n\s*(?:REFERENCES|BIBLIOGRAPHY)\b/i);
+    if (refStopIdx !== -1) {
+      bodyText = bodyText.slice(0, refStopIdx).trim();
+    }
+
+    // Split into structured sections by Roman numerals (I., II., ...) or numbered headings (1., 2., ...)
+    const sectionHeadingRegex = /(?:^|\n)\s*((?:[IVX]{1,4}\.|[1-9]\d?\.)\s+[A-Z][A-Za-z0-9\s,&\-:/]{2,70})(?=\n|$)/g;
+    const matches = Array.from(bodyText.matchAll(sectionHeadingRegex));
+    const sections: ArticleSectionBlock[] = [];
+
+    if (matches.length > 0) {
+      for (let i = 0; i < matches.length; i++) {
+        const cur = matches[i];
+        const heading = cur[1].trim();
+        const startPos = (cur.index || 0) + cur[0].length;
+        const endPos = i + 1 < matches.length ? (matches[i + 1].index || bodyText.length) : bodyText.length;
+        const rawContent = bodyText.slice(startPos, endPos).trim();
+        const cleanedContent = cleanExtractedParagraphs(rawContent);
+        if (cleanedContent) {
+          sections.push({ heading, content: cleanedContent });
+        }
+      }
+    } else if (bodyText) {
+      sections.push({
+        heading: 'I. Introduction',
+        content: cleanExtractedParagraphs(bodyText.slice(0, 3500)),
+      });
+    }
+
+    const introduction =
+      sections.length > 0 ? sections[0].content : cleanExtractedParagraphs(bodyText.slice(0, 1800));
+
+    // Extract Figure captions
+    const figureMatches = Array.from(
+      fullText.matchAll(/(?:^|\n)\s*((?:Fig\.|Figure)\s+\d+[\.:]\s*[^\n]+(?:\n(?![A-Z0-9]+\.\s)[^\n]{10,120})?)/gi)
+    );
+    const figures = Array.from(
+      new Set(
+        figureMatches
+          .map((m) => cleanExtractedParagraphs(m[1]))
+          .filter((cap) => cap.length > 8 && cap.length < 400)
+      )
+    );
+
+    // Extract Footnotes / correspondence notes from Page 1
+    const page1Lines = (pageTexts[0] || '').split('\n');
+    const footnotes = page1Lines
+      .map((l) => l.trim())
+      .filter((l) =>
+        /^(\*|†|‡|Manuscript received|Corresponding author|This work was supported|Funding)/i.test(l)
+      )
+      .slice(0, 6);
+
+    return {
+      introduction,
+      sections,
+      figures,
+      footnotes,
+    };
+  } catch (err) {
+    console.warn('Could not extract article sections from PDF URL:', err);
     return null;
   }
 }

@@ -9,7 +9,9 @@ export default function LoginPage() {
   const { signIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = (location.state as { from?: string })?.from || '/dashboard';
+  const redirectParam = new URLSearchParams(location.search).get('redirect');
+  const safeRedirect = redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//') ? redirectParam : null;
+  const from = (location.state as { from?: string })?.from || safeRedirect || '/dashboard';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
