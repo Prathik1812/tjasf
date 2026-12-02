@@ -257,7 +257,6 @@ export default function HomePage() {
                 return (
                   <div key={a.id} className="bg-white rounded-none border border-[#e6e5e0] p-5 flex flex-col justify-between">
                     <div>
-                      <p className="text-xs text-[#667082] mb-2">{new Date(a.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
                       <h3 className="font-semibold text-[#102342] mb-2">{a.title}</h3>
                       <p className={`text-sm text-[#667082] leading-relaxed ${isExpanded ? '' : 'line-clamp-3'}`}>
                         {a.body}

@@ -137,7 +137,6 @@ export default function ManageAnnouncementsPage() {
                   {a.pinned && <Pin size={14} className="text-[#eb5526]" />}
                   <h3 className="font-semibold text-[#102342] text-base">{a.title}</h3>
                 </div>
-                <p className="text-xs text-[#667082] mt-1">{new Date(a.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })}</p>
                 <p className="text-sm text-[#667082] mt-2 leading-relaxed whitespace-pre-line">{a.body}</p>
               </div>
               <div className="flex items-center gap-3 ml-6 pt-1">
