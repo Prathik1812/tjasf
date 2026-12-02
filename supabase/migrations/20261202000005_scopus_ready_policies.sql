@@ -1,6 +1,6 @@
 -- Comprehensive Scopus / COPE-aligned policy update for TJASF
 -- Fixes peer-review details, optional plagiarism upload, transparent retractions,
--- Zenodo & Internet Archive preservation, and adds Publication Ethics, Appeals, and Revenue Independence.
+-- Internet Archive preservation, and adds Publication Ethics, Appeals, and Funding Independence.
 
 INSERT INTO public.policies (slug, title, category, content, last_updated) VALUES
   (
@@ -107,7 +107,7 @@ TJASF maintains a strict zero-tolerance policy toward plagiarism, data fabricati
     'TJASF ensures long-term digital preservation and permanent accessibility of its published scholarly record.
 
 ### 1. Journal-Level Digital Preservation
-- All published articles, metadata, and full-text PDFs are archived and preserved via **Zenodo** (persistent archival deposits) and the **Internet Archive**, alongside redundant cloud object storage infrastructure, ensuring continued public access even in the event of platform downtime or operational changes.
+- All published articles, metadata, and full-text PDFs are archived and preserved via the **Internet Archive**, alongside redundant cloud object storage infrastructure, ensuring continued public access even in the event of platform downtime or operational changes.
 
 ### 2. Author Self-Archiving
 - Under our **CC BY 4.0** open-access policy, authors are permitted and encouraged to deposit all versions of their manuscript—including the submitted preprint, accepted author manuscript, and published Version of Record—in institutional repositories, subject archives, or personal websites immediately upon publication without embargo, with proper citation to the published TJASF article.',
@@ -176,7 +176,7 @@ All manuscripts undergo a single standard, rigorous double-blind peer review (ap
 - **Misconduct Action**: Editors investigate suspected misconduct, plagiarism, or unethical practices promptly in accordance with COPE procedures.
 
 ### 4. Responsibilities of the Publisher
-- The publisher protects editorial independence from commercial influence, maintains long-term digital preservation (**Zenodo** and **Internet Archive**), and cooperates on corrections, expressions of concern, and retractions whenever required.',
+- The publisher protects editorial independence from commercial influence, maintains long-term digital preservation (**Internet Archive**), and cooperates on corrections, expressions of concern, and retractions whenever required.',
     now()
   ),
   (
@@ -195,15 +195,12 @@ All manuscripts undergo a single standard, rigorous double-blind peer review (ap
   ),
   (
     'revenue-and-advertising',
-    'Revenue, Advertising & Editorial Independence',
+    'Funding & Editorial Independence',
     'Fees',
     '### 1. Funding & Business Model
 - **Self-Funded Open Access**: TJASF is self-funded by its publisher (TJASF Editorial Office, Hyderabad, India) and operates with **$0 USD** submission fees and **$0 USD** Article Processing Charges (APCs).
 
-### 2. No Commercial Advertising
-- TJASF does **not** host third-party commercial advertisements, banner ads, sponsored articles, or paid promotional placements on its website or inside published PDFs.
-
-### 3. Editorial Independence
+### 2. Editorial Independence
 - Journal finances, operational funding, and institutional affiliations have **zero influence** over peer review, reviewer selection, or editorial acceptance decisions.',
     now()
   )

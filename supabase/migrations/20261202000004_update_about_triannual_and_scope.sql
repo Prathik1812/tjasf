@@ -22,7 +22,7 @@ By fostering the exchange of novel ideas, advanced methodologies, and real-world
   ),
   (
     'about_open_access',
-    'TJASF is 100% immediate open access with zero embargo periods and zero fees ($0 USD). Authors retain full copyright under Creative Commons Attribution 4.0 (CC BY 4.0). Published articles are digitally preserved via Zenodo and the Internet Archive.'
+    'TJASF is 100% immediate open access with zero embargo periods and zero fees ($0 USD). Authors retain full copyright under Creative Commons Attribution 4.0 (CC BY 4.0). Published articles are digitally preserved via the Internet Archive.'
   )
 ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;
 

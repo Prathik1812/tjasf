@@ -35,7 +35,6 @@ export default function Layout() {
               <Search size={12} /> Search
             </Link>
             <Link to="/about" className="hover:text-white transition-colors hidden sm:inline">About TJASF</Link>
-            <Link to="/contact" className="hover:text-white transition-colors hidden sm:inline">Contact</Link>
             {profile ? (
               <>
                 <Link to="/dashboard" className="text-[#ff916d] hover:text-white font-semibold transition-colors">Dashboard</Link>
