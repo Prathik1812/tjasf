@@ -1,6 +1,6 @@
 import { Link, NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useState } from 'react';
-import { ArrowRight, Menu, X, Download, Globe } from 'lucide-react';
+import { ArrowRight, Menu, X, Download, Globe, Search } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import EthicsStandards from '@/components/EthicsStandards';
 
@@ -18,21 +18,24 @@ export default function Layout() {
   const navItems = [
     { to: '/about', label: 'About' },
     { to: '/editorial-board', label: 'Editorial Board' },
+    { to: '/author-guidelines', label: 'Author Guidelines' },
     { to: '/current-issue', label: 'Current Issue' },
     { to: '/archives', label: 'Archives' },
     { to: '/policies', label: 'Policies' },
-    { to: '/search', label: 'Search' },
     { to: '/contact', label: 'Contact' },
   ];
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fbfaf8]">
       <div className="bg-[#08172f] text-[#dbe1eb] text-[11px] tracking-wide">
-        <div className="max-w-[1160px] mx-auto px-8 flex items-center justify-between h-9">
-          <span>Advancing knowledge across scientific frontiers</span>
-          <div className="flex gap-6">
-            <Link to="/about" className="hover:text-white transition-colors">About TJASF</Link>
-            <Link to="/contact" className="hover:text-white transition-colors">Contact</Link>
+        <div className="max-w-[1160px] mx-auto px-8 flex items-center justify-between h-9 gap-4">
+          <span className="truncate">Advancing knowledge across scientific frontiers</span>
+          <div className="flex items-center gap-4 sm:gap-6 shrink-0">
+            <Link to="/search" className="hover:text-white transition-colors inline-flex items-center gap-1">
+              <Search size={12} /> Search
+            </Link>
+            <Link to="/about" className="hover:text-white transition-colors hidden sm:inline">About TJASF</Link>
+            <Link to="/contact" className="hover:text-white transition-colors hidden sm:inline">Contact</Link>
             {profile ? (
               <button onClick={handleSignOut} className="hover:text-white transition-colors">Sign out</button>
             ) : (
@@ -43,39 +46,42 @@ export default function Layout() {
       </div>
 
       <header className="bg-[#fbfaf8] border-b border-[#e6e5e0] sticky top-0 z-50">
-        <div className="max-w-[1160px] mx-auto px-8 flex items-center justify-between h-[92px] gap-10">
-          <Link to="/" aria-label="TJASF home" className="brand">
+        <div className="max-w-[1160px] mx-auto px-8 flex items-center justify-between h-[92px] gap-6">
+          <Link to="/" aria-label="TJASF home" className="brand shrink-0">
             <img src="/assets/images/TJASF_logo_light.svg" alt="TJASF" />
           </Link>
-          <button className="hidden max-md:block bg-none border-0 text-[#102342]" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
+          <button className="lg:hidden bg-none border-0 text-[#102342]" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
-          <nav className={`${menuOpen ? 'flex' : 'flex'} items-center gap-7 text-[13px] font-semibold text-[#27334a] max-md:hidden`}>
+          <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[12px] xl:text-[13px] font-semibold text-[#27334a]">
             {navItems.map((item) => (
-              <NavLink key={item.to} to={item.to} viewTransition className={({ isActive }) => `hover:text-[#eb5526] transition-colors ${isActive ? 'text-[#eb5526]' : ''}`}>
+              <NavLink key={item.to} to={item.to} viewTransition className={({ isActive }) => `whitespace-nowrap hover:text-[#eb5526] transition-colors ${isActive ? 'text-[#eb5526]' : ''}`}>
                 {item.label}
               </NavLink>
             ))}
             {profile && (
-              <NavLink to="/dashboard" viewTransition className={({ isActive }) => `hover:text-[#eb5526] transition-colors ${isActive ? 'text-[#eb5526]' : ''}`}>
+              <NavLink to="/dashboard" viewTransition className={({ isActive }) => `whitespace-nowrap hover:text-[#eb5526] transition-colors ${isActive ? 'text-[#eb5526]' : ''}`}>
                 Dashboard
               </NavLink>
             )}
-            <a href="/assets/templates/TJASF_PaperTemplate.docx" download className="text-[#27334a] border-l border-[#d8d8d1] pl-7 flex items-center gap-2 hover:text-[#eb5526] transition-colors">
-              <Download size={15} /> Download Template
+            <a href="/assets/templates/TJASF_PaperTemplate.docx" download className="whitespace-nowrap text-[#27334a] border-l border-[#d8d8d1] pl-4 xl:pl-5 flex items-center gap-1.5 hover:text-[#eb5526] transition-colors">
+              <Download size={14} /> Download Template
             </a>
-            <Link to="/dashboard/submit" className="text-[#eb5526] border-l border-[#d8d8d1] pl-7 flex items-center gap-2 hover:text-[#d7461c] transition-colors">
-              Submit your paper <ArrowRight size={15} />
+            <Link to="/dashboard/submit" className="whitespace-nowrap text-[#eb5526] border-l border-[#d8d8d1] pl-4 xl:pl-5 flex items-center gap-1.5 hover:text-[#d7461c] transition-colors">
+              Submit your paper <ArrowRight size={14} />
             </Link>
           </nav>
         </div>
         {menuOpen && (
-          <div className="md:hidden border-t border-[#e6e5e0] bg-[#fbfaf8] px-8 py-5 flex flex-col gap-4 text-sm font-semibold text-[#27334a]">
+          <div className="lg:hidden border-t border-[#e6e5e0] bg-[#fbfaf8] px-8 py-5 flex flex-col gap-4 text-sm font-semibold text-[#27334a]">
             {navItems.map((item) => (
               <NavLink key={item.to} to={item.to} onClick={() => setMenuOpen(false)} className="hover:text-[#eb5526]">
                 {item.label}
               </NavLink>
             ))}
+            <NavLink to="/search" onClick={() => setMenuOpen(false)} className="hover:text-[#eb5526] inline-flex items-center gap-2">
+              <Search size={15} /> Search
+            </NavLink>
             {profile && (
               <NavLink to="/dashboard" onClick={() => setMenuOpen(false)} className="hover:text-[#eb5526]">Dashboard</NavLink>
             )}
@@ -107,6 +113,7 @@ export default function Layout() {
           <div className="flex flex-col gap-3 text-xs">
             <strong className="text-white text-[11px] uppercase tracking-wider mb-2">Publish with us</strong>
             <Link to="/dashboard/submit" className="hover:text-white">Submit a manuscript</Link>
+            <Link to="/author-guidelines" className="hover:text-white">Author Guidelines</Link>
             <Link to="/editorial-board" className="hover:text-white">Editorial Board</Link>
             <Link to="/join" className="hover:text-white">Join the Editorial Board</Link>
             <Link to="/policies" className="hover:text-white">Publication ethics</Link>

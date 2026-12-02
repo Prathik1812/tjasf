@@ -10,6 +10,7 @@ import TopProgressBar from '@/components/TopProgressBar';
 import HomePage from '@/pages/public/HomePage';
 import AboutPage from '@/pages/public/AboutPage';
 import EditorialBoardPage from '@/pages/public/EditorialBoardPage';
+import AuthorGuidelinesPage from '@/pages/public/AuthorGuidelinesPage';
 import PoliciesPage from '@/pages/public/PoliciesPage';
 import CurrentIssuePage from '@/pages/public/CurrentIssuePage';
 import ArchivesPage from '@/pages/public/ArchivesPage';
@@ -58,6 +59,7 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/editorial-board" element={<EditorialBoardPage />} />
+              <Route path="/author-guidelines" element={<AuthorGuidelinesPage />} />
               <Route path="/policies" element={<PoliciesPage />} />
               <Route path="/policies/:slug" element={<PoliciesPage />} />
               <Route path="/current-issue" element={<CurrentIssuePage />} />
