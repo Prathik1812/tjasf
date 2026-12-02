@@ -46,23 +46,15 @@ ON CONFLICT (slug) DO NOTHING;
 -- ============ SEED HOMEPAGE CONTENT ============
 INSERT INTO homepage_content (key, value) VALUES
   ('about_title', 'The Journal of Advanced Scientific Frontiers'),
-  ('about_intro', 'TJASF is an international, peer-reviewed, open-access journal that aims to promote and disseminate original research, innovative ideas, and practical advancements across a wide spectrum of disciplines within science, engineering, and technology.'),
-  ('about_aims', 'Our mission is to provide academics, researchers, engineers, and practitioners with a platform to share their innovative findings and insights that contribute to technological progress, sustainable development, and interdisciplinary integration. We welcome research articles, review papers, technical notes, case studies, and short communications that exhibit academic rigor, originality, and clarity in the following fields:
+  ('about_intro', 'The Journal of Advanced Scientific Frontiers (TJASF) is a tri-annually published, open-access journal dedicated to publishing high-quality research across science, engineering, and technology.'),
+  ('about_aims', 'The Journal of Advanced Scientific Frontiers (TJASF) is an international, peer-reviewed journal dedicated to publishing high-quality original research articles, review papers, short communications, and case studies that advance the theory, methodologies, and practical applications of modern science, engineering, and technology. The journal serves as a multidisciplinary platform for researchers, academics, industry professionals, and practitioners to disseminate innovative findings and emerging developments across scientific frontiers.
 
-- Applied and Pure Sciences
-- Electrical, Mechanical, Civil, and Chemical Engineering
-- Computer Science and Information Technology
-- Artificial Intelligence and Machine Learning
-- Robotics and Automation
-- Materials Science and Nanotechnology
-- Environmental Science and Sustainable Technologies
-- Medical and Allied Health Sciences
-- Biomedical Sciences
-- Pharmaceutical and Cosmetic Science
-- Renewable Energy and Smart Grid Systems
-- Internet of Things (IoT) and Embedded Systems
-- Data Science and Cloud Computing'),
-  ('about_editorial', 'All manuscripts undergo rigorous peer review by qualified experts in the field. We follow a double-blind review process to ensure fairness and objectivity. Our editorial board comprises distinguished researchers from institutions worldwide.'),
+The journal welcomes contributions spanning a broad range of topics, including physical sciences, computational sciences, environmental systems, engineering disciplines, artificial intelligence, data science, cybersecurity, robotics, materials science, mathematics, renewable energy, and smart technologies. We encourage submissions that bridge traditional boundaries and offer new perspectives on scientific challenges.
+
+TJASF particularly encourages research that demonstrates a transformative impact across diverse application domains. These include engineering and technology, renewable energy and smart grids, transportation and autonomous mobility, smart cities, agriculture, environmental sustainability, education, finance, manufacturing, industrial automation, and public services.
+
+By fostering the exchange of novel ideas, advanced methodologies, and real-world implementations, TJASF aims to promote the responsible development and deployment of scientific and technological innovations that contribute to scientific advancement, technological innovation, economic growth, and societal well-being.'),
+  ('about_editorial', 'All manuscripts undergo a rigorous double-blind peer review process to ensure academic integrity and objectivity. The initial screening by editorial board members takes 7–10 days. Shortlisted manuscripts are evaluated by two independent subject matter expert reviewers for double-blind peer review (approx. 4–6 weeks). Final decisions are made by the handling editor or Editor-in-Chief based on reviewer feedback.'),
   ('about_open_access', 'TJASF is fully open access. All published articles are freely available to readers worldwide without subscription fees. Authors retain copyright of their work under a Creative Commons license.'),
   ('about_indexing', 'TJASF is committed to achieving broad indexing coverage. In the future, we are rigorously working to include ourselves in major databases.'),
   ('hero_title', 'Where bold ideas move science forward.'),
