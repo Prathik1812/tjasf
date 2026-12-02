@@ -89,12 +89,11 @@ export default function RegisterPage() {
   const meetsSpecial = /[^A-Za-z0-9]/.test(password);
 
   return (
-    <AuthSplitLayout maxWidthClass="max-w-[480px]">
-      <div className="bg-white rounded-none border border-[#e6e5e0] p-8">
-        <h1 className="font-['Playfair_Display'] !text-3xl !font-medium !mt-0 !mb-2 text-[#102342]">Create an account</h1>
-        <p className="text-sm text-[#667082] mb-6">Join the TJASF community to submit manuscripts and participate in peer review.</p>
-          {error && <div className="bg-red-50 border border-red-200 rounded-none p-3 mb-4 text-sm text-red-700">{error}</div>}
-          <form onSubmit={handleSubmit} className="space-y-4">
+    <AuthSplitLayout maxWidthClass="max-w-[440px]">
+      <h1 className="font-['Playfair_Display'] !text-3xl !font-medium !mt-0 !mb-2 text-[#102342]">Create an account</h1>
+      <p className="text-sm text-[#667082] mb-7">Join the TJASF community to submit manuscripts and participate in peer review.</p>
+      {error && <div className="bg-red-50 border border-red-200 rounded-none p-3 mb-5 text-sm text-red-700">{error}</div>}
+      <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-sm font-semibold text-[#102342] mb-1">Full Name</label>
               <input type="text" required value={fullName} onChange={(e) => setFullName(e.target.value)} className="w-full border border-[#d8d8d1] rounded-none px-4 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
@@ -140,7 +139,7 @@ export default function RegisterPage() {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] text-[#667082] bg-[#fbfaf8] border border-[#e6e5e0] rounded-none p-2">
+                  <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] text-[#667082] pt-1">
                     <div className="flex items-center gap-1">
                       <span className={meetsLength ? 'text-emerald-600 font-bold' : 'text-red-500'}>
                         {meetsLength ? '✓' : '✗'}
@@ -177,10 +176,9 @@ export default function RegisterPage() {
               {loading ? 'Creating account...' : 'Create Account'}
             </button>
           </form>
-          <p className="text-sm text-[#667082] text-center mt-6">
-            Already have an account? <Link to="/login" className="text-[#eb5526] font-semibold hover:underline">Sign in</Link>
-          </p>
-      </div>
+      <p className="text-sm text-[#667082] mt-7">
+        Already have an account? <Link to="/login" className="text-[#eb5526] font-semibold hover:underline">Sign in</Link>
+      </p>
     </AuthSplitLayout>
   );
 }

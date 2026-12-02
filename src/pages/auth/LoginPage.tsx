@@ -107,14 +107,13 @@ export default function LoginPage() {
   };
 
   return (
-    <AuthSplitLayout maxWidthClass="max-w-[440px]">
-      <div className="bg-white rounded-none border border-[#e6e5e0] p-8">
-        <h1 className="font-['Playfair_Display'] !text-3xl !font-medium !mt-0 !mb-2 text-[#102342]">Welcome back</h1>
-        <p className="text-sm text-[#667082] mb-6">Sign in to access your TJASF dashboard.</p>
-          
-          {error && <div className="bg-red-50 border border-red-200 rounded-none p-3 mb-4 text-sm text-red-700">{error}</div>}
-          
-          <form onSubmit={handleSubmit} className="space-y-4">
+    <AuthSplitLayout maxWidthClass="max-w-[420px]">
+      <h1 className="font-['Playfair_Display'] !text-3xl !font-medium !mt-0 !mb-2 text-[#102342]">Welcome back</h1>
+      <p className="text-sm text-[#667082] mb-7">Sign in to access your TJASF dashboard.</p>
+
+      {error && <div className="bg-red-50 border border-red-200 rounded-none p-3 mb-5 text-sm text-red-700">{error}</div>}
+
+      <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="block text-sm font-semibold text-[#102342] mb-1">Email</label>
               <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border border-[#d8d8d1] rounded-none px-4 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
@@ -168,10 +167,9 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <p className="text-sm text-[#667082] text-center mt-6">
-            Don't have an account? <Link to="/register" className="text-[#eb5526] font-semibold hover:underline">Create one</Link>
-          </p>
-      </div>
+      <p className="text-sm text-[#667082] mt-7">
+        Don't have an account? <Link to="/register" className="text-[#eb5526] font-semibold hover:underline">Create one</Link>
+      </p>
     </AuthSplitLayout>
   );
 }
