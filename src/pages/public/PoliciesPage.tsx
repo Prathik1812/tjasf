@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
+import EthicsStandards from '@/components/EthicsStandards';
 import type { Policy } from '@/types';
 
 function parseMarkdown(text: string) {
@@ -286,6 +287,10 @@ export default function PoliciesPage() {
               >
                 Download Template (.docx)
               </a>
+            </div>
+
+            <div className="mt-8">
+              <EthicsStandards variant="light" compact />
             </div>
           </aside>
           <div className="min-w-0">

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import Loader from '@/components/Loader';
+import EthicsStandards from '@/components/EthicsStandards';
 import type { HomepageContent } from '@/types';
 
 export default function AboutPage() {
@@ -58,12 +59,17 @@ By fostering the exchange of novel ideas, advanced methodologies, and real-world
         <h2 className="font-['Playfair_Display'] font-medium text-2xl text-[#102342] mt-10 mb-3">Publisher Imprint</h2>
         <p className="whitespace-pre-line text-sm text-[#667082] leading-relaxed">
           <strong>Publisher:</strong> TJASF Editorial Office<br />
-          <strong>Contact:</strong> editor@tjasf.com | editorial@tjasf.com
+          <strong>Contact:</strong> editor@tjasf.com | editorial@tjasf.com<br />
+          <strong>Address:</strong> Plot no 10, Sai Sri Enclave, Vijayapuri colony, 3rd lane, Chowdaryguda, Narapally, Ghatkesar, Hyderabad, Medchal-Malkajgiri - 500088
         </p>
         <h2 className="font-['Playfair_Display'] font-medium text-2xl text-[#102342] mt-10 mb-3">Indexing &amp; Impact</h2>
         <p className="whitespace-pre-line text-sm text-[#667082] leading-relaxed">
           {content.about_indexing || 'TJASF is committed to achieving broad indexing coverage. In the future, we are rigorously working to include ourselves in major databases.'}
         </p>
+      </div>
+
+      <div className="mt-14 pt-10 border-t border-[#e6e5e0]">
+        <EthicsStandards variant="light" />
       </div>
     </div>
   );

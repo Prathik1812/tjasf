@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet, useNavigate, useLocation } from 'react-router-do
 import { useState } from 'react';
 import { ArrowRight, Menu, X, Download, Globe } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import EthicsStandards from '@/components/EthicsStandards';
 
 export default function Layout() {
   const { profile, signOut } = useAuth();
@@ -121,7 +122,15 @@ export default function Layout() {
                 <Link to="/register" className="hover:text-white">Create an account</Link>
               </>
             )}
+            <p className="text-[11px] text-[#8390a2] leading-relaxed mt-2">
+              Plot no 10, Sai Sri Enclave, Vijayapuri colony, 3rd lane, Chowdaryguda, Narapally, Ghatkesar, Hyderabad, Medchal-Malkajgiri - 500088
+            </p>
           </div>
+        </div>
+
+        {/* Ethics & Standards */}
+        <div className="max-w-[1160px] mx-auto px-8 pb-10">
+          <EthicsStandards variant="dark" />
         </div>
 
         {/* Social & Locale Bar (Elsevier style) */}
