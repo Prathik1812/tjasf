@@ -110,17 +110,9 @@ export default function PolicyDirectoryView({
           <div className="min-w-0">
             {activePolicy ? (
               <div className="bg-white rounded-none border border-[#e6e5e0] p-8 shadow-sm">
-                <h2 className="font-['Playfair_Display'] font-medium text-3xl text-[#102342] mb-2">
+                <h2 className="font-['Playfair_Display'] font-medium text-3xl text-[#102342] mb-6">
                   {activePolicy.title}
                 </h2>
-                <p className="text-xs text-[#667082] mb-6">
-                  Last updated:{' '}
-                  {new Date(activePolicy.last_updated).toLocaleDateString('en-GB', {
-                    day: '2-digit',
-                    month: 'long',
-                    year: 'numeric',
-                  })}
-                </p>
                 <div className="prose prose-lg max-w-none text-[#27334a] leading-[1.7]">
                   {parseMarkdown(activePolicy.content)}
                 </div>
