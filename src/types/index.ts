@@ -94,7 +94,6 @@ export interface Manuscript {
   policies_agreement: boolean;
   editor_id: string | null;
   version: number;
-  fast_track?: boolean;
   editorial_decision?: ReviewDecision | null;
   decision_notes?: string | null;
   decision_at?: string | null;

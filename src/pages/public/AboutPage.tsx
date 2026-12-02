@@ -60,7 +60,7 @@ By fostering the exchange of novel ideas, advanced methodologies, and real-world
         <p className="whitespace-pre-line text-sm text-[#667082] leading-relaxed">
           <strong>Publisher:</strong> TJASF Editorial Office<br />
           <strong>Contact:</strong> editor@tjasf.com | editorial@tjasf.com<br />
-          <strong>Address:</strong> Plot no 10, Sai Sri Enclave, Vijayapuri colony, 3rd lane, Chowdaryguda, Narapally, Ghatkesar, Hyderabad, Medchal-Malkajgiri - 500088
+          <strong>Address:</strong> Plot No 10, Sai Sri Enclave, Vijayapuri colony 3rd lane, Chowdaryguda, Narapally, Ghatkesar, Hyderabad, Medchal-Malkajgiri - 500088
         </p>
         <h2 className="font-['Playfair_Display'] font-medium text-2xl text-[#102342] mt-10 mb-3">Indexing &amp; Impact</h2>
         <p className="whitespace-pre-line text-sm text-[#667082] leading-relaxed">

@@ -239,11 +239,6 @@ export default function EditorWorkspacePage() {
                   <div>
                     <h3 className="font-bold text-xs text-[#102342] flex items-center gap-2">
                       {ms.title}
-                      {ms.fast_track && (
-                        <span className="bg-[#eb5526] text-white text-[8px] font-bold px-1.5 py-0.5 rounded-none uppercase">
-                          Fast-Track
-                        </span>
-                      )}
                     </h3>
                     <p className="text-[10px] text-[#667082] mt-1">
                       Submitted on {new Date(ms.created_at).toLocaleDateString('en-GB')} | Subject: {domainName(ms.domain_id)}
@@ -306,11 +301,6 @@ export default function EditorWorkspacePage() {
                     {m.subject_name && (
                       <span className="text-[11px] text-[#667082] font-medium hidden sm:inline">
                         • {m.subject_name}
-                      </span>
-                    )}
-                    {m.fast_track && (
-                      <span className="shrink-0 bg-[#eb5526] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-none tracking-wide uppercase">
-                        Fast-Track
                       </span>
                     )}
                   </div>

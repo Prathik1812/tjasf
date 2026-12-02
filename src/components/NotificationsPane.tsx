@@ -177,7 +177,7 @@ export default function NotificationsPane({
                 link: `/dashboard/editor/${m.id}`,
                 createdAt: m.created_at,
                 read: readIds.has(idKey),
-                priority: m.fast_track ? 'high' : 'normal',
+                priority: 'normal',
                 trackingCode: getManuscriptDisplayCode(m)
               });
             });

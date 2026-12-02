@@ -48,7 +48,6 @@ export default function SubmitManuscriptPage() {
   const [title, setTitle] = useState('');
   const [domainId, setDomainId] = useState('');
   const [selectedSubjectId, setSelectedSubjectId] = useState('');
-  const [fastTrack, setFastTrack] = useState(false);
   const [authors, setAuthors] = useState<Author[]>([
     { name: profile?.full_name || '', email: profile?.email || '', affiliation: '', department: '', corresponding: true, orcid: profile?.orcid || '' }
   ]);
@@ -83,7 +82,6 @@ export default function SubmitManuscriptPage() {
         if (d.title) setTitle(d.title);
         if (d.domainId) setDomainId(d.domainId);
         if (d.selectedSubjectId) setSelectedSubjectId(d.selectedSubjectId);
-        if (d.fastTrack !== undefined) setFastTrack(Boolean(d.fastTrack));
         if (Array.isArray(d.authors) && d.authors.length > 0) setAuthors(d.authors);
         if (d.abstract) setAbstract(d.abstract);
         if (d.keywords) setKeywords(d.keywords);
@@ -112,7 +110,6 @@ export default function SubmitManuscriptPage() {
             title,
             domainId,
             selectedSubjectId,
-            fastTrack,
             authors,
             abstract,
             keywords,
@@ -131,7 +128,7 @@ export default function SubmitManuscriptPage() {
       setSaveTime(new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }));
     }, 500);
     return () => clearTimeout(delay);
-  }, [step, title, domainId, selectedSubjectId, fastTrack, abstract, keywords, references, authors, fileName, fileUrl, plagiarismFileName, plagiarismFileUrl, isAutoFilled]);
+  }, [step, title, domainId, selectedSubjectId, abstract, keywords, references, authors, fileName, fileUrl, plagiarismFileName, plagiarismFileUrl, isAutoFilled]);
 
   useEffect(() => {
     (async () => {
@@ -412,7 +409,7 @@ export default function SubmitManuscriptPage() {
       original_work: originalWork,
       copyright_agreement: copyrightAgreement,
       policies_agreement: policiesAgreement,
-      fast_track: fastTrack,
+      fast_track: false,
       tracking_code: trackingCode,
       subject_code: subjectCode,
       subject_name: subjectName,
@@ -662,42 +659,7 @@ export default function SubmitManuscriptPage() {
               )}
             </div>
             
-            <div>
-              <label className="block font-['Playfair_Display'] font-semibold text-base text-[#102342] mb-2.5">Submission Track *</label>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <button
-                  type="button"
-                  onClick={() => setFastTrack(false)}
-                  className={`p-4 rounded-none border text-left transition-all ${
-                    !fastTrack
-                      ? 'border-[#eb5526] bg-amber-50/20 shadow-sm'
-                      : 'border-[#d8d8d1] hover:border-gray-400 bg-white'
-                  }`}
-                >
-                  <div className="font-['Playfair_Display'] font-semibold text-sm text-[#102342] mb-1">Regular Track</div>
-                  <div className="text-[11px] text-[#667082] leading-relaxed">Standard peer-review cycle (approx. 12-16 weeks). Free of charge.</div>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFastTrack(true)}
-                  className={`p-4 rounded-none border text-left transition-all ${
-                    fastTrack
-                      ? 'border-[#eb5526] bg-amber-50/20 shadow-sm'
-                      : 'border-[#d8d8d1] hover:border-gray-400 bg-white'
-                  }`}
-                >
-                  <div className="font-['Playfair_Display'] font-semibold text-sm text-[#102342] mb-1 flex items-center justify-between">
-                    <span>Fast-Track</span>
-                    <span className="bg-[#eb5526] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-none tracking-wide uppercase">
-                      $49 USD
-                    </span>
-                  </div>
-                  <div className="text-[11px] text-[#667082] leading-relaxed">Expedited peer-review cycle (approx. 4-8 weeks). Processing fee applies.</div>
-                </button>
-              </div>
-            </div>
-            
-            <p className="text-xs text-[#667082]">Choose the research domain and submission track that best fits your needs.</p>
+            <p className="text-xs text-[#667082]">Choose the research domain and subject category that best fits your manuscript.</p>
           </div>
         )}
 

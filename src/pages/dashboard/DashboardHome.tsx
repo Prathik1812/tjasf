@@ -147,11 +147,6 @@ export default function DashboardHome() {
                           • {m.subject_name}
                         </span>
                       )}
-                      {m.fast_track && (
-                        <span className="bg-[#eb5526] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-none uppercase">
-                          Fast-Track
-                        </span>
-                      )}
                     </div>
                     <Link
                       to={
@@ -205,11 +200,6 @@ export default function DashboardHome() {
                       <span className="font-mono text-xs bg-orange-50 text-[#eb5526] px-2 py-0.5 rounded-none font-bold border border-orange-200">
                         {getManuscriptDisplayCode(m)}
                       </span>
-                      {m.fast_track && (
-                        <span className="bg-[#eb5526] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-none uppercase">
-                          Fast-Track
-                        </span>
-                      )}
                     </div>
                     <p className="text-sm font-medium text-[#102342] truncate">{m.title || 'Untitled manuscript'}</p>
                     <p className="text-xs text-[#667082] mt-0.5">{new Date(m.created_at).toLocaleDateString('en-GB')}</p>
@@ -263,11 +253,6 @@ export default function DashboardHome() {
                       <span className="font-mono text-xs bg-orange-50 text-[#eb5526] px-2 py-0.5 rounded-none font-bold border border-orange-200">
                         {getManuscriptDisplayCode(m)}
                       </span>
-                      {m.fast_track && (
-                        <span className="bg-[#eb5526] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-none uppercase">
-                          Fast-Track
-                        </span>
-                      )}
                     </div>
                     <p className="text-sm font-medium text-[#102342] truncate">{m.title || 'Untitled manuscript'}</p>
                     <p className="text-xs text-[#667082] mt-0.5">{new Date(m.created_at).toLocaleDateString('en-GB')}</p>

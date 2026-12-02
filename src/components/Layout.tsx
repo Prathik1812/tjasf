@@ -123,7 +123,7 @@ export default function Layout() {
               </>
             )}
             <p className="text-[11px] text-[#8390a2] leading-relaxed mt-2">
-              Plot no 10, Sai Sri Enclave, Vijayapuri colony, 3rd lane, Chowdaryguda, Narapally, Ghatkesar, Hyderabad, Medchal-Malkajgiri - 500088
+              Plot No 10, Sai Sri Enclave, Vijayapuri colony 3rd lane, Chowdaryguda, Narapally, Ghatkesar, Hyderabad, Medchal-Malkajgiri - 500088
             </p>
           </div>
         </div>

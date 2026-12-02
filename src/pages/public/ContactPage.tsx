@@ -76,7 +76,7 @@ export default function ContactPage() {
             <div>
               <h3 className="font-semibold text-[#102342] text-sm">Editorial Office Address</h3>
               <p className="text-[#667082] text-sm leading-relaxed mt-0.5">
-                Plot no 10, Sai Sri Enclave, Vijayapuri colony, 3rd lane, Chowdaryguda, Narapally, Ghatkesar, Hyderabad, Medchal-Malkajgiri - 500088
+                Plot No 10, Sai Sri Enclave, Vijayapuri colony 3rd lane, Chowdaryguda, Narapally, Ghatkesar, Hyderabad, Medchal-Malkajgiri - 500088
               </p>
             </div>
           </div>

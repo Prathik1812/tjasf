@@ -1486,11 +1486,6 @@ ${referencesXml}
                   {manuscript.subject_name}
                 </span>
               )}
-              {manuscript.fast_track && (
-                <span className="bg-[#eb5526] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-none tracking-wide uppercase">
-                  Fast-Track
-                </span>
-              )}
               {manuscript.editorial_decision && ['minor_revision', 'major_revision'].includes(manuscript.editorial_decision) && (
                 <span className="bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-none uppercase tracking-wider">
                   {DECISION_LABELS[manuscript.editorial_decision]}
