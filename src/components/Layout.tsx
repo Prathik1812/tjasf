@@ -26,9 +26,9 @@ export default function Layout() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fbfaf8]">
+    <div className="min-h-screen flex flex-col bg-[#fbfaf8] overflow-x-clip">
       <div className="bg-[#08172f] text-[#dbe1eb] text-[11px] tracking-wide">
-        <div className="max-w-[1160px] mx-auto px-8 flex items-center justify-between h-9 gap-4">
+        <div className="max-w-[1160px] mx-auto px-6 lg:px-8 flex items-center justify-between h-9 gap-4">
           <span className="truncate">Advancing knowledge across scientific frontiers</span>
           <div className="flex items-center gap-4 sm:gap-6 shrink-0">
             <Link to="/search" className="hover:text-white transition-colors inline-flex items-center gap-1">
@@ -37,7 +37,10 @@ export default function Layout() {
             <Link to="/about" className="hover:text-white transition-colors hidden sm:inline">About TJASF</Link>
             <Link to="/contact" className="hover:text-white transition-colors hidden sm:inline">Contact</Link>
             {profile ? (
-              <button onClick={handleSignOut} className="hover:text-white transition-colors">Sign out</button>
+              <>
+                <Link to="/dashboard" className="text-[#ff916d] hover:text-white font-semibold transition-colors">Dashboard</Link>
+                <button onClick={handleSignOut} className="hover:text-white transition-colors cursor-pointer">Sign out</button>
+              </>
             ) : (
               <Link to="/login" className="hover:text-white transition-colors">Sign in</Link>
             )}
@@ -46,29 +49,24 @@ export default function Layout() {
       </div>
 
       <header className="bg-[#fbfaf8] border-b border-[#e6e5e0] sticky top-0 z-50">
-        <div className="max-w-[1160px] mx-auto px-8 flex items-center justify-between h-[92px] gap-6">
+        <div className="max-w-[1160px] mx-auto px-6 lg:px-8 flex items-center justify-between h-[92px] gap-4 xl:gap-6">
           <Link to="/" aria-label="TJASF home" className="brand shrink-0">
-            <img src="/assets/images/TJASF_logo_light.svg" alt="TJASF" />
+            <img src="/assets/images/TJASF_logo_light.svg" alt="TJASF" className="!w-[142px] xl:!w-[172px]" />
           </Link>
           <button className="lg:hidden bg-none border-0 text-[#102342]" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
-          <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[12px] xl:text-[13px] font-semibold text-[#27334a]">
+          <nav className="hidden lg:flex items-center gap-3 xl:gap-5 text-[12px] xl:text-[13px] font-semibold text-[#27334a]">
             {navItems.map((item) => (
               <NavLink key={item.to} to={item.to} viewTransition className={({ isActive }) => `whitespace-nowrap hover:text-[#eb5526] transition-colors ${isActive ? 'text-[#eb5526]' : ''}`}>
                 {item.label}
               </NavLink>
             ))}
-            {profile && (
-              <NavLink to="/dashboard" viewTransition className={({ isActive }) => `whitespace-nowrap hover:text-[#eb5526] transition-colors ${isActive ? 'text-[#eb5526]' : ''}`}>
-                Dashboard
-              </NavLink>
-            )}
-            <a href="/assets/templates/TJASF_PaperTemplate.docx" download className="whitespace-nowrap text-[#27334a] border-l border-[#d8d8d1] pl-4 xl:pl-5 flex items-center gap-1.5 hover:text-[#eb5526] transition-colors">
-              <Download size={14} /> Download Template
+            <a href="/assets/templates/TJASF_PaperTemplate.docx" download title="Download Official Paper Template (.docx)" className="whitespace-nowrap text-[#27334a] border-l border-[#d8d8d1] pl-3 xl:pl-4 flex items-center gap-1.5 hover:text-[#eb5526] transition-colors">
+              <Download size={14} /> Template
             </a>
-            <Link to="/dashboard/submit" className="whitespace-nowrap text-[#eb5526] border-l border-[#d8d8d1] pl-4 xl:pl-5 flex items-center gap-1.5 hover:text-[#d7461c] transition-colors">
-              Submit your paper <ArrowRight size={14} />
+            <Link to="/dashboard/submit" className="whitespace-nowrap text-[#eb5526] border-l border-[#d8d8d1] pl-3 xl:pl-4 flex items-center gap-1.5 hover:text-[#d7461c] transition-colors">
+              Submit paper <ArrowRight size={14} />
             </Link>
           </nav>
         </div>
