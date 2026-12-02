@@ -60,6 +60,7 @@ export default function App() {
               <Route path="/about" element={<AboutPage />} />
               <Route path="/editorial-board" element={<EditorialBoardPage />} />
               <Route path="/author-guidelines" element={<AuthorGuidelinesPage />} />
+              <Route path="/author-guidelines/:slug" element={<AuthorGuidelinesPage />} />
               <Route path="/policies" element={<PoliciesPage />} />
               <Route path="/policies/:slug" element={<PoliciesPage />} />
               <Route path="/current-issue" element={<CurrentIssuePage />} />
