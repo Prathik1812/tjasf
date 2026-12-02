@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import PasswordInput from '@/components/PasswordInput';
+import AuthSplitLayout from '@/components/AuthSplitLayout';
 import { sendInvitationAcceptedNotification } from '@/lib/email';
 
 export default function RegisterPage() {
@@ -88,14 +89,10 @@ export default function RegisterPage() {
   const meetsSpecial = /[^A-Za-z0-9]/.test(password);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#f2f1ed] px-4 py-12">
-      <div className="max-w-[480px] w-full">
-        <Link to="/" className="flex justify-center mb-8">
-          <img src="/assets/images/TJASF_logo_light.svg" alt="TJASF" className="w-[180px] mix-blend-multiply" />
-        </Link>
-        <div className="bg-white rounded-none border border-[#e6e5e0] p-8">
-          <h1 className="font-['Playfair_Display'] font-medium text-2xl text-[#102342] mb-2">Create an account</h1>
-          <p className="text-sm text-[#667082] mb-6">Join the TJASF community to submit manuscripts and participate in peer review.</p>
+    <AuthSplitLayout maxWidthClass="max-w-[480px]">
+      <div className="bg-white rounded-none border border-[#e6e5e0] p-8">
+        <h1 className="font-['Playfair_Display'] !text-3xl !font-medium !mt-0 !mb-2 text-[#102342]">Create an account</h1>
+        <p className="text-sm text-[#667082] mb-6">Join the TJASF community to submit manuscripts and participate in peer review.</p>
           {error && <div className="bg-red-50 border border-red-200 rounded-none p-3 mb-4 text-sm text-red-700">{error}</div>}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
@@ -183,8 +180,7 @@ export default function RegisterPage() {
           <p className="text-sm text-[#667082] text-center mt-6">
             Already have an account? <Link to="/login" className="text-[#eb5526] font-semibold hover:underline">Sign in</Link>
           </p>
-        </div>
       </div>
-    </div>
+    </AuthSplitLayout>
   );
 }

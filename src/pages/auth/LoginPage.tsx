@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import PasswordInput from '@/components/PasswordInput';
+import AuthSplitLayout from '@/components/AuthSplitLayout';
 import { supabase } from '@/lib/supabase';
 import { sendInvitationAcceptedNotification } from '@/lib/email';
 
@@ -106,14 +107,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#f2f1ed] px-4 py-12">
-      <div className="max-w-[420px] w-full">
-        <Link to="/" className="flex justify-center mb-8">
-          <img src="/assets/images/TJASF_logo_light.svg" alt="TJASF" className="w-[180px] mix-blend-multiply" />
-        </Link>
-        <div className="bg-white rounded-none border border-[#e6e5e0] p-8">
-          <h1 className="font-['Playfair_Display'] font-medium text-2xl text-[#102342] mb-2">Sign in to TJASF</h1>
-          <p className="text-sm text-[#667082] mb-6">Welcome back. Enter your credentials to access your dashboard.</p>
+    <AuthSplitLayout maxWidthClass="max-w-[440px]">
+      <div className="bg-white rounded-none border border-[#e6e5e0] p-8">
+        <h1 className="font-['Playfair_Display'] !text-3xl !font-medium !mt-0 !mb-2 text-[#102342]">Welcome back</h1>
+        <p className="text-sm text-[#667082] mb-6">Sign in to access your TJASF dashboard.</p>
           
           {error && <div className="bg-red-50 border border-red-200 rounded-none p-3 mb-4 text-sm text-red-700">{error}</div>}
           
@@ -174,8 +171,7 @@ export default function LoginPage() {
           <p className="text-sm text-[#667082] text-center mt-6">
             Don't have an account? <Link to="/register" className="text-[#eb5526] font-semibold hover:underline">Create one</Link>
           </p>
-        </div>
       </div>
-    </div>
+    </AuthSplitLayout>
   );
 }
