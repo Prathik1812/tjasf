@@ -46,15 +46,15 @@ By fostering the exchange of novel ideas, advanced methodologies, and real-world
         </p>
         <h2 className="font-['Playfair_Display'] font-medium text-2xl text-[#102342] mt-10 mb-3">Editorial &amp; Peer Review Policy</h2>
         <p className="whitespace-pre-line text-sm text-[#667082] leading-relaxed">
-          {content.about_editorial || 'All manuscripts undergo a rigorous double-blind peer review process to ensure academic integrity and objectivity. The initial screening by editorial board members takes 7–10 days. Shortlisted manuscripts are evaluated by two independent subject matter expert reviewers for double-blind peer review (approx. 4–6 weeks). Final decisions are made by the handling editor or Editor-in-Chief based on reviewer feedback.'}
+          {content.about_editorial || 'All manuscripts undergo a rigorous double-blind peer review process to ensure academic integrity and objectivity. Initial editorial and plagiarism screening takes 7–10 days. Shortlisted manuscripts are evaluated by at least two independent external reviewers (approx. 4–6 weeks). If reviewer recommendations diverge significantly, a third independent reviewer or the Editor-in-Chief adjudicates. Final decisions are made strictly on scientific merit.'}
         </p>
         <h2 className="font-['Playfair_Display'] font-medium text-2xl text-[#102342] mt-10 mb-3">Publication Frequency</h2>
         <p className="whitespace-pre-line text-sm text-[#667082] leading-relaxed">
           TJASF is published tri-annually with three issues per year (every 4 months), ensuring regular, consistent, and timely dissemination of cutting-edge scientific research.
         </p>
-        <h2 className="font-['Playfair_Display'] font-medium text-2xl text-[#102342] mt-10 mb-3">Open Access</h2>
+        <h2 className="font-['Playfair_Display'] font-medium text-2xl text-[#102342] mt-10 mb-3">Open Access &amp; Digital Preservation</h2>
         <p className="whitespace-pre-line text-sm text-[#667082] leading-relaxed">
-          {content.about_open_access || 'TJASF is fully open access. All published articles are freely available to readers worldwide without subscription fees. Authors retain copyright of their work under a Creative Commons license.'}
+          {content.about_open_access || 'TJASF is 100% immediate open access with zero embargo periods and zero fees ($0 USD). Authors retain full copyright under Creative Commons Attribution 4.0 (CC BY 4.0). Published articles are digitally preserved via Zenodo and the Internet Archive.'}
         </p>
         <h2 className="font-['Playfair_Display'] font-medium text-2xl text-[#102342] mt-10 mb-3">Publisher Imprint</h2>
         <p className="whitespace-pre-line text-sm text-[#667082] leading-relaxed">
