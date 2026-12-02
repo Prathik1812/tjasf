@@ -233,7 +233,7 @@ export default function HomePage() {
               ))}
             </div>
           ) : (
-            <div className="bg-white rounded-lg border border-[#e6e5e0] p-10 text-center">
+            <div className="bg-white rounded-none border border-[#e6e5e0] p-10 text-center">
               <p className="text-[#667082] text-sm font-medium">No published articles yet. Submissions for the inaugural issue (04/2027) are currently being reviewed.</p>
               <Link to="/dashboard/submit" className="inline-flex items-center gap-2 text-xs font-bold text-[#eb5526] mt-3 hover:underline">
                 Submit your paper for Volume 1 <ArrowRight size={15} />
@@ -255,7 +255,7 @@ export default function HomePage() {
                 const isExpanded = expandedAnnouncementId === a.id;
                 const isLong = (a.body || '').length > 120;
                 return (
-                  <div key={a.id} className="bg-white rounded-lg border border-[#e6e5e0] p-5 flex flex-col justify-between">
+                  <div key={a.id} className="bg-white rounded-none border border-[#e6e5e0] p-5 flex flex-col justify-between">
                     <div>
                       <p className="text-xs text-[#667082] mb-2">{new Date(a.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
                       <h3 className="font-semibold text-[#102342] mb-2">{a.title}</h3>

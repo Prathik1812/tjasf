@@ -381,7 +381,7 @@ export default function NotificationsPane({
               <div className="flex items-center gap-2">
                 <h2 className="font-bold text-base text-[#102342]">Notifications</h2>
                 {unreadCount > 0 && (
-                  <span className="bg-[#eb5526] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                  <span className="bg-[#eb5526] text-white text-[10px] font-bold px-2 py-0.5 rounded-none">
                     {unreadCount} new
                   </span>
                 )}
@@ -402,7 +402,7 @@ export default function NotificationsPane({
             )}
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-[#667082] hover:text-[#102342] hover:bg-gray-100 transition-colors cursor-pointer"
+              className="p-1.5 rounded-none text-[#667082] hover:text-[#102342] hover:bg-gray-100 transition-colors cursor-pointer"
             >
               <X size={18} />
             </button>
@@ -413,7 +413,7 @@ export default function NotificationsPane({
         <div className="flex gap-2 px-4 py-2.5 border-b border-[#f1f0ec] bg-white text-xs">
           <button
             onClick={() => setFilter('all')}
-            className={`px-3 py-1 rounded-full font-medium transition-colors ${
+            className={`px-3 py-1 rounded-none font-medium transition-colors ${
               filter === 'all'
                 ? 'bg-[#102342] text-white'
                 : 'bg-gray-100 text-[#667082] hover:bg-gray-200'
@@ -423,7 +423,7 @@ export default function NotificationsPane({
           </button>
           <button
             onClick={() => setFilter('unread')}
-            className={`px-3 py-1 rounded-full font-medium transition-colors ${
+            className={`px-3 py-1 rounded-none font-medium transition-colors ${
               filter === 'unread'
                 ? 'bg-[#eb5526] text-white'
                 : 'bg-gray-100 text-[#667082] hover:bg-gray-200'
@@ -434,7 +434,7 @@ export default function NotificationsPane({
           {profile?.role && ['reviewer', 'editor', 'editor_in_chief', 'admin', 'section_editor', 'associate_editor', 'editorial_board_member'].includes(profile.role) && (
             <button
               onClick={() => setFilter('assignments')}
-              className={`px-3 py-1 rounded-full font-medium transition-colors ${
+              className={`px-3 py-1 rounded-none font-medium transition-colors ${
                 filter === 'assignments'
                   ? 'bg-[#102342] text-white'
                   : 'bg-gray-100 text-[#667082] hover:bg-gray-200'
@@ -476,7 +476,7 @@ export default function NotificationsPane({
                 )}
 
                 {/* Icon */}
-                <div className="w-8 h-8 rounded-lg bg-gray-50 border border-gray-100 flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-none bg-gray-50 border border-gray-100 flex items-center justify-center shrink-0 mt-0.5">
                   {getTypeIcon(n.type)}
                 </div>
 
@@ -492,7 +492,7 @@ export default function NotificationsPane({
                   </div>
 
                   {n.trackingCode && (
-                    <span className="inline-block font-mono text-[10px] bg-slate-100 text-[#102342] px-1.5 py-0.5 rounded font-bold border border-slate-200 mb-1">
+                    <span className="inline-block font-mono text-[10px] bg-slate-100 text-[#102342] px-1.5 py-0.5 rounded-none font-bold border border-slate-200 mb-1">
                       {n.trackingCode}
                     </span>
                   )}
@@ -508,7 +508,7 @@ export default function NotificationsPane({
                         onClose();
                         navigate(n.link);
                       }}
-                      className="inline-flex items-center gap-1 px-3 py-1 bg-[#102342] hover:bg-[#eb5526] text-white text-[11px] font-bold rounded transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1 bg-[#102342] hover:bg-[#eb5526] text-white text-[11px] font-bold rounded-none transition-colors cursor-pointer"
                     >
                       <span>Open</span>
                       <ExternalLink size={11} />
@@ -517,7 +517,7 @@ export default function NotificationsPane({
                     {!n.read && (
                       <button
                         onClick={() => markAsRead(n.id)}
-                        className="text-[11px] text-[#667082] hover:text-[#102342] px-2 py-1 hover:bg-gray-100 rounded transition-colors cursor-pointer"
+                        className="text-[11px] text-[#667082] hover:text-[#102342] px-2 py-1 hover:bg-gray-100 rounded-none transition-colors cursor-pointer"
                       >
                         Mark as read
                       </button>

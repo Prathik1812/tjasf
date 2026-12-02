@@ -43,13 +43,13 @@ export default function IssueDetailPage() {
         Volume {volume?.number || ''}, Issue {issue.number}
       </h1>
       {articles.length === 0 ? (
-        <div className="bg-[#f1f0ec] rounded-lg p-12 text-center">
+        <div className="bg-[#f1f0ec] rounded-none p-12 text-center">
           <p className="text-[#667082] text-lg">No articles in this issue.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {articles.map((a) => (
-            <Link key={a.id} to={`/article/${a.id}`} className="block bg-white rounded-lg border border-[#e6e5e0] p-6 hover:shadow-lg transition-shadow">
+            <Link key={a.id} to={`/article/${a.id}`} className="block bg-white rounded-none border border-[#e6e5e0] p-6 hover:shadow-lg transition-shadow">
               <div className="text-xs text-[#eb5526] font-bold uppercase tracking-wide mb-2">{a.domain || 'Research'}</div>
               <h2 className="font-['Playfair_Display'] font-medium text-2xl text-[#102342] mb-1">{a.title}</h2>
               <p className="text-sm text-[#667082] mb-2">{a.authors}</p>

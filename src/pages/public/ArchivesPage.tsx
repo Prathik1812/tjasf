@@ -11,12 +11,12 @@ export default function ArchivesPage() {
         Browse all published volumes and issues of TJASF. Click any issue to view its table of contents.
       </p>
 
-      <div className="bg-[#fcfbfa] border border-[#e6e5e0] rounded-lg p-12 text-center max-w-[700px] mx-auto shadow-sm">
+      <div className="bg-[#fcfbfa] border border-[#e6e5e0] rounded-none p-12 text-center max-w-[700px] mx-auto shadow-sm">
         <p className="font-['Playfair_Display'] text-[#102342] text-xl font-medium mb-3">No Archives Available</p>
         <p className="text-[#667082] text-sm leading-relaxed mb-6">
           The Journal of Advanced Scientific Frontiers (TJASF) has recently launched its inaugural volume. Archived issues will appear here in the future as full volumes and issues are completed and published.
         </p>
-        <Link to="/search" className="inline-block px-5 py-3 bg-[#102342] text-white text-xs font-bold rounded-lg hover:bg-[#eb5526] transition-colors shadow-sm">
+        <Link to="/search" className="inline-block px-5 py-3 bg-[#102342] text-white text-xs font-bold rounded-none hover:bg-[#eb5526] transition-colors shadow-sm">
           Browse Forthcoming Articles
         </Link>
       </div>

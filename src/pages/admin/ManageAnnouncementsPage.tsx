@@ -84,29 +84,29 @@ export default function ManageAnnouncementsPage() {
           <h1 className="font-['Playfair_Display'] font-medium text-3xl text-[#102342]">Announcements</h1>
           <p className="text-[#667082] text-sm mt-1">Post and manage news updates visible on the homepage</p>
         </div>
-        <button onClick={openNewForm} className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#eb5526] text-white text-xs font-bold rounded-lg hover:bg-[#d7461c] cursor-pointer">
+        <button onClick={openNewForm} className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#eb5526] text-white text-xs font-bold rounded-none hover:bg-[#d7461c] cursor-pointer">
           <Plus size={16} /> New Announcement
         </button>
       </div>
 
       {showForm && (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-5 space-y-4 shadow-sm animate-in fade-in duration-200">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-5 space-y-4 shadow-sm animate-in fade-in duration-200">
           <div className="flex justify-between items-center border-b border-[#e6e5e0] pb-3">
             <h3 className="font-semibold text-[#102342] text-sm">{editingId ? 'Edit Announcement' : 'New Announcement'}</h3>
             <button onClick={cancelForm} className="text-gray-400 hover:text-gray-600 cursor-pointer"><X size={18} /></button>
           </div>
           <div>
             <label className="block text-xs font-semibold text-[#102342] mb-1">Title</label>
-            <input type="text" placeholder="Announcement title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2 text-sm outline-none focus:border-[#eb5526]" />
+            <input type="text" placeholder="Announcement title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="w-full border border-[#d8d8d1] rounded-none px-4 py-2 text-sm outline-none focus:border-[#eb5526]" />
           </div>
           <div>
             <label className="block text-xs font-semibold text-[#102342] mb-1">Content / Body</label>
-            <textarea rows={4} placeholder="Announcement content..." value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2 text-sm outline-none focus:border-[#eb5526] resize-none" />
+            <textarea rows={4} placeholder="Announcement content..." value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} className="w-full border border-[#d8d8d1] rounded-none px-4 py-2 text-sm outline-none focus:border-[#eb5526] resize-none" />
           </div>
           <div className="flex gap-4 items-center">
             <div>
               <label className="block text-xs font-semibold text-[#102342] mb-1">Date</label>
-              <input type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} className="border border-[#d8d8d1] rounded-lg px-4 py-2 text-sm outline-none focus:border-[#eb5526]" />
+              <input type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} className="border border-[#d8d8d1] rounded-none px-4 py-2 text-sm outline-none focus:border-[#eb5526]" />
             </div>
             <div className="pt-5">
               <label className="flex items-center gap-2 text-sm text-[#667082] cursor-pointer font-medium">
@@ -116,8 +116,8 @@ export default function ManageAnnouncementsPage() {
             </div>
           </div>
           <div className="flex gap-2 justify-end pt-2">
-            <button onClick={cancelForm} className="px-4 py-2 border border-[#d8d8d1] bg-white hover:bg-[#fbfaf8] text-[#102342] text-xs font-bold rounded-lg cursor-pointer">Cancel</button>
-            <button onClick={save} className="px-4 py-2 bg-[#102342] hover:bg-[#1d3556] text-white text-xs font-bold rounded-lg cursor-pointer">{editingId ? 'Save Changes' : 'Publish Announcement'}</button>
+            <button onClick={cancelForm} className="px-4 py-2 border border-[#d8d8d1] bg-white hover:bg-[#fbfaf8] text-[#102342] text-xs font-bold rounded-none cursor-pointer">Cancel</button>
+            <button onClick={save} className="px-4 py-2 bg-[#102342] hover:bg-[#1d3556] text-white text-xs font-bold rounded-none cursor-pointer">{editingId ? 'Save Changes' : 'Publish Announcement'}</button>
           </div>
         </div>
       )}
@@ -125,13 +125,13 @@ export default function ManageAnnouncementsPage() {
       {loading ? (
         <p className="text-[#667082]">Loading announcements...</p>
       ) : announcements.length === 0 ? (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-12 text-center">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-12 text-center">
           <p className="text-[#667082]">No announcements yet.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {announcements.map((a) => (
-            <div key={a.id} className="bg-white rounded-lg border border-[#e6e5e0] p-5 flex items-start justify-between">
+            <div key={a.id} className="bg-white rounded-none border border-[#e6e5e0] p-5 flex items-start justify-between">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   {a.pinned && <Pin size={14} className="text-[#eb5526]" />}

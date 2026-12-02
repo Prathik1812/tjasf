@@ -1,21 +1,32 @@
 import { Link } from 'react-router-dom';
-import { Home } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export default function NotFoundPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#f2f1ed] px-4 py-12">
-      <div className="text-center max-w-[520px]">
+    <div className="min-h-screen flex items-center justify-center bg-[#fbfaf8] px-6 py-12">
+      <div className="w-full max-w-4xl flex flex-col md:flex-row items-center justify-center gap-8 md:gap-14">
         <img
           src="/assets/images/404_broken_bulb.jpg"
           alt="Broken lightbulb illustration"
-          className="mx-auto mb-4 w-56 sm:w-64 h-auto mix-blend-multiply brightness-[1.02] select-none pointer-events-none"
+          className="w-64 sm:w-80 md:w-[360px] h-auto mix-blend-multiply brightness-[1.02] select-none pointer-events-none shrink-0"
         />
-        <div className="font-['Playfair_Display'] font-medium text-[88px] sm:text-[104px] leading-none text-[#102342] tracking-tight">404</div>
-        <h1 className="font-['Playfair_Display'] font-medium text-3xl text-[#102342] mt-3 mb-3">Page not found</h1>
-        <p className="text-[#667082] text-base sm:text-lg mb-8">The page you're looking for doesn't exist or has been moved. Let's get you back on track.</p>
-        <Link to="/" className="inline-flex items-center gap-2 px-6 py-3 bg-[#eb5526] text-white text-sm font-bold rounded-lg hover:bg-[#d7461c] transition-colors">
-          <Home size={18} /> Back to Home
-        </Link>
+        <div className="text-center md:text-left max-w-md">
+          <div className="font-['Playfair_Display'] font-bold text-[88px] sm:text-[112px] md:text-[132px] leading-none text-[#eb5526] tracking-tight">
+            404
+          </div>
+          <h1 className="!font-['DM_Sans'] text-base sm:text-lg !font-bold uppercase !tracking-[0.12em] text-[#102342] mt-4">
+            LOOKS LIKE YOU&apos;RE LOST
+          </h1>
+          <p className="text-sm sm:text-base text-[#667082] mt-1.5 mb-8">
+            The page you are looking for is not available!
+          </p>
+          <Link
+            to="/"
+            className="inline-flex items-center gap-3 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-[#102342] hover:text-[#eb5526] transition-colors group"
+          >
+            GO TO HOME <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
       </div>
     </div>
   );

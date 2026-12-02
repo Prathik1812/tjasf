@@ -16,7 +16,7 @@ export default function PasswordInput({
   onChange,
   placeholder = '',
   required = false,
-  className = 'w-full border border-[#d8d8d1] rounded-lg px-4 py-2.5 pr-10 text-sm outline-none focus:border-[#eb5526]',
+  className = 'w-full border border-[#d8d8d1] rounded-none px-4 py-2.5 pr-10 text-sm outline-none focus:border-[#eb5526]',
   id,
   name,
 }: PasswordInputProps) {

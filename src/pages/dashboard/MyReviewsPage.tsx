@@ -44,7 +44,7 @@ export default function MyReviewsPage() {
       {loading ? (
         <p className="text-[#667082]">Loading...</p>
       ) : reviews.length === 0 ? (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-12 text-center">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-12 text-center">
           <ClipboardList size={40} className="mx-auto text-[#d8d8d1] mb-4" />
           <p className="text-[#667082] text-lg">No review assignments</p>
           <p className="text-[#667082] text-sm mt-2">When an editor assigns you to review a manuscript, it will appear here.</p>
@@ -54,7 +54,7 @@ export default function MyReviewsPage() {
           {reviews.map((r) => {
             const ms = manuscripts[r.manuscript_id];
             return (
-              <Link key={r.id} to={`/dashboard/reviews/${r.id}`} className="block bg-white rounded-lg border border-[#e6e5e0] p-5 hover:shadow-md transition-shadow">
+              <Link key={r.id} to={`/dashboard/reviews/${r.id}`} className="block bg-white rounded-none border border-[#e6e5e0] p-5 hover:shadow-md transition-shadow">
                 <div className="flex items-center justify-between">
                   <div className="min-w-0 flex-1">
                     <h3 className="font-semibold text-[#102342] truncate">{ms?.title || 'Manuscript unavailable'}</h3>

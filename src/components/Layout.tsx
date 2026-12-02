@@ -135,7 +135,7 @@ export default function Layout() {
               href="https://www.linkedin.com/company/the-journal-of-advanced-scientific-frontiers/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#cad3e1] hover:text-[#0a66c2] transition-colors p-2 rounded-lg hover:bg-[#102342] flex items-center justify-center"
+              className="text-[#cad3e1] hover:text-[#0a66c2] transition-colors p-2 rounded-none hover:bg-[#102342] flex items-center justify-center"
               aria-label="TJASF on LinkedIn"
               title="LinkedIn"
             >
@@ -147,7 +147,7 @@ export default function Layout() {
               href="https://x.com/tjasfcom"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#cad3e1] hover:text-white transition-colors p-2 rounded-lg hover:bg-[#102342] flex items-center justify-center"
+              className="text-[#cad3e1] hover:text-white transition-colors p-2 rounded-none hover:bg-[#102342] flex items-center justify-center"
               aria-label="TJASF on X"
               title="X (Twitter)"
             >

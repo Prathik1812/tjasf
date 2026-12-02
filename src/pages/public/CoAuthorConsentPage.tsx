@@ -107,11 +107,11 @@ export default function CoAuthorConsentPage() {
   if (!author) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#fbfaf8] px-4">
-        <div className="max-w-md w-full bg-white rounded-xl border border-[#e6e5e0] p-8 text-center space-y-4">
+        <div className="max-w-md w-full bg-white rounded-none border border-[#e6e5e0] p-8 text-center space-y-4">
           <XCircle className="w-12 h-12 text-red-500 mx-auto" />
           <h2 className="text-xl font-['Playfair_Display'] font-semibold text-[#102342]">Invalid Link</h2>
           <p className="text-sm text-[#667082]">This verification link is invalid, expired, or has been removed.</p>
-          <button onClick={() => navigate('/')} className="px-5 py-2.5 bg-[#102342] text-white text-xs font-bold rounded-lg hover:bg-[#1a345e] transition-colors">
+          <button onClick={() => navigate('/')} className="px-5 py-2.5 bg-[#102342] text-white text-xs font-bold rounded-none hover:bg-[#1a345e] transition-colors">
             Go to Homepage
           </button>
         </div>
@@ -121,14 +121,14 @@ export default function CoAuthorConsentPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#fbfaf8] px-4 py-12">
-      <div className="max-w-xl w-full bg-white rounded-xl border border-[#e6e5e0] p-8 md:p-10 shadow-sm space-y-6">
+      <div className="max-w-xl w-full bg-white rounded-none border border-[#e6e5e0] p-8 md:p-10 shadow-sm space-y-6">
         <div className="text-center">
           <h1 className="text-2xl md:text-3xl font-['Playfair_Display'] font-semibold text-[#102342] mb-2">Authorship Verification</h1>
           <p className="text-sm text-[#667082]">The Journal of Advanced Scientific Frontiers (TJASF)</p>
         </div>
 
         {message && (
-          <div className={`p-4 rounded-lg text-sm border flex items-start gap-3 ${
+          <div className={`p-4 rounded-none text-sm border flex items-start gap-3 ${
             message.type === 'success' ? 'bg-green-50 border-green-200 text-green-800' : 'bg-red-50 border-red-200 text-red-800'
           }`}>
             {message.type === 'success' ? (
@@ -140,7 +140,7 @@ export default function CoAuthorConsentPage() {
           </div>
         )}
 
-        <div className="border border-[#f1f0ec] rounded-lg p-5 space-y-4 bg-gray-50/50">
+        <div className="border border-[#f1f0ec] rounded-none p-5 space-y-4 bg-gray-50/50">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-wider text-[#667082] block mb-0.5">Manuscript Title</span>
             <p className="text-sm font-medium text-[#102342] leading-snug">"{author.manuscripts.title}"</p>
@@ -157,7 +157,7 @@ export default function CoAuthorConsentPage() {
           </div>
           <div className="pt-2 border-t border-[#f1f0ec]">
             <span className="text-[10px] font-bold uppercase tracking-wider text-[#667082] block mb-0.5">Current Status</span>
-            <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-semibold rounded-full mt-1 ${
+            <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-semibold rounded-none mt-1 ${
               author.status === 'confirmed' ? 'bg-green-50 text-green-700' :
               author.status === 'declined' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700'
             }`}>
@@ -175,14 +175,14 @@ export default function CoAuthorConsentPage() {
               <button
                 onClick={() => handleResponse('confirmed')}
                 disabled={submitting}
-                className="flex-1 py-3 bg-[#eb5526] text-white text-sm font-bold rounded-lg hover:bg-[#d7461c] disabled:opacity-50 transition-colors shadow-sm cursor-pointer"
+                className="flex-1 py-3 bg-[#eb5526] text-white text-sm font-bold rounded-none hover:bg-[#d7461c] disabled:opacity-50 transition-colors shadow-sm cursor-pointer"
               >
                 {submitting ? 'Processing...' : 'Yes, Confirm Authorship'}
               </button>
               <button
                 onClick={() => handleResponse('declined')}
                 disabled={submitting}
-                className="flex-1 py-3 bg-white border border-[#d8d8d1] text-[#667082] text-sm font-bold rounded-lg hover:bg-[#fbfaf8] disabled:opacity-50 transition-colors cursor-pointer"
+                className="flex-1 py-3 bg-white border border-[#d8d8d1] text-[#667082] text-sm font-bold rounded-none hover:bg-[#fbfaf8] disabled:opacity-50 transition-colors cursor-pointer"
               >
                 No, Decline
               </button>
@@ -192,7 +192,7 @@ export default function CoAuthorConsentPage() {
 
         {author.status !== 'pending' && (
           <div className="text-center pt-2">
-            <button onClick={() => navigate('/')} className="px-6 py-2.5 bg-[#102342] text-white text-xs font-bold rounded-lg hover:bg-[#1a345e] transition-colors">
+            <button onClick={() => navigate('/')} className="px-6 py-2.5 bg-[#102342] text-white text-xs font-bold rounded-none hover:bg-[#1a345e] transition-colors">
               Go to Homepage
             </button>
           </div>

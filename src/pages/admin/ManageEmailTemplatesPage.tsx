@@ -108,7 +108,7 @@ export default function ManageEmailTemplatesPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Templates Sidebar List */}
-        <div className="lg:col-span-1 bg-white rounded-lg border border-[#e6e5e0] overflow-hidden self-start">
+        <div className="lg:col-span-1 bg-white rounded-none border border-[#e6e5e0] overflow-hidden self-start">
           <div className="p-4 bg-gray-50 border-b border-[#e6e5e0]">
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#102342]">Automated Templates</h2>
           </div>
@@ -131,13 +131,13 @@ export default function ManageEmailTemplatesPage() {
         {/* Edit Panel */}
         <div className="lg:col-span-2 space-y-6">
           {selectedTemplate ? (
-            <div className="bg-white rounded-lg border border-[#e6e5e0] p-6">
+            <div className="bg-white rounded-none border border-[#e6e5e0] p-6">
               <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#f1f0ec]">
                 <h3 className="font-semibold text-[#102342]">Edit template: <span className="text-[#eb5526]">{selectedTemplate.title}</span></h3>
               </div>
 
               {message && (
-                <div className={`p-4 rounded-lg text-sm border flex items-start gap-3 mb-6 ${
+                <div className={`p-4 rounded-none text-sm border flex items-start gap-3 mb-6 ${
                   message.type === 'success' ? 'bg-green-50 border-green-200 text-green-800' : 'bg-red-50 border-red-200 text-red-800'
                 }`}>
                   {message.type === 'success' ? (
@@ -157,7 +157,7 @@ export default function ManageEmailTemplatesPage() {
                     required
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2.5 text-sm outline-none focus:border-[#eb5526] bg-white text-[#27334a]"
+                    className="w-full border border-[#d8d8d1] rounded-none px-4 py-2.5 text-sm outline-none focus:border-[#eb5526] bg-white text-[#27334a]"
                   />
                 </div>
 
@@ -168,12 +168,12 @@ export default function ManageEmailTemplatesPage() {
                     rows={12}
                     value={body}
                     onChange={(e) => setBody(e.target.value)}
-                    className="w-full border border-[#d8d8d1] rounded-lg px-4 py-3 text-sm outline-none focus:border-[#eb5526] bg-white text-[#27334a] font-mono leading-relaxed"
+                    className="w-full border border-[#d8d8d1] rounded-none px-4 py-3 text-sm outline-none focus:border-[#eb5526] bg-white text-[#27334a] font-mono leading-relaxed"
                   />
                 </div>
 
                 {/* Variables Nudge info panel */}
-                <div className="bg-[#fbfaf8] border border-[#e6e5e0] rounded-lg p-4 space-y-2">
+                <div className="bg-[#fbfaf8] border border-[#e6e5e0] rounded-none p-4 space-y-2">
                   <h4 className="text-xs font-bold text-[#102342] flex items-center gap-1.5">
                     <Info size={14} className="text-[#eb5526]" />
                     Available Placeholders
@@ -183,7 +183,7 @@ export default function ManageEmailTemplatesPage() {
                   </p>
                   <div className="flex flex-wrap gap-2 pt-1">
                     {selectedTemplate.variables.map((v) => (
-                      <span key={v} className="bg-white border border-[#d8d8d1] rounded px-2 py-0.5 font-mono text-xs text-[#eb5526]">
+                      <span key={v} className="bg-white border border-[#d8d8d1] rounded-none px-2 py-0.5 font-mono text-xs text-[#eb5526]">
                         {v}
                       </span>
                     ))}
@@ -194,7 +194,7 @@ export default function ManageEmailTemplatesPage() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#eb5526] text-white text-xs font-bold rounded-lg hover:bg-[#d7461c] disabled:opacity-50 cursor-pointer shadow-sm"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#eb5526] text-white text-xs font-bold rounded-none hover:bg-[#d7461c] disabled:opacity-50 cursor-pointer shadow-sm"
                   >
                     {saving ? (
                       <>
@@ -210,7 +210,7 @@ export default function ManageEmailTemplatesPage() {
               </form>
             </div>
           ) : (
-            <div className="bg-white rounded-lg border border-[#e6e5e0] p-8 text-center text-[#667082]">
+            <div className="bg-white rounded-none border border-[#e6e5e0] p-8 text-center text-[#667082]">
               Select an email template from the sidebar to customize it.
             </div>
           )}

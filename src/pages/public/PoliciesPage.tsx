@@ -120,7 +120,7 @@ function parseMarkdown(text: string) {
       }
       
       elements.push(
-        <div key={`table-${key++}`} className="overflow-x-auto my-6 rounded-lg border border-[#e6e5e0] shadow-sm">
+        <div key={`table-${key++}`} className="overflow-x-auto my-6 rounded-none border border-[#e6e5e0] shadow-sm">
           <table className="min-w-full border-collapse">
             <thead className="bg-[#08172f] text-white">
               <tr>{tableHeaders}</tr>
@@ -251,7 +251,7 @@ export default function PoliciesPage() {
       {loading ? (
         <p className="text-[#667082]">Loading...</p>
       ) : policies.length === 0 ? (
-        <div className="bg-[#f1f0ec] rounded-lg p-12 text-center">
+        <div className="bg-[#f1f0ec] rounded-none p-12 text-center">
           <p className="text-[#667082] text-lg">Policies will be published here soon.</p>
         </div>
       ) : (
@@ -265,7 +265,7 @@ export default function PoliciesPage() {
                     <Link
                       key={p.id}
                       to={`/policies/${p.slug}`}
-                      className={`text-sm py-1.5 px-3 rounded transition-colors ${
+                      className={`text-sm py-1.5 px-3 rounded-none transition-colors ${
                         activePolicy?.id === p.id ? 'bg-[#eb5526] text-white font-semibold' : 'text-[#667082] hover:bg-[#f1f0ec]'
                       }`}
                     >
@@ -276,13 +276,13 @@ export default function PoliciesPage() {
               </div>
             ))}
 
-            <div className="mt-8 bg-white border border-[#e6e5e0] rounded-lg p-5">
+            <div className="mt-8 bg-white border border-[#e6e5e0] rounded-none p-5">
               <h4 className="text-xs font-bold uppercase tracking-wider text-[#102342] mb-2">Author Template</h4>
               <p className="text-xs text-[#667082] mb-4">Please download and use our official Word template to format your manuscript before submission.</p>
               <a
                 href="/assets/templates/TJASF_PaperTemplate.docx"
                 download
-                className="inline-flex w-full justify-center items-center gap-1.5 px-4 py-2.5 bg-[#eb5526] text-white text-xs font-bold rounded-lg hover:bg-[#d7461c] transition-colors text-center font-semibold"
+                className="inline-flex w-full justify-center items-center gap-1.5 px-4 py-2.5 bg-[#eb5526] text-white text-xs font-bold rounded-none hover:bg-[#d7461c] transition-colors text-center font-semibold"
               >
                 Download Template (.docx)
               </a>
@@ -290,7 +290,7 @@ export default function PoliciesPage() {
           </aside>
           <div className="min-w-0">
             {activePolicy ? (
-              <div className="bg-white rounded-lg border border-[#e6e5e0] p-8 shadow-sm">
+              <div className="bg-white rounded-none border border-[#e6e5e0] p-8 shadow-sm">
                 <h2 className="font-['Playfair_Display'] font-medium text-3xl text-[#102342] mb-2">{activePolicy.title}</h2>
                 <p className="text-xs text-[#667082] mb-6">
                   Last updated: {new Date(activePolicy.last_updated).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })}
@@ -300,7 +300,7 @@ export default function PoliciesPage() {
                 </div>
               </div>
             ) : (
-              <div className="bg-white rounded-lg border border-[#e6e5e0] p-8 shadow-sm">
+              <div className="bg-white rounded-none border border-[#e6e5e0] p-8 shadow-sm">
                 <h2 className="font-['Playfair_Display'] font-medium text-2xl text-[#102342] mb-4">Select a policy to read</h2>
                 <p className="text-[#667082]">Browse our policies using the menu on the left. Click any policy title to read the full text.</p>
               </div>

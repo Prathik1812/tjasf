@@ -112,7 +112,7 @@ export default function ManageUsersPage() {
       {loading ? (
         <p className="text-[#667082]">Loading users...</p>
       ) : (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] overflow-hidden">
+        <div className="bg-white rounded-none border border-[#e6e5e0] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -131,7 +131,7 @@ export default function ManageUsersPage() {
                     <td className="p-4 text-[#667082]">{u.email}</td>
                     <td className="p-4">
                       {u.role === 'admin' ? (
-                        <span className="px-2.5 py-1 bg-[#102342] text-white rounded text-xs font-bold">
+                        <span className="px-2.5 py-1 bg-[#102342] text-white rounded-none text-xs font-bold">
                           Administrator (Protected)
                         </span>
                       ) : (
@@ -139,7 +139,7 @@ export default function ManageUsersPage() {
                           value={u.role}
                           onChange={(e) => handleRoleSelect(u.id, e.target.value as UserRole)}
                           disabled={updatingId === u.id}
-                          className="border border-[#d8d8d1] rounded px-2.5 py-1 bg-white text-xs outline-none focus:border-[#eb5526] disabled:opacity-50"
+                          className="border border-[#d8d8d1] rounded-none px-2.5 py-1 bg-white text-xs outline-none focus:border-[#eb5526] disabled:opacity-50"
                         >
                           {rolesList.map((r) => (
                             <option key={r} value={r}>{r.replace(/_/g, ' ')}</option>
@@ -151,7 +151,7 @@ export default function ManageUsersPage() {
                       <button
                         onClick={() => toggleUserActive(u)}
                         disabled={updatingId === u.id || u.role === 'admin'}
-                        className={`text-xs font-bold px-3 py-1 rounded-full cursor-pointer ${
+                        className={`text-xs font-bold px-3 py-1 rounded-none cursor-pointer ${
                           u.is_active
                             ? 'bg-green-50 text-green-700 hover:bg-green-100'
                             : 'bg-red-50 text-red-700 hover:bg-red-100'
@@ -197,7 +197,7 @@ export default function ManageUsersPage() {
       {/* Profile Details Modal */}
       {selectedProfile && (
         <div className="fixed inset-0 bg-[#08172f]/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg border border-[#e6e5e0] shadow-xl max-w-lg w-full overflow-hidden animate-in fade-in zoom-in duration-200 flex flex-col max-h-[90vh]">
+          <div className="bg-white rounded-none border border-[#e6e5e0] shadow-xl max-w-lg w-full overflow-hidden animate-in fade-in zoom-in duration-200 flex flex-col max-h-[90vh]">
             <div className="p-6 border-b border-[#e6e5e0] flex items-center justify-between">
               <h3 className="font-['Playfair_Display'] font-semibold text-lg text-[#102342] flex items-center gap-2">
                 <User size={18} className="text-[#eb5526]" /> {selectedProfile.title || ''} {selectedProfile.full_name}
@@ -220,7 +220,7 @@ export default function ManageUsersPage() {
                 <div>
                   <span className="font-semibold text-gray-500 uppercase tracking-wider text-[10px]">Current Role</span>
                   <p className="text-sm font-medium mt-0.5">
-                    <span className="bg-[#f1f0ec] px-2 py-0.5 rounded text-xs font-semibold">
+                    <span className="bg-[#f1f0ec] px-2 py-0.5 rounded-none text-xs font-semibold">
                       {roleLabel[selectedProfile.role]}
                     </span>
                   </p>
@@ -236,7 +236,7 @@ export default function ManageUsersPage() {
               </div>
 
               {/* Academic Identifiers Info */}
-              <div className="bg-[#fbfaf8] border border-[#e6e5e0] rounded-lg p-4 space-y-3">
+              <div className="bg-[#fbfaf8] border border-[#e6e5e0] rounded-none p-4 space-y-3">
                 <h4 className="font-bold text-[#102342] text-xs">Academic Identifiers</h4>
                 <div className="grid grid-cols-2 gap-3 text-xs">
                   <div>
@@ -261,7 +261,7 @@ export default function ManageUsersPage() {
               {/* Biography Section */}
               <div className="space-y-1.5">
                 <h4 className="font-bold text-[#102342] text-xs">Biography & Research Focus</h4>
-                <p className="text-xs text-gray-700 leading-relaxed bg-[#fbfaf8] p-3 rounded-lg border border-[#e6e5e0] whitespace-pre-line">
+                <p className="text-xs text-gray-700 leading-relaxed bg-[#fbfaf8] p-3 rounded-none border border-[#e6e5e0] whitespace-pre-line">
                   {selectedProfile.bio || 'No biography details provided.'}
                 </p>
               </div>
@@ -271,7 +271,7 @@ export default function ManageUsersPage() {
                 <h4 className="font-bold text-[#102342] text-xs">Expertise Keywords</h4>
                 <div className="flex flex-wrap gap-1.5">
                   {(selectedProfile.keywords || []).map((keyword, idx) => (
-                    <span key={idx} className="bg-[#f1f0ec] border border-[#d8d8d1] px-2.5 py-0.5 rounded-full text-xs text-[#102342] font-semibold">
+                    <span key={idx} className="bg-[#f1f0ec] border border-[#d8d8d1] px-2.5 py-0.5 rounded-none text-xs text-[#102342] font-semibold">
                       {keyword}
                     </span>
                   ))}
@@ -285,7 +285,7 @@ export default function ManageUsersPage() {
             <div className="bg-[#f1f0ec] px-6 py-4 flex justify-end">
               <button
                 onClick={() => setSelectedProfile(null)}
-                className="px-4 py-2 bg-[#102342] hover:bg-[#1d3556] text-white text-xs font-bold rounded-lg cursor-pointer"
+                className="px-4 py-2 bg-[#102342] hover:bg-[#1d3556] text-white text-xs font-bold rounded-none cursor-pointer"
               >
                 Close
               </button>
@@ -297,7 +297,7 @@ export default function ManageUsersPage() {
       {/* Custom Delete Confirmation Modal */}
       {deleteConfirmModal && deleteConfirmModal.isOpen && (
         <div className="fixed inset-0 bg-[#08172f]/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg border border-[#e6e5e0] shadow-xl max-w-[440px] w-full overflow-hidden animate-in fade-in zoom-in duration-200">
+          <div className="bg-white rounded-none border border-[#e6e5e0] shadow-xl max-w-[440px] w-full overflow-hidden animate-in fade-in zoom-in duration-200">
             <div className="p-6">
               <h3 className="font-['Playfair_Display'] font-semibold text-lg text-red-600 mb-2">
                 Delete Account Permanently
@@ -312,7 +312,7 @@ export default function ManageUsersPage() {
             <div className="bg-[#f1f0ec] px-6 py-4 flex justify-end gap-3">
               <button
                 onClick={() => setDeleteConfirmModal(null)}
-                className="px-4 py-2 border border-[#d8d8d1] rounded-lg text-xs font-bold text-[#102342] bg-white hover:bg-[#fbfaf8] transition-colors cursor-pointer"
+                className="px-4 py-2 border border-[#d8d8d1] rounded-none text-xs font-bold text-[#102342] bg-white hover:bg-[#fbfaf8] transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -321,7 +321,7 @@ export default function ManageUsersPage() {
                   deleteUser(deleteConfirmModal.userId);
                   setDeleteConfirmModal(null);
                 }}
-                className="px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-lg transition-colors shadow-sm cursor-pointer"
+                className="px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-none transition-colors shadow-sm cursor-pointer"
               >
                 Delete Account
               </button>
@@ -333,7 +333,7 @@ export default function ManageUsersPage() {
       {/* Custom Role Confirmation Web Modal */}
       {confirmModal && confirmModal.isOpen && (
         <div className="fixed inset-0 bg-[#08172f]/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg border border-[#e6e5e0] shadow-xl max-w-[440px] w-full overflow-hidden animate-in fade-in zoom-in duration-200">
+          <div className="bg-white rounded-none border border-[#e6e5e0] shadow-xl max-w-[440px] w-full overflow-hidden animate-in fade-in zoom-in duration-200">
             <div className="p-6">
               <h3 className="font-['Playfair_Display'] font-semibold text-lg text-[#102342] mb-2">
                 Confirm Role Change
@@ -345,7 +345,7 @@ export default function ManageUsersPage() {
             <div className="bg-[#f1f0ec] px-6 py-4 flex justify-end gap-3">
               <button
                 onClick={() => setConfirmModal(null)}
-                className="px-4 py-2 border border-[#d8d8d1] rounded-lg text-xs font-bold text-[#102342] bg-white hover:bg-[#fbfaf8] transition-colors cursor-pointer"
+                className="px-4 py-2 border border-[#d8d8d1] rounded-none text-xs font-bold text-[#102342] bg-white hover:bg-[#fbfaf8] transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -354,7 +354,7 @@ export default function ManageUsersPage() {
                   changeRole(confirmModal.userId, confirmModal.newRole);
                   setConfirmModal(null);
                 }}
-                className="px-5 py-2.5 bg-[#eb5526] hover:bg-[#d7461c] text-white text-xs font-bold rounded-lg transition-colors shadow-sm cursor-pointer"
+                className="px-5 py-2.5 bg-[#eb5526] hover:bg-[#d7461c] text-white text-xs font-bold rounded-none transition-colors shadow-sm cursor-pointer"
               >
                 Confirm Update
               </button>

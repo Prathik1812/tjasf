@@ -111,16 +111,16 @@ export default function LoginPage() {
         <Link to="/" className="flex justify-center mb-8">
           <img src="/assets/images/TJASF_logo_light.svg" alt="TJASF" className="w-[180px] mix-blend-multiply" />
         </Link>
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-8">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-8">
           <h1 className="font-['Playfair_Display'] font-medium text-2xl text-[#102342] mb-2">Sign in to TJASF</h1>
           <p className="text-sm text-[#667082] mb-6">Welcome back. Enter your credentials to access your dashboard.</p>
           
-          {error && <div className="bg-red-50 border border-red-200 rounded-lg p-3 mb-4 text-sm text-red-700">{error}</div>}
+          {error && <div className="bg-red-50 border border-red-200 rounded-none p-3 mb-4 text-sm text-red-700">{error}</div>}
           
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-sm font-semibold text-[#102342] mb-1">Email</label>
-              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border border-[#d8d8d1] rounded-none px-4 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
             </div>
             
             <div>
@@ -143,7 +143,7 @@ export default function LoginPage() {
                 ].map((r) => (
                   <label
                     key={r.value}
-                    className={`flex items-center gap-2 px-3 py-2 border rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                    className={`flex items-center gap-2 px-3 py-2 border rounded-none text-xs font-semibold cursor-pointer transition-colors ${
                       selectedRole === r.value
                         ? 'border-[#eb5526] bg-[#eb5526]/5 text-[#eb5526]'
                         : 'border-[#d8d8d1] bg-white text-[#667082] hover:bg-[#fbfaf8]'
@@ -166,7 +166,7 @@ export default function LoginPage() {
               </p>
             </div>
 
-            <button type="submit" disabled={loading} className="w-full py-3 bg-[#eb5526] text-white text-sm font-bold rounded-lg hover:bg-[#d7461c] transition-colors disabled:opacity-50">
+            <button type="submit" disabled={loading} className="w-full py-3 bg-[#eb5526] text-white text-sm font-bold rounded-none hover:bg-[#d7461c] transition-colors disabled:opacity-50">
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>

@@ -155,13 +155,13 @@ export default function ProfilePage() {
         
         {/* Left Side: General Profile Card */}
         <div className="md:col-span-2 space-y-6">
-          <form onSubmit={handleUpdateProfile} className="bg-white rounded-lg border border-[#e6e5e0] p-6 space-y-6">
+          <form onSubmit={handleUpdateProfile} className="bg-white rounded-none border border-[#e6e5e0] p-6 space-y-6">
             <h2 className="font-semibold text-lg text-[#102342] flex items-center gap-2">
               General Information
             </h2>
 
             {/* Read-Only System Details */}
-            <div className="bg-[#fcfbf9] border border-[#e6e5e0] rounded-lg p-4 space-y-3">
+            <div className="bg-[#fcfbf9] border border-[#e6e5e0] rounded-none p-4 space-y-3">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#667082]">Account System Variables</span>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -176,7 +176,7 @@ export default function ProfilePage() {
                 <div>
                   <label className="block text-[11px] font-bold text-[#667082] uppercase">Assigned Role</label>
                   <div className="mt-1 flex items-center gap-2 text-sm text-[#27334a]">
-                    <span className="bg-[#f1f0ec] px-2 py-0.5 rounded text-xs font-semibold">
+                    <span className="bg-[#f1f0ec] px-2 py-0.5 rounded-none text-xs font-semibold">
                       {roleLabels[authProfile?.role || 'author']}
                     </span>
                     <Lock size={13} className="text-[#a4b0c4]" />
@@ -194,7 +194,7 @@ export default function ProfilePage() {
                   required
                   value={profileData.full_name}
                   onChange={(e) => setProfileData({ ...profileData, full_name: e.target.value })}
-                  className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2 text-sm outline-none focus:border-[#eb5526]"
+                  className="w-full border border-[#d8d8d1] rounded-none px-4 py-2 text-sm outline-none focus:border-[#eb5526]"
                 />
               </div>
 
@@ -204,7 +204,7 @@ export default function ProfilePage() {
                   type="text"
                   value={profileData.title}
                   onChange={(e) => setProfileData({ ...profileData, title: e.target.value })}
-                  className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2 text-sm outline-none focus:border-[#eb5526]"
+                  className="w-full border border-[#d8d8d1] rounded-none px-4 py-2 text-sm outline-none focus:border-[#eb5526]"
                   placeholder="e.g., Dr."
                 />
               </div>
@@ -216,7 +216,7 @@ export default function ProfilePage() {
                   required
                   value={profileData.affiliation}
                   onChange={(e) => setProfileData({ ...profileData, affiliation: e.target.value })}
-                  className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2 text-sm outline-none focus:border-[#eb5526]"
+                  className="w-full border border-[#d8d8d1] rounded-none px-4 py-2 text-sm outline-none focus:border-[#eb5526]"
                   placeholder="e.g., Stanford University"
                 />
               </div>
@@ -227,14 +227,14 @@ export default function ProfilePage() {
                   type="text"
                   value={profileData.department}
                   onChange={(e) => setProfileData({ ...profileData, department: e.target.value })}
-                  className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2 text-sm outline-none focus:border-[#eb5526]"
+                  className="w-full border border-[#d8d8d1] rounded-none px-4 py-2 text-sm outline-none focus:border-[#eb5526]"
                   placeholder="e.g., Computer Science"
                 />
               </div>
             </div>
 
             {/* Academic Identifiers Section */}
-            <div className="bg-[#fcfbf9] border border-[#e6e5e0] rounded-lg p-5 space-y-4">
+            <div className="bg-[#fcfbf9] border border-[#e6e5e0] rounded-none p-5 space-y-4">
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#102342]">
                 Academic Identifiers
               </h3>
@@ -247,7 +247,7 @@ export default function ProfilePage() {
                     type="text"
                     value={profileData.orcid}
                     onChange={(e) => setProfileData({ ...profileData, orcid: e.target.value })}
-                    className="w-full border border-[#d8d8d1] rounded-lg px-3 py-1.5 text-xs outline-none focus:border-[#eb5526] font-mono"
+                    className="w-full border border-[#d8d8d1] rounded-none px-3 py-1.5 text-xs outline-none focus:border-[#eb5526] font-mono"
                     placeholder="e.g., 0000-0002-1825-0097"
                   />
                 </div>
@@ -258,7 +258,7 @@ export default function ProfilePage() {
                     type="text"
                     value={profileData.google_scholar_id}
                     onChange={(e) => setProfileData({ ...profileData, google_scholar_id: e.target.value })}
-                    className="w-full border border-[#d8d8d1] rounded-lg px-3 py-1.5 text-xs outline-none focus:border-[#eb5526]"
+                    className="w-full border border-[#d8d8d1] rounded-none px-3 py-1.5 text-xs outline-none focus:border-[#eb5526]"
                     placeholder="e.g., M8t_hY8AAAAJ"
                   />
                 </div>
@@ -269,7 +269,7 @@ export default function ProfilePage() {
                     type="text"
                     value={profileData.scopus_id}
                     onChange={(e) => setProfileData({ ...profileData, scopus_id: e.target.value })}
-                    className="w-full border border-[#d8d8d1] rounded-lg px-3 py-1.5 text-xs outline-none focus:border-[#eb5526]"
+                    className="w-full border border-[#d8d8d1] rounded-none px-3 py-1.5 text-xs outline-none focus:border-[#eb5526]"
                     placeholder="e.g., 57204938100"
                   />
                 </div>
@@ -280,7 +280,7 @@ export default function ProfilePage() {
                     type="text"
                     value={profileData.researcher_id}
                     onChange={(e) => setProfileData({ ...profileData, researcher_id: e.target.value })}
-                    className="w-full border border-[#d8d8d1] rounded-lg px-3 py-1.5 text-xs outline-none focus:border-[#eb5526]"
+                    className="w-full border border-[#d8d8d1] rounded-none px-3 py-1.5 text-xs outline-none focus:border-[#eb5526]"
                     placeholder="e.g., A-1234-2026"
                   />
                 </div>
@@ -293,7 +293,7 @@ export default function ProfilePage() {
                 rows={4}
                 value={profileData.bio}
                 onChange={(e) => setProfileData({ ...profileData, bio: e.target.value })}
-                className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2 text-sm outline-none focus:border-[#eb5526] resize-none"
+                className="w-full border border-[#d8d8d1] rounded-none px-4 py-2 text-sm outline-none focus:border-[#eb5526] resize-none"
                 placeholder="Brief summary of your academic background and research interests..."
               />
             </div>
@@ -309,13 +309,13 @@ export default function ProfilePage() {
                   value={keywordInput}
                   onChange={(e) => setKeywordInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addKeyword())}
-                  className="flex-1 border border-[#d8d8d1] rounded-lg px-4 py-2 text-sm outline-none focus:border-[#eb5526]"
+                  className="flex-1 border border-[#d8d8d1] rounded-none px-4 py-2 text-sm outline-none focus:border-[#eb5526]"
                   placeholder="e.g., Machine Learning"
                 />
                 <button
                   type="button"
                   onClick={addKeyword}
-                  className="px-4 py-2 bg-[#102342] text-white text-sm font-bold rounded-lg hover:bg-[#1d3556] flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 bg-[#102342] text-white text-sm font-bold rounded-none hover:bg-[#1d3556] flex items-center gap-1.5 cursor-pointer"
                 >
                   <Plus size={16} /> Add
                 </button>
@@ -323,7 +323,7 @@ export default function ProfilePage() {
 
               <div className="flex flex-wrap gap-2 pt-2">
                 {(profileData.keywords || []).map((keyword, idx) => (
-                  <span key={idx} className="inline-flex items-center gap-1.5 bg-[#f1f0ec] border border-[#d8d8d1] px-3 py-1 rounded-full text-xs text-[#102342] font-semibold">
+                  <span key={idx} className="inline-flex items-center gap-1.5 bg-[#f1f0ec] border border-[#d8d8d1] px-3 py-1 rounded-none text-xs text-[#102342] font-semibold">
                     {keyword}
                     <button
                       type="button"
@@ -344,7 +344,7 @@ export default function ProfilePage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto px-6 py-2.5 bg-[#eb5526] hover:bg-[#d7461c] text-white text-sm font-bold rounded-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full sm:w-auto px-6 py-2.5 bg-[#eb5526] hover:bg-[#d7461c] text-white text-sm font-bold rounded-none flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <Save size={16} /> {loading ? 'Saving...' : 'Save Profile Changes'}
               </button>
@@ -354,7 +354,7 @@ export default function ProfilePage() {
 
         {/* Right Side: Change Password Card */}
         <div className="space-y-6">
-          <form onSubmit={handleChangePassword} className="bg-white rounded-lg border border-[#e6e5e0] p-6 space-y-5">
+          <form onSubmit={handleChangePassword} className="bg-white rounded-none border border-[#e6e5e0] p-6 space-y-5">
             <h2 className="font-semibold text-lg text-[#102342] flex items-center gap-2">
               <Key size={18} className="text-[#eb5526]" /> Password Security
             </h2>
@@ -370,7 +370,7 @@ export default function ProfilePage() {
                 required
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2 text-sm outline-none focus:border-[#eb5526]"
+                className="w-full border border-[#d8d8d1] rounded-none px-4 py-2 text-sm outline-none focus:border-[#eb5526]"
                 placeholder="At least 6 characters"
               />
             </div>
@@ -382,7 +382,7 @@ export default function ProfilePage() {
                 required
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2 text-sm outline-none focus:border-[#eb5526]"
+                className="w-full border border-[#d8d8d1] rounded-none px-4 py-2 text-sm outline-none focus:border-[#eb5526]"
                 placeholder="Confirm password"
               />
             </div>
@@ -391,7 +391,7 @@ export default function ProfilePage() {
               <button
                 type="submit"
                 disabled={passwordLoading}
-                className="w-full px-4 py-2.5 bg-[#102342] hover:bg-[#1d3556] text-white text-sm font-bold rounded-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full px-4 py-2.5 bg-[#102342] hover:bg-[#1d3556] text-white text-sm font-bold rounded-none flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {passwordLoading ? 'Updating...' : 'Update Password'}
               </button>

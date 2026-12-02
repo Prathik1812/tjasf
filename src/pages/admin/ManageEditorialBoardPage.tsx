@@ -55,25 +55,25 @@ export default function ManageEditorialBoardPage() {
           <h1 className="font-['Playfair_Display'] font-medium text-3xl text-[#102342]">Editorial Board</h1>
           <p className="text-[#667082] text-sm mt-1">Manage public profile cards for board members</p>
         </div>
-        <button onClick={() => { setEditing(null); setForm({ name: '', role_title: '', affiliation: '', domain: '', bio: '', sort_order: 0 }); setShowForm(!showForm); }} className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#eb5526] text-white text-xs font-bold rounded-lg hover:bg-[#d7461c]">
+        <button onClick={() => { setEditing(null); setForm({ name: '', role_title: '', affiliation: '', domain: '', bio: '', sort_order: 0 }); setShowForm(!showForm); }} className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#eb5526] text-white text-xs font-bold rounded-none hover:bg-[#d7461c]">
           <Plus size={16} /> Add Member
         </button>
       </div>
 
       {showForm && (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-5 space-y-3">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-5 space-y-3">
           <h2 className="text-sm font-bold text-[#102342]">{editing ? 'Edit Member' : 'New Member'}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <input type="text" placeholder="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
-            <input type="text" placeholder="Role (e.g. Editor-in-Chief)" value={form.role_title} onChange={(e) => setForm({ ...form, role_title: e.target.value })} className="border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
-            <input type="text" placeholder="Affiliation" value={form.affiliation} onChange={(e) => setForm({ ...form, affiliation: e.target.value })} className="border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
-            <input type="text" placeholder="Domain (e.g. Life Sciences)" value={form.domain} onChange={(e) => setForm({ ...form, domain: e.target.value })} className="border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
-            <input type="number" placeholder="Sort order" value={form.sort_order} onChange={(e) => setForm({ ...form, sort_order: parseInt(e.target.value) || 0 })} className="border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
+            <input type="text" placeholder="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
+            <input type="text" placeholder="Role (e.g. Editor-in-Chief)" value={form.role_title} onChange={(e) => setForm({ ...form, role_title: e.target.value })} className="border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
+            <input type="text" placeholder="Affiliation" value={form.affiliation} onChange={(e) => setForm({ ...form, affiliation: e.target.value })} className="border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
+            <input type="text" placeholder="Domain (e.g. Life Sciences)" value={form.domain} onChange={(e) => setForm({ ...form, domain: e.target.value })} className="border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
+            <input type="number" placeholder="Sort order" value={form.sort_order} onChange={(e) => setForm({ ...form, sort_order: parseInt(e.target.value) || 0 })} className="border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
           </div>
-          <textarea rows={3} placeholder="Bio description" value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} className="w-full border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526] resize-none" />
+          <textarea rows={3} placeholder="Bio description" value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} className="w-full border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526] resize-none" />
           <div className="flex gap-2">
-            <button onClick={save} className="px-4 py-2 bg-[#eb5526] text-white text-xs font-bold rounded-lg hover:bg-[#d7461c]">Save</button>
-            <button onClick={() => setShowForm(false)} className="px-4 py-2 bg-white border border-[#d8d8d1] text-[#667082] text-xs font-bold rounded-lg hover:bg-[#f1f0ec]">Cancel</button>
+            <button onClick={save} className="px-4 py-2 bg-[#eb5526] text-white text-xs font-bold rounded-none hover:bg-[#d7461c]">Save</button>
+            <button onClick={() => setShowForm(false)} className="px-4 py-2 bg-white border border-[#d8d8d1] text-[#667082] text-xs font-bold rounded-none hover:bg-[#f1f0ec]">Cancel</button>
           </div>
         </div>
       )}
@@ -81,13 +81,13 @@ export default function ManageEditorialBoardPage() {
       {loading ? (
         <p className="text-[#667082]">Loading...</p>
       ) : members.length === 0 ? (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-12 text-center">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-12 text-center">
           <p className="text-[#667082]">No board members configured yet.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {members.map((m) => (
-            <div key={m.id} className="bg-white rounded-lg border border-[#e6e5e0] p-4 flex items-center justify-between">
+            <div key={m.id} className="bg-white rounded-none border border-[#e6e5e0] p-4 flex items-center justify-between">
               <div>
                 <h3 className="font-semibold text-[#102342]">{m.name}</h3>
                 <p className="text-xs text-[#eb5526] mt-0.5">{m.role_title} &middot; {m.affiliation}</p>

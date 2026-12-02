@@ -174,7 +174,7 @@ export default function ReviewDetailPage() {
         <ArrowLeft size={16} /> Back to Reviews
       </button>
 
-      <div className="bg-white rounded-lg border border-[#e6e5e0] p-6">
+      <div className="bg-white rounded-none border border-[#e6e5e0] p-6">
         <div className="flex items-center justify-between mb-4">
           <h1 className="font-['Playfair_Display'] font-medium text-2xl text-[#102342]">{manuscript?.title || 'Manuscript'}</h1>
           <StatusBadge status={review.status} />
@@ -187,7 +187,7 @@ export default function ReviewDetailPage() {
             </div>
             {manuscript.keywords && manuscript.keywords.length > 0 && (
               <div className="flex flex-wrap gap-2">
-                {manuscript.keywords.map((kw, i) => <span key={i} className="px-3 py-1 bg-[#f1f0ec] rounded-full text-xs text-[#667082]">{kw}</span>)}
+                {manuscript.keywords.map((kw, i) => <span key={i} className="px-3 py-1 bg-[#f1f0ec] rounded-none text-xs text-[#667082]">{kw}</span>)}
               </div>
             )}
             {manuscript.file_url && (
@@ -201,12 +201,12 @@ export default function ReviewDetailPage() {
                   <div>
                     <button
                       onClick={() => setShowPdfPreview(!showPdfPreview)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#eb5526] text-[#eb5526] hover:bg-[#eb5526] hover:text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#eb5526] text-[#eb5526] hover:bg-[#eb5526] hover:text-white text-xs font-bold rounded-none transition-colors cursor-pointer"
                     >
                       {showPdfPreview ? 'Hide PDF Preview' : 'Show PDF Preview'}
                     </button>
                     {showPdfPreview && (
-                      <div className="mt-3 border border-[#e6e5e0] rounded-lg overflow-hidden bg-gray-50">
+                      <div className="mt-3 border border-[#e6e5e0] rounded-none overflow-hidden bg-gray-50">
                         <iframe
                           src={manuscript.file_url}
                           className="w-full h-[600px] border-0"
@@ -223,29 +223,29 @@ export default function ReviewDetailPage() {
       </div>
 
       {review.status === 'pending_invitation' && (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-6">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-6">
           <h2 className="font-semibold text-[#102342] mb-3">Review Invitation</h2>
           <p className="text-sm text-[#667082] mb-4">You have been invited to review this manuscript. Please accept or decline.</p>
           <div className="flex gap-3">
-            <button onClick={acceptReview} disabled={saving} className="px-5 py-2.5 bg-[#eb5526] text-white text-sm font-bold rounded-lg hover:bg-[#d7461c] disabled:opacity-50">Accept</button>
-            <button onClick={declineReview} disabled={saving} className="px-5 py-2.5 bg-white border border-[#d8d8d1] text-[#667082] text-sm font-bold rounded-lg hover:bg-[#f1f0ec]">Decline</button>
+            <button onClick={acceptReview} disabled={saving} className="px-5 py-2.5 bg-[#eb5526] text-white text-sm font-bold rounded-none hover:bg-[#d7461c] disabled:opacity-50">Accept</button>
+            <button onClick={declineReview} disabled={saving} className="px-5 py-2.5 bg-white border border-[#d8d8d1] text-[#667082] text-sm font-bold rounded-none hover:bg-[#f1f0ec]">Decline</button>
           </div>
         </div>
       )}
 
       {review.status === 'declined' && (
-        <div className="bg-[#f1f0ec] rounded-lg p-6 text-center">
+        <div className="bg-[#f1f0ec] rounded-none p-6 text-center">
           <p className="text-[#667082]">You have declined this review invitation.</p>
         </div>
       )}
 
       {(review.status === 'in_progress' || review.status === 'submitted') && (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-6 space-y-5">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-6 space-y-5">
           <h2 className="font-semibold text-[#102342]">Your Review</h2>
-          {saved && <div className="bg-green-50 border border-green-200 rounded-lg p-3 text-sm text-green-700">Review submitted successfully.</div>}
+          {saved && <div className="bg-green-50 border border-green-200 rounded-none p-3 text-sm text-green-700">Review submitted successfully.</div>}
           <div>
             <label className="block text-sm font-semibold text-[#102342] mb-1.5">Recommendation *</label>
-            <select value={decision} onChange={(e) => setDecision(e.target.value as ReviewDecision)} disabled={review.status === 'submitted'} className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2.5 text-sm outline-none focus:border-[#eb5526] bg-white disabled:bg-[#f1f0ec]">
+            <select value={decision} onChange={(e) => setDecision(e.target.value as ReviewDecision)} disabled={review.status === 'submitted'} className="w-full border border-[#d8d8d1] rounded-none px-4 py-2.5 text-sm outline-none focus:border-[#eb5526] bg-white disabled:bg-[#f1f0ec]">
               <option value="">Select recommendation...</option>
               <option value="accept">Accept</option>
               <option value="minor_revision">Minor Revision</option>
@@ -255,7 +255,7 @@ export default function ReviewDetailPage() {
           </div>
 
           {/* Section Grading Panel */}
-          <div className="bg-[#fbfaf8] border border-[#e6e5e0] rounded-lg p-5 space-y-4">
+          <div className="bg-[#fbfaf8] border border-[#e6e5e0] rounded-none p-5 space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#102342]">Section Grading</h3>
             <p className="text-xs text-[#667082] -mt-2">Rate each criterion from 1 (poor) to 5 (excellent).</p>
             
@@ -290,14 +290,14 @@ export default function ReviewDetailPage() {
           </div>
           <div>
             <label className="block text-sm font-semibold text-[#102342] mb-1.5">Comments to Authors</label>
-            <textarea rows={6} value={comments} onChange={(e) => setComments(e.target.value)} disabled={review.status === 'submitted'} className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2.5 text-sm outline-none focus:border-[#eb5526] resize-none disabled:bg-[#f1f0ec]" placeholder="Provide detailed feedback for the authors..." />
+            <textarea rows={6} value={comments} onChange={(e) => setComments(e.target.value)} disabled={review.status === 'submitted'} className="w-full border border-[#d8d8d1] rounded-none px-4 py-2.5 text-sm outline-none focus:border-[#eb5526] resize-none disabled:bg-[#f1f0ec]" placeholder="Provide detailed feedback for the authors..." />
           </div>
           <div>
             <label className="block text-sm font-semibold text-[#102342] mb-1.5">Confidential Notes to Editor</label>
-            <textarea rows={4} value={confidentialNotes} onChange={(e) => setConfidentialNotes(e.target.value)} disabled={review.status === 'submitted'} className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2.5 text-sm outline-none focus:border-[#eb5526] resize-none disabled:bg-[#f1f0ec]" placeholder="Private notes visible only to the editor..." />
+            <textarea rows={4} value={confidentialNotes} onChange={(e) => setConfidentialNotes(e.target.value)} disabled={review.status === 'submitted'} className="w-full border border-[#d8d8d1] rounded-none px-4 py-2.5 text-sm outline-none focus:border-[#eb5526] resize-none disabled:bg-[#f1f0ec]" placeholder="Private notes visible only to the editor..." />
           </div>
           {review.status === 'in_progress' && (
-            <button onClick={submitReview} disabled={saving || !decision} className="px-6 py-2.5 bg-[#eb5526] text-white text-sm font-bold rounded-lg hover:bg-[#d7461c] disabled:opacity-50">
+            <button onClick={submitReview} disabled={saving || !decision} className="px-6 py-2.5 bg-[#eb5526] text-white text-sm font-bold rounded-none hover:bg-[#d7461c] disabled:opacity-50">
               {saving ? 'Submitting...' : 'Submit Review'}
             </button>
           )}

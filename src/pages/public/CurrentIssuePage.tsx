@@ -60,13 +60,13 @@ export default function CurrentIssuePage() {
       </h1>
 
       {articles.length === 0 ? (
-        <div className="bg-[#f1f0ec] rounded-lg p-12 text-center">
+        <div className="bg-[#f1f0ec] rounded-none p-12 text-center">
           <p className="text-[#667082] text-lg">No articles in this issue yet.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {articles.map((a) => (
-            <Link key={a.id} to={`/article/${a.id}`} className="block bg-white rounded-lg border border-[#e6e5e0] p-6 hover:shadow-lg transition-shadow">
+            <Link key={a.id} to={`/article/${a.id}`} className="block bg-white rounded-none border border-[#e6e5e0] p-6 hover:shadow-lg transition-shadow">
               <div className="flex justify-between text-xs text-[#eb5526] font-bold uppercase tracking-wide mb-2">
                 <span>{a.domain || 'Research'}</span>
                 {a.doi && <span className="text-[#667082]">DOI: {a.doi}</span>}

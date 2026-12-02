@@ -200,7 +200,7 @@ export default function EditorialBoardPage() {
   }, []);
 
   const renderCard = (m: CustomBoardMember) => (
-    <div key={m.name} className="bg-white rounded-lg border border-[#e6e5e0] p-6 shadow-sm hover:shadow-md transition-all space-y-2">
+    <div key={m.name} className="bg-white rounded-none border border-[#e6e5e0] p-6 shadow-sm hover:shadow-md transition-all space-y-2">
       <div className="font-['Playfair_Display'] font-semibold text-[#eb5526] text-xl mb-3 border-b border-[#f1f0ec] pb-2 flex items-center justify-between">
         <span>{m.name}</span>
       </div>

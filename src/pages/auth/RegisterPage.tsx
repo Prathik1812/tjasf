@@ -93,18 +93,18 @@ export default function RegisterPage() {
         <Link to="/" className="flex justify-center mb-8">
           <img src="/assets/images/TJASF_logo_light.svg" alt="TJASF" className="w-[180px] mix-blend-multiply" />
         </Link>
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-8">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-8">
           <h1 className="font-['Playfair_Display'] font-medium text-2xl text-[#102342] mb-2">Create an account</h1>
           <p className="text-sm text-[#667082] mb-6">Join the TJASF community to submit manuscripts and participate in peer review.</p>
-          {error && <div className="bg-red-50 border border-red-200 rounded-lg p-3 mb-4 text-sm text-red-700">{error}</div>}
+          {error && <div className="bg-red-50 border border-red-200 rounded-none p-3 mb-4 text-sm text-red-700">{error}</div>}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-sm font-semibold text-[#102342] mb-1">Full Name</label>
-              <input type="text" required value={fullName} onChange={(e) => setFullName(e.target.value)} className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+              <input type="text" required value={fullName} onChange={(e) => setFullName(e.target.value)} className="w-full border border-[#d8d8d1] rounded-none px-4 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
             </div>
             <div>
               <label className="block text-sm font-semibold text-[#102342] mb-1">Email</label>
-              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border border-[#d8d8d1] rounded-none px-4 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
             </div>
             <div>
               <label className="block text-sm font-semibold text-[#102342] mb-1">Password</label>
@@ -113,7 +113,7 @@ export default function RegisterPage() {
               {/* Password Strength Indicator */}
               {password.length > 0 && (
                 <div className="mt-2 space-y-2">
-                  <div className="flex gap-1 h-1 w-full bg-[#f1f0ec] rounded-full overflow-hidden">
+                  <div className="flex gap-1 h-1 w-full bg-[#f1f0ec] rounded-none overflow-hidden">
                     <div className={`h-full transition-all duration-300 ${
                       getPasswordStrength(password) >= 1 ? 'bg-red-500 w-1/4' : 'w-0'
                     }`} />
@@ -143,7 +143,7 @@ export default function RegisterPage() {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] text-[#667082] bg-[#fbfaf8] border border-[#e6e5e0] rounded-lg p-2">
+                  <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] text-[#667082] bg-[#fbfaf8] border border-[#e6e5e0] rounded-none p-2">
                     <div className="flex items-center gap-1">
                       <span className={meetsLength ? 'text-emerald-600 font-bold' : 'text-red-500'}>
                         {meetsLength ? '✓' : '✗'}
@@ -176,7 +176,7 @@ export default function RegisterPage() {
               <label className="block text-sm font-semibold text-[#102342] mb-1">Confirm Password</label>
               <PasswordInput required value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
             </div>
-            <button type="submit" disabled={loading} className="w-full py-3 bg-[#eb5526] text-white text-sm font-bold rounded-lg hover:bg-[#d7461c] transition-colors disabled:opacity-50">
+            <button type="submit" disabled={loading} className="w-full py-3 bg-[#eb5526] text-white text-sm font-bold rounded-none hover:bg-[#d7461c] transition-colors disabled:opacity-50">
               {loading ? 'Creating account...' : 'Create Account'}
             </button>
           </form>

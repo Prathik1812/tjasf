@@ -210,13 +210,13 @@ export default function ResetPasswordPage() {
         <Link to="/" className="flex justify-center mb-8">
           <img src="/assets/images/TJASF_logo_light.svg" alt="TJASF" className="w-[180px] mix-blend-multiply" />
         </Link>
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-8">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-8">
           <h1 className="font-['Playfair_Display'] font-medium text-2xl text-[#102342] mb-2">Reset Password</h1>
           <p className="text-sm text-[#667082] mb-6">Enter your new password below to regain access to your account.</p>
           
-          {error && <div className="bg-red-50 border border-red-200 rounded-lg p-3 mb-4 text-sm text-red-700">{error}</div>}
+          {error && <div className="bg-red-50 border border-red-200 rounded-none p-3 mb-4 text-sm text-red-700">{error}</div>}
           {message && (
-            <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-4 text-sm text-green-800 flex items-start gap-2.5">
+            <div className="bg-green-50 border border-green-200 rounded-none p-4 mb-4 text-sm text-green-800 flex items-start gap-2.5">
               <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-green-600" />
               <span>{message}</span>
             </div>
@@ -229,7 +229,7 @@ export default function ResetPasswordPage() {
               <p className="text-xs text-[#667082]">Please wait while we establish your secure session.</p>
             </div>
           ) : !hasSession && !message ? (
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-5 text-center space-y-3">
+            <div className="bg-amber-50 border border-amber-200 rounded-none p-5 text-center space-y-3">
               <AlertCircle size={36} className="text-amber-600 mx-auto" />
               <h2 className="font-bold text-base text-[#102342]">Reset Link Expired or Missing</h2>
               <p className="text-xs text-[#667082] leading-relaxed">
@@ -238,7 +238,7 @@ export default function ResetPasswordPage() {
               <div className="pt-2">
                 <Link
                   to="/forgot-password"
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#eb5526] hover:bg-[#d7461c] text-white text-xs font-bold rounded-lg transition-colors shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#eb5526] hover:bg-[#d7461c] text-white text-xs font-bold rounded-none transition-colors shadow-sm"
                 >
                   <span>Request New Reset Link</span>
                   <ArrowRight size={14} />
@@ -259,7 +259,7 @@ export default function ResetPasswordPage() {
                 {/* Password Strength Indicator */}
                 {password.length > 0 && (
                   <div className="mt-2 space-y-2">
-                    <div className="flex gap-1 h-1 w-full bg-[#f1f0ec] rounded-full overflow-hidden">
+                    <div className="flex gap-1 h-1 w-full bg-[#f1f0ec] rounded-none overflow-hidden">
                       <div className={`h-full transition-all duration-300 ${
                         getPasswordStrength(password) >= 1 ? 'bg-red-500 w-1/4' : 'w-0'
                       }`} />
@@ -289,7 +289,7 @@ export default function ResetPasswordPage() {
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] text-[#667082] bg-[#fbfaf8] border border-[#e6e5e0] rounded-lg p-2">
+                    <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] text-[#667082] bg-[#fbfaf8] border border-[#e6e5e0] rounded-none p-2">
                       <div className="flex items-center gap-1">
                         <span className={meetsLength ? 'text-emerald-600 font-bold' : 'text-red-500'}>
                           {meetsLength ? '✓' : '✗'}
@@ -332,7 +332,7 @@ export default function ResetPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 bg-[#eb5526] text-white text-sm font-bold rounded-lg hover:bg-[#d7461c] transition-colors disabled:opacity-50"
+                className="w-full py-3 bg-[#eb5526] text-white text-sm font-bold rounded-none hover:bg-[#d7461c] transition-colors disabled:opacity-50"
               >
                 {loading ? 'Updating Password...' : 'Reset Password'}
               </button>

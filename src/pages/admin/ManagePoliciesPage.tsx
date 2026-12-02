@@ -61,23 +61,23 @@ export default function ManagePoliciesPage() {
           <h1 className="font-['Playfair_Display'] font-medium text-3xl text-[#102342]">Manage Policies</h1>
           <p className="text-[#667082] text-sm mt-1">Configure legal, editorial, and submissions documentation</p>
         </div>
-        <button onClick={() => { setEditing(null); setForm({ slug: '', title: '', category: '', content: '' }); setShowForm(!showForm); }} className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#eb5526] text-white text-xs font-bold rounded-lg hover:bg-[#d7461c]">
+        <button onClick={() => { setEditing(null); setForm({ slug: '', title: '', category: '', content: '' }); setShowForm(!showForm); }} className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#eb5526] text-white text-xs font-bold rounded-none hover:bg-[#d7461c]">
           <Plus size={16} /> New Policy
         </button>
       </div>
 
       {showForm && (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-5 space-y-3">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-5 space-y-3">
           <h2 className="text-sm font-bold text-[#102342]">{editing ? 'Edit Policy Document' : 'New Policy Document'}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <input type="text" placeholder="Title *" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
-            <input type="text" placeholder="Slug (optional)" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} className="border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
-            <input type="text" placeholder="Category (e.g. Ethics) *" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
+            <input type="text" placeholder="Title *" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
+            <input type="text" placeholder="Slug (optional)" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} className="border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
+            <input type="text" placeholder="Category (e.g. Ethics) *" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
           </div>
-          <textarea rows={8} placeholder="Content text (supports Markdown layout)..." value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} className="w-full border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526] resize-none" />
+          <textarea rows={8} placeholder="Content text (supports Markdown layout)..." value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} className="w-full border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526] resize-none" />
           <div className="flex gap-2">
-            <button onClick={savePolicy} className="px-4 py-2 bg-[#eb5526] text-white text-xs font-bold rounded-lg hover:bg-[#d7461c]">Save</button>
-            <button onClick={() => setShowForm(false)} className="px-4 py-2 bg-white border border-[#d8d8d1] text-[#667082] text-xs font-bold rounded-lg hover:bg-[#f1f0ec]">Cancel</button>
+            <button onClick={savePolicy} className="px-4 py-2 bg-[#eb5526] text-white text-xs font-bold rounded-none hover:bg-[#d7461c]">Save</button>
+            <button onClick={() => setShowForm(false)} className="px-4 py-2 bg-white border border-[#d8d8d1] text-[#667082] text-xs font-bold rounded-none hover:bg-[#f1f0ec]">Cancel</button>
           </div>
         </div>
       )}
@@ -85,13 +85,13 @@ export default function ManagePoliciesPage() {
       {loading ? (
         <p className="text-[#667082]">Loading policies...</p>
       ) : policies.length === 0 ? (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-12 text-center">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-12 text-center">
           <p className="text-[#667082]">No policies established yet.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {policies.map((p) => (
-            <div key={p.id} className="bg-white rounded-lg border border-[#e6e5e0] p-4 flex items-center justify-between">
+            <div key={p.id} className="bg-white rounded-none border border-[#e6e5e0] p-4 flex items-center justify-between">
               <div>
                 <h3 className="font-semibold text-[#102342]">{p.title}</h3>
                 <p className="text-xs text-[#eb5526] mt-0.5">{p.category} &middot; /{p.slug}</p>

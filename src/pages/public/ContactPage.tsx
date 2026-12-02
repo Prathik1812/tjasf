@@ -59,7 +59,7 @@ export default function ContactPage() {
       <div className="grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-12">
         <div className="space-y-6">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 bg-[#f1f0ec] rounded-lg flex items-center justify-center text-[#eb5526] flex-shrink-0">
+            <div className="w-10 h-10 bg-[#f1f0ec] rounded-none flex items-center justify-center text-[#eb5526] flex-shrink-0">
               <Mail size={20} />
             </div>
             <div>
@@ -73,28 +73,28 @@ export default function ContactPage() {
 
         <div>
           {sent && (
-            <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-4 text-green-800 text-sm">
+            <div className="bg-green-50 border border-green-200 rounded-none p-4 mb-4 text-green-800 text-sm">
               Thank you for your message. We'll get back to you within 2-3 business days.
             </div>
           )}
-          <form onSubmit={handleSubmit} className="bg-white rounded-lg border border-[#e6e5e0] p-6 space-y-4">
+          <form onSubmit={handleSubmit} className="bg-white rounded-none border border-[#e6e5e0] p-6 space-y-4">
             <div>
               <label className="block text-sm font-semibold text-[#102342] mb-1">Name</label>
-              <input type="text" required value={name} onChange={(e) => setName(e.target.value)} className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+              <input type="text" required value={name} onChange={(e) => setName(e.target.value)} className="w-full border border-[#d8d8d1] rounded-none px-4 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
             </div>
             <div>
               <label className="block text-sm font-semibold text-[#102342] mb-1">Email</label>
-              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border border-[#d8d8d1] rounded-none px-4 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
             </div>
             <div>
               <label className="block text-sm font-semibold text-[#102342] mb-1">Subject</label>
-              <input type="text" required value={subject} onChange={(e) => setSubject(e.target.value)} className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+              <input type="text" required value={subject} onChange={(e) => setSubject(e.target.value)} className="w-full border border-[#d8d8d1] rounded-none px-4 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
             </div>
             <div>
               <label className="block text-sm font-semibold text-[#102342] mb-1">Message</label>
-              <textarea required rows={5} value={message} onChange={(e) => setMessage(e.target.value)} className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2.5 text-sm outline-none focus:border-[#eb5526] resize-none" />
+              <textarea required rows={5} value={message} onChange={(e) => setMessage(e.target.value)} className="w-full border border-[#d8d8d1] rounded-none px-4 py-2.5 text-sm outline-none focus:border-[#eb5526] resize-none" />
             </div>
-            <button type="submit" disabled={sending} className="px-6 py-3 bg-[#eb5526] text-white text-xs font-bold rounded-lg hover:bg-[#d7461c] transition-colors disabled:opacity-50 cursor-pointer">
+            <button type="submit" disabled={sending} className="px-6 py-3 bg-[#eb5526] text-white text-xs font-bold rounded-none hover:bg-[#d7461c] transition-colors disabled:opacity-50 cursor-pointer">
               {sending ? 'Sending Message...' : 'Send Message'}
             </button>
           </form>

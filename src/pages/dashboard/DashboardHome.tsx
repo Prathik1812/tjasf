@@ -69,7 +69,7 @@ export default function DashboardHome() {
   return (
     <div className="space-y-6">
       {isProfileIncomplete && (
-        <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 flex items-start gap-3 text-amber-800 text-sm shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
+        <div className="bg-amber-50 border border-amber-200 rounded-none p-4 flex items-start gap-3 text-amber-800 text-sm shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
           <span className="text-lg mt-0.5">⚠️</span>
           <div className="flex-1">
             <h3 className="font-semibold text-amber-900">Please Complete Your Profile</h3>
@@ -105,12 +105,12 @@ export default function DashboardHome() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search manuscripts by tracking code (e.g. 2026-CSE-...), title, or subject..."
-          className="w-full pl-10 pr-16 py-2.5 bg-white border border-[#d8d8d1] rounded-lg text-sm text-[#27334a] placeholder-[#7e8da4] focus:outline-none focus:border-[#eb5526] shadow-sm"
+          className="w-full pl-10 pr-16 py-2.5 bg-white border border-[#d8d8d1] rounded-none text-sm text-[#27334a] placeholder-[#7e8da4] focus:outline-none focus:border-[#eb5526] shadow-sm"
         />
         {searchQuery && (
           <button
             onClick={() => setSearchQuery('')}
-            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#7e8da4] hover:text-[#102342] bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded"
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#7e8da4] hover:text-[#102342] bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded-none"
           >
             Clear
           </button>
@@ -119,7 +119,7 @@ export default function DashboardHome() {
 
       {/* Live Search Results Container if query present */}
       {searchQuery.trim() && (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-6 shadow-sm">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-6 shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-sm font-bold text-[#102342] uppercase tracking-wider">
               Search Results ({searchResults.length})
@@ -139,7 +139,7 @@ export default function DashboardHome() {
                 <div key={m.id} className="flex items-center justify-between border-b border-[#f1f0ec] pb-3 last:border-0 gap-4">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
-                      <span className="font-mono text-xs bg-orange-50 text-[#eb5526] px-2.5 py-0.5 rounded font-bold border border-orange-200">
+                      <span className="font-mono text-xs bg-orange-50 text-[#eb5526] px-2.5 py-0.5 rounded-none font-bold border border-orange-200">
                         {getManuscriptDisplayCode(m)}
                       </span>
                       {m.subject_name && (
@@ -148,7 +148,7 @@ export default function DashboardHome() {
                         </span>
                       )}
                       {m.fast_track && (
-                        <span className="bg-[#eb5526] text-white text-[9px] font-bold px-1.5 py-0.5 rounded uppercase">
+                        <span className="bg-[#eb5526] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-none uppercase">
                           Fast-Track
                         </span>
                       )}
@@ -189,7 +189,7 @@ export default function DashboardHome() {
       </div>
 
       {activeProfile.role === 'author' && (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-6">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold text-[#102342]">Recent Manuscripts</h2>
             <Link to="/dashboard/manuscripts" className="text-xs font-bold text-[#eb5526] hover:underline">View all</Link>
@@ -202,11 +202,11 @@ export default function DashboardHome() {
                 <div key={m.id} className="flex items-center justify-between border-b border-[#f1f0ec] pb-3 last:border-0 gap-4">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
-                      <span className="font-mono text-xs bg-orange-50 text-[#eb5526] px-2 py-0.5 rounded font-bold border border-orange-200">
+                      <span className="font-mono text-xs bg-orange-50 text-[#eb5526] px-2 py-0.5 rounded-none font-bold border border-orange-200">
                         {getManuscriptDisplayCode(m)}
                       </span>
                       {m.fast_track && (
-                        <span className="bg-[#eb5526] text-white text-[9px] font-bold px-1.5 py-0.5 rounded uppercase">
+                        <span className="bg-[#eb5526] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-none uppercase">
                           Fast-Track
                         </span>
                       )}
@@ -223,7 +223,7 @@ export default function DashboardHome() {
       )}
 
       {activeProfile.role === 'reviewer' && (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-6">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold text-[#102342]">Review Assignments</h2>
             <Link to="/dashboard/reviews" className="text-xs font-bold text-[#eb5526] hover:underline">View all</Link>
@@ -247,7 +247,7 @@ export default function DashboardHome() {
       )}
 
       {['section_editor', 'editor_in_chief', 'admin', 'associate_editor', 'editorial_board_member'].includes(activeProfile.role) && (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-6">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold text-[#102342]">Recent Submissions (Editorial)</h2>
             <Link to="/dashboard/editor" className="text-xs font-bold text-[#eb5526] hover:underline">Go to Editor Workspace</Link>
@@ -260,11 +260,11 @@ export default function DashboardHome() {
                 <div key={m.id} className="flex items-center justify-between border-b border-[#f1f0ec] pb-3 last:border-0 gap-4">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
-                      <span className="font-mono text-xs bg-orange-50 text-[#eb5526] px-2 py-0.5 rounded font-bold border border-orange-200">
+                      <span className="font-mono text-xs bg-orange-50 text-[#eb5526] px-2 py-0.5 rounded-none font-bold border border-orange-200">
                         {getManuscriptDisplayCode(m)}
                       </span>
                       {m.fast_track && (
-                        <span className="bg-[#eb5526] text-white text-[9px] font-bold px-1.5 py-0.5 rounded uppercase">
+                        <span className="bg-[#eb5526] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-none uppercase">
                           Fast-Track
                         </span>
                       )}
@@ -282,12 +282,12 @@ export default function DashboardHome() {
 
       {activeProfile.role === 'admin' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Link to="/dashboard/admin/users" className="bg-white rounded-lg border border-[#e6e5e0] p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
-            <div className="w-11 h-11 bg-[#f1f0ec] rounded-lg flex items-center justify-center text-[#eb5526]"><Users size={22} /></div>
+          <Link to="/dashboard/admin/users" className="bg-white rounded-none border border-[#e6e5e0] p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
+            <div className="w-11 h-11 bg-[#f1f0ec] rounded-none flex items-center justify-center text-[#eb5526]"><Users size={22} /></div>
             <div><p className="font-semibold text-[#102342]">Manage Users</p><p className="text-xs text-[#667082]">Roles and profiles</p></div>
           </Link>
-          <Link to="/dashboard/admin/announcements" className="bg-white rounded-lg border border-[#e6e5e0] p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
-            <div className="w-11 h-11 bg-[#f1f0ec] rounded-lg flex items-center justify-center text-[#eb5526]"><Megaphone size={22} /></div>
+          <Link to="/dashboard/admin/announcements" className="bg-white rounded-none border border-[#e6e5e0] p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
+            <div className="w-11 h-11 bg-[#f1f0ec] rounded-none flex items-center justify-center text-[#eb5526]"><Megaphone size={22} /></div>
             <div><p className="font-semibold text-[#102342]">Announcements</p><p className="text-xs text-[#667082]">Post updates</p></div>
           </Link>
         </div>

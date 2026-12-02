@@ -77,14 +77,14 @@ export default function DashboardLayout() {
               setNotificationsOpen(true);
               setSidebarOpen(false);
             }}
-            className="flex items-center justify-between px-3 py-2.5 text-sm text-[#a4b0c4] hover:text-white hover:bg-[#1d3556]/50 rounded-lg transition-colors w-full text-left cursor-pointer"
+            className="flex items-center justify-between px-3 py-2.5 text-sm text-[#a4b0c4] hover:text-white hover:bg-[#1d3556]/50 rounded-none transition-colors w-full text-left cursor-pointer"
           >
             <div className="flex items-center gap-3">
               <Bell size={17} />
               <span>Notifications</span>
             </div>
             {unreadNotificationsCount > 0 && (
-              <span className="bg-[#eb5526] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+              <span className="bg-[#eb5526] text-white text-[10px] font-bold px-2 py-0.5 rounded-none">
                 {unreadNotificationsCount}
               </span>
             )}
@@ -115,7 +115,7 @@ export default function DashboardLayout() {
             {/* Notification Bell Button */}
             <button
               onClick={() => setNotificationsOpen(true)}
-              className="relative p-2 rounded-lg text-[#102342] hover:bg-gray-100 hover:text-[#eb5526] transition-colors cursor-pointer"
+              className="relative p-2 rounded-none text-[#102342] hover:bg-gray-100 hover:text-[#eb5526] transition-colors cursor-pointer"
               title="View Notifications"
               aria-label="View notifications"
             >

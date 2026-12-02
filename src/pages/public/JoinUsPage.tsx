@@ -332,7 +332,7 @@ export default function JoinUsPage() {
           <br /><br />
           Our editorial team will evaluate your credentials, research record, and academic CV. Shortlisted candidates will be contacted via their official institutional email regarding the next steps.
         </p>
-        <Link to="/" className="inline-flex px-6 py-3 bg-[#102342] text-white text-xs font-bold rounded-lg hover:bg-[#eb5526] transition-colors">
+        <Link to="/" className="inline-flex px-6 py-3 bg-[#102342] text-white text-xs font-bold rounded-none hover:bg-[#eb5526] transition-colors">
           Return to Home
         </Link>
       </div>
@@ -366,8 +366,8 @@ export default function JoinUsPage() {
         ))}
       </div>
 
-      <div className="bg-white border border-[#e6e5e0] rounded-lg p-8 shadow-sm">
-        {error && <div className="bg-red-50 border border-red-200 text-red-700 p-3.5 rounded-lg text-sm mb-6 flex gap-2"><Info size={16} className="shrink-0 mt-0.5" />{error}</div>}
+      <div className="bg-white border border-[#e6e5e0] rounded-none p-8 shadow-sm">
+        {error && <div className="bg-red-50 border border-red-200 text-red-700 p-3.5 rounded-none text-sm mb-6 flex gap-2"><Info size={16} className="shrink-0 mt-0.5" />{error}</div>}
 
         {/* Step 1: Personal Info */}
         {step === 1 && (
@@ -376,7 +376,7 @@ export default function JoinUsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Title *</label>
-                <select value={title} onChange={e => setTitle(e.target.value)} className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526] bg-white">
+                <select value={title} onChange={e => setTitle(e.target.value)} className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526] bg-white">
                   <option value="">-- Select Title --</option>
                   <option value="Dr.">Dr.</option>
                   <option value="Prof.">Prof.</option>
@@ -386,39 +386,39 @@ export default function JoinUsPage() {
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Full Name *</label>
-                <input type="text" value={fullName} onChange={e => setFullName(e.target.value)} placeholder="e.g. Jane Smith" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="text" value={fullName} onChange={e => setFullName(e.target.value)} placeholder="e.g. Jane Smith" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Highest Qualification *</label>
-                <input type="text" value={highestQualification} onChange={e => setHighestQualification(e.target.value)} placeholder="e.g. Ph.D. in Computer Science" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="text" value={highestQualification} onChange={e => setHighestQualification(e.target.value)} placeholder="e.g. Ph.D. in Computer Science" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Designation *</label>
-                <input type="text" value={designation} onChange={e => setDesignation(e.target.value)} placeholder="e.g. Associate Professor" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="text" value={designation} onChange={e => setDesignation(e.target.value)} placeholder="e.g. Associate Professor" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Institution / University *</label>
-                <input type="text" value={institution} onChange={e => setInstitution(e.target.value)} placeholder="e.g. Anurag University" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="text" value={institution} onChange={e => setInstitution(e.target.value)} placeholder="e.g. Anurag University" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Department *</label>
-                <input type="text" value={department} onChange={e => setDepartment(e.target.value)} placeholder="e.g. Computer Science and Engineering" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="text" value={department} onChange={e => setDepartment(e.target.value)} placeholder="e.g. Computer Science and Engineering" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Official Institutional Email *</label>
-                <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="e.g. j.smith@university.edu" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="e.g. j.smith@university.edu" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Alternative Email *</label>
-                <input type="email" value={alternativeEmail} onChange={e => setAlternativeEmail(e.target.value)} placeholder="e.g. janesmith@gmail.com" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="email" value={alternativeEmail} onChange={e => setAlternativeEmail(e.target.value)} placeholder="e.g. janesmith@gmail.com" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Country *</label>
-                <input type="text" value={country} onChange={e => setCountry(e.target.value)} placeholder="e.g. India" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="text" value={country} onChange={e => setCountry(e.target.value)} placeholder="e.g. India" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Phone / WhatsApp *</label>
-                <input type="text" value={phone} onChange={e => setPhone(e.target.value)} placeholder="e.g. +91 98765 43210" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="text" value={phone} onChange={e => setPhone(e.target.value)} placeholder="e.g. +91 98765 43210" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
             </div>
           </div>
@@ -431,35 +431,35 @@ export default function JoinUsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">ORCID ID *</label>
-                <input type="text" value={orcidId} onChange={e => setOrcidId(e.target.value)} placeholder="0000-XXXX-XXXX-XXXX" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="text" value={orcidId} onChange={e => setOrcidId(e.target.value)} placeholder="0000-XXXX-XXXX-XXXX" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Web of Science ResearcherID *</label>
-                <input type="text" value={wosId} onChange={e => setWosId(e.target.value)} placeholder="e.g. A-XXXX-YYYY" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="text" value={wosId} onChange={e => setWosId(e.target.value)} placeholder="e.g. A-XXXX-YYYY" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Scopus Author ID *</label>
-                <input type="text" value={scopusId} onChange={e => setScopusId(e.target.value)} placeholder="e.g. 57204983400" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="text" value={scopusId} onChange={e => setScopusId(e.target.value)} placeholder="e.g. 57204983400" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Google Scholar ID *</label>
-                <input type="text" value={scholarId} onChange={e => setScholarId(e.target.value)} placeholder="e.g. h1YpE80AAAAJ" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="text" value={scholarId} onChange={e => setScholarId(e.target.value)} placeholder="e.g. h1YpE80AAAAJ" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">LinkedIn Profile Link *</label>
-                <input type="text" value={linkedinProfile} onChange={e => setLinkedinProfile(e.target.value)} placeholder="https://linkedin.com/in/username" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="text" value={linkedinProfile} onChange={e => setLinkedinProfile(e.target.value)} placeholder="https://linkedin.com/in/username" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">ResearchGate Profile Link *</label>
-                <input type="text" value={researchgateProfile} onChange={e => setResearchgateProfile(e.target.value)} placeholder="https://researchgate.net/profile/username" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="text" value={researchgateProfile} onChange={e => setResearchgateProfile(e.target.value)} placeholder="https://researchgate.net/profile/username" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Scopus H-Index *</label>
-                <input type="text" value={scopusHIndex} onChange={e => setScopusHIndex(e.target.value)} placeholder="e.g. 15" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="text" value={scopusHIndex} onChange={e => setScopusHIndex(e.target.value)} placeholder="e.g. 15" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Google Scholar H-index, i10-Index *</label>
-                <input type="text" value={googleScholarHIndex} onChange={e => setGoogleScholarHIndex(e.target.value)} placeholder="e.g. H-index: 18, i10-index: 25" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+                <input type="text" value={googleScholarHIndex} onChange={e => setGoogleScholarHIndex(e.target.value)} placeholder="e.g. H-index: 18, i10-index: 25" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
               </div>
             </div>
           </div>
@@ -474,7 +474,7 @@ export default function JoinUsPage() {
               <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-2.5">Years of Research Experience *</label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {EXPERIENCE_OPTIONS.map(opt => (
-                  <label key={opt} className="flex items-center gap-2.5 border border-[#e6e5e0] rounded-lg p-3 bg-[#fbfaf8] hover:bg-[#f5f4f0] cursor-pointer text-xs text-[#27334a]">
+                  <label key={opt} className="flex items-center gap-2.5 border border-[#e6e5e0] rounded-none p-3 bg-[#fbfaf8] hover:bg-[#f5f4f0] cursor-pointer text-xs text-[#27334a]">
                     <input type="radio" name="experience" checked={experienceYears === opt} onChange={() => setExperienceYears(opt)} />
                     {opt}
                   </label>
@@ -484,34 +484,34 @@ export default function JoinUsPage() {
 
             <div>
               <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Primary Research Domain *</label>
-              <select value={primaryDomain} onChange={e => setPrimaryDomain(e.target.value)} className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526] bg-white">
+              <select value={primaryDomain} onChange={e => setPrimaryDomain(e.target.value)} className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526] bg-white">
                 <option value="">-- Select Domain --</option>
                 {DOMAINS.map(d => <option key={d} value={d}>{d}</option>)}
                 <option value="Other">Other</option>
               </select>
               {primaryDomain === 'Other' && (
-                <input type="text" value={otherPrimary} onChange={e => setOtherPrimary(e.target.value)} placeholder="Please specify your primary domain" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526] mt-2" />
+                <input type="text" value={otherPrimary} onChange={e => setOtherPrimary(e.target.value)} placeholder="Please specify your primary domain" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526] mt-2" />
               )}
             </div>
 
             <div>
               <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Areas of Research Expertise *</label>
-              <input type="text" value={keywords} onChange={e => setKeywords(e.target.value)} placeholder="e.g. Deep Learning, Sensor Networks, Power Electronics (comma separated)" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+              <input type="text" value={keywords} onChange={e => setKeywords(e.target.value)} placeholder="e.g. Deep Learning, Sensor Networks, Power Electronics (comma separated)" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Current Research Interests *</label>
-              <textarea rows={3} value={researchInterests} onChange={e => setResearchInterests(e.target.value)} placeholder="Describe your current research interest areas..." className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526] resize-none" />
+              <textarea rows={3} value={researchInterests} onChange={e => setResearchInterests(e.target.value)} placeholder="Describe your current research interest areas..." className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526] resize-none" />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Total Journal Publications *</label>
-              <input type="text" value={totalPublications} onChange={e => setTotalPublications(e.target.value)} placeholder="e.g. 24" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
+              <input type="text" value={totalPublications} onChange={e => setTotalPublications(e.target.value)} placeholder="e.g. 24" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526]" />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">List your five most recent peer-reviewed journal publications *</label>
-              <textarea rows={5} value={recentPublications} onChange={e => setRecentPublications(e.target.value)} placeholder="1. Title, Journal, Year&#10;2. Title, Journal, Year..." className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526] resize-none font-mono" />
+              <textarea rows={5} value={recentPublications} onChange={e => setRecentPublications(e.target.value)} placeholder="1. Title, Journal, Year&#10;2. Title, Journal, Year..." className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526] resize-none font-mono" />
             </div>
           </div>
         )}
@@ -533,7 +533,7 @@ export default function JoinUsPage() {
                 ))}
               </div>
               {servedEditorialBoard === 'Yes' && (
-                <textarea rows={3} value={editorialBoardDetails} onChange={e => setEditorialBoardDetails(e.target.value)} placeholder="Please provide the journal name(s), your role, publisher, and duration of service." className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2 text-sm outline-none focus:border-[#eb5526] resize-none mt-1" />
+                <textarea rows={3} value={editorialBoardDetails} onChange={e => setEditorialBoardDetails(e.target.value)} placeholder="Please provide the journal name(s), your role, publisher, and duration of service." className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2 text-sm outline-none focus:border-[#eb5526] resize-none mt-1" />
               )}
             </div>
 
@@ -542,7 +542,7 @@ export default function JoinUsPage() {
               <label className="block text-xs font-bold text-[#102342] uppercase tracking-wider mb-3">Proposed Role *</label>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {ROLES.map(role => (
-                  <label key={role.name} className={`flex items-start gap-3 border rounded-lg p-4 cursor-pointer transition-colors ${
+                  <label key={role.name} className={`flex items-start gap-3 border rounded-none p-4 cursor-pointer transition-colors ${
                     proposedRole === role.name ? 'border-[#eb5526] bg-[#eb5526]/5' : 'border-[#e6e5e0] bg-[#fbfaf8] hover:bg-[#f5f4f0]'
                   }`}>
                     <input type="radio" name="proposed_role" checked={proposedRole === role.name} onChange={() => setProposedRole(role.name)} className="mt-1" />
@@ -557,26 +557,26 @@ export default function JoinUsPage() {
 
             <div>
               <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">Preferred Editorial Domain / Section *</label>
-              <select value={preferredDomain} onChange={e => setPreferredDomain(e.target.value)} className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526] bg-white">
+              <select value={preferredDomain} onChange={e => setPreferredDomain(e.target.value)} className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-sm outline-none focus:border-[#eb5526] bg-white">
                 <option value="">-- Select Section --</option>
                 {DOMAINS.map(d => <option key={d} value={d}>{d}</option>)}
                 <option value="Other">Other</option>
               </select>
               {preferredDomain === 'Other' && (
-                <input type="text" value={otherPreferred} onChange={e => setOtherPreferred(e.target.value)} placeholder="Please specify section" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2 text-sm outline-none focus:border-[#eb5526] mt-2" />
+                <input type="text" value={otherPreferred} onChange={e => setOtherPreferred(e.target.value)} placeholder="Please specify section" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2 text-sm outline-none focus:border-[#eb5526] mt-2" />
               )}
             </div>
 
             <div>
               <label className="block text-xs font-bold text-[#102342] uppercase tracking-wide mb-1.5">What interests you about joining the TJASF Editorial Board? *</label>
-              <textarea rows={3} value={motivation} onChange={e => setMotivation(e.target.value)} placeholder="Share your motivation..." className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2 text-sm outline-none focus:border-[#eb5526] resize-none" />
+              <textarea rows={3} value={motivation} onChange={e => setMotivation(e.target.value)} placeholder="Share your motivation..." className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2 text-sm outline-none focus:border-[#eb5526] resize-none" />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-[#102342] uppercase tracking-wider mb-2">How can you contribute to TJASF? (Select all that apply) *</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {CONTRIBUTION_OPTIONS.map(opt => (
-                  <label key={opt} className="flex items-center gap-2.5 border border-[#e6e5e0] rounded-lg p-3 bg-[#fbfaf8] hover:bg-[#f5f4f0] cursor-pointer text-xs text-[#27334a]">
+                  <label key={opt} className="flex items-center gap-2.5 border border-[#e6e5e0] rounded-none p-3 bg-[#fbfaf8] hover:bg-[#f5f4f0] cursor-pointer text-xs text-[#27334a]">
                     <input type="checkbox" checked={contributions.includes(opt)} onChange={() => handleContributionToggle(opt)} />
                     {opt}
                   </label>
@@ -584,7 +584,7 @@ export default function JoinUsPage() {
               </div>
               <div className="mt-3">
                 <label className="block text-[10px] font-bold text-[#667082] uppercase tracking-wide mb-1">Other contribution:</label>
-                <input type="text" value={otherContribution} onChange={e => setOtherContribution(e.target.value)} placeholder="e.g. hosting special issues, promoting to networks" className="w-full border border-[#d8d8d1] rounded-lg px-3.5 py-2.5 text-xs outline-none focus:border-[#eb5526]" />
+                <input type="text" value={otherContribution} onChange={e => setOtherContribution(e.target.value)} placeholder="e.g. hosting special issues, promoting to networks" className="w-full border border-[#d8d8d1] rounded-none px-3.5 py-2.5 text-xs outline-none focus:border-[#eb5526]" />
               </div>
             </div>
           </div>
@@ -598,7 +598,7 @@ export default function JoinUsPage() {
             {/* CV PDF upload */}
             <div>
               <label className="block text-xs font-bold text-[#102342] uppercase tracking-wider mb-1.5">Curriculum Vitae / Academic CV (PDF only) *</label>
-              <div className="border-2 border-dashed border-[#d8d8d1] rounded-lg p-8 text-center bg-[#fbfaf8]">
+              <div className="border-2 border-dashed border-[#d8d8d1] rounded-none p-8 text-center bg-[#fbfaf8]">
                 {uploadingCv ? (
                   <div className="py-4 space-y-3">
                     <div className="w-8 h-8 border-3 border-t-[#eb5526] border-[#f1f0ec] rounded-full animate-spin mx-auto" />
@@ -617,7 +617,7 @@ export default function JoinUsPage() {
                     <p className="text-xs text-[#667082] mb-1">Drag and drop or click to upload</p>
                     <p className="text-[10px] text-[#667082] mb-3">PDF format only (Max 10MB)</p>
                     <input type="file" accept=".pdf" onChange={handleCvUpload} id="cv-upload-input" className="hidden" />
-                    <label htmlFor="cv-upload-input" className="inline-block px-3.5 py-1.5 bg-[#f1f0ec] text-xs font-bold text-[#102342] rounded cursor-pointer hover:bg-[#eeece7]">
+                    <label htmlFor="cv-upload-input" className="inline-block px-3.5 py-1.5 bg-[#f1f0ec] text-xs font-bold text-[#102342] rounded-none cursor-pointer hover:bg-[#eeece7]">
                       Choose PDF
                     </label>
                   </>
@@ -643,7 +643,7 @@ export default function JoinUsPage() {
                 <span className="block text-xs font-bold text-[#102342] uppercase tracking-wider">Ethics &amp; Operations Agreements</span>
                 
                 {/* Agreement 1 */}
-                <div className="flex items-start gap-3 border border-[#e6e5e0] rounded-lg p-4 bg-[#fbfaf8]">
+                <div className="flex items-start gap-3 border border-[#e6e5e0] rounded-none p-4 bg-[#fbfaf8]">
                   <input type="checkbox" id="agreed-conf" checked={agreedConfidentiality === 'Yes'} onChange={e => setAgreedConfidentiality(e.target.checked ? 'Yes' : '')} className="mt-1" />
                   <label htmlFor="agreed-conf" className="text-xs text-[#667082] leading-relaxed cursor-pointer select-none">
                     Are you willing to maintain the confidentiality of submitted manuscripts, reviewer information, editorial discussions, and other confidential materials associated with the TJASF editorial process? *
@@ -651,7 +651,7 @@ export default function JoinUsPage() {
                 </div>
 
                 {/* Agreement 2 */}
-                <div className="flex items-start gap-3 border border-[#e6e5e0] rounded-lg p-4 bg-[#fbfaf8]">
+                <div className="flex items-start gap-3 border border-[#e6e5e0] rounded-none p-4 bg-[#fbfaf8]">
                   <input type="checkbox" id="agreed-eth" checked={agreedEthics === 'Yes'} onChange={e => setAgreedEthics(e.target.checked ? 'Yes' : '')} className="mt-1" />
                   <label htmlFor="agreed-eth" className="text-xs text-[#667082] leading-relaxed cursor-pointer select-none">
                     Are you willing to follow the publication ethics, editorial policies, peer-review principles, and conflict-of-interest requirements established by TJASF? *
@@ -659,7 +659,7 @@ export default function JoinUsPage() {
                 </div>
 
                 {/* Agreement 3 */}
-                <div className="flex items-start gap-3 border border-[#e6e5e0] rounded-lg p-4 bg-[#fbfaf8]">
+                <div className="flex items-start gap-3 border border-[#e6e5e0] rounded-none p-4 bg-[#fbfaf8]">
                   <input type="checkbox" id="agreed-rec" checked={agreedRecusal === 'Yes'} onChange={e => setAgreedRecusal(e.target.checked ? 'Yes' : '')} className="mt-1" />
                   <label htmlFor="agreed-rec" className="text-xs text-[#667082] leading-relaxed cursor-pointer select-none">
                     Are you willing to recuse yourself from handling manuscripts where a conflict of interest or other circumstance could compromise impartial editorial judgment? *
@@ -667,7 +667,7 @@ export default function JoinUsPage() {
                 </div>
 
                 {/* Agreement 4 */}
-                <div className="flex items-start gap-3 border border-[#e6e5e0] rounded-lg p-4 bg-[#fbfaf8]">
+                <div className="flex items-start gap-3 border border-[#e6e5e0] rounded-none p-4 bg-[#fbfaf8]">
                   <input type="checkbox" id="agreed-growth" checked={agreedGrowth === 'Yes'} onChange={e => setAgreedGrowth(e.target.checked ? 'Yes' : '')} className="mt-1" />
                   <label htmlFor="agreed-growth" className="text-xs text-[#667082] leading-relaxed cursor-pointer select-none">
                     Are you willing to actively contribute to the growth and international visibility of TJASF by promoting the journal, recommending qualified reviewers, and supporting high publication standards? *
@@ -675,7 +675,7 @@ export default function JoinUsPage() {
                 </div>
 
                 {/* Final Declaration */}
-                <div className="flex items-start gap-3 border border-amber-200 rounded-lg p-4 bg-amber-50/30 mt-6">
+                <div className="flex items-start gap-3 border border-amber-200 rounded-none p-4 bg-amber-50/30 mt-6">
                   <input type="checkbox" id="final-decl" checked={finalDeclaration} onChange={e => setFinalDeclaration(e.target.checked)} className="mt-1" />
                   <label htmlFor="final-decl" className="text-xs text-[#102342] leading-relaxed cursor-pointer select-none font-medium">
                     I certify that the information provided in this application is true and accurate to the best of my knowledge. I agree to abide by the editorial policies, publication ethics, confidentiality requirements, and conflict-of-interest policies of The Journal of Advanced Scientific Frontiers (TJASF) if appointed to the Editorial Team. *
@@ -691,7 +691,7 @@ export default function JoinUsPage() {
           <button
             onClick={() => setStep(prev => prev - 1)}
             disabled={step === 1 || submitting}
-            className="inline-flex items-center gap-1 px-4 py-2 border border-[#d8d8d1] rounded-lg text-xs font-bold text-[#102342] hover:bg-[#fbfaf8] disabled:opacity-30 transition-colors"
+            className="inline-flex items-center gap-1 px-4 py-2 border border-[#d8d8d1] rounded-none text-xs font-bold text-[#102342] hover:bg-[#fbfaf8] disabled:opacity-30 transition-colors"
           >
             <ChevronLeft size={16} /> Back
           </button>
@@ -700,7 +700,7 @@ export default function JoinUsPage() {
             <button
               onClick={handleNext}
               disabled={!validateStep()}
-              className="inline-flex items-center gap-1 px-5 py-2.5 bg-[#102342] hover:bg-[#eb5526] text-white text-xs font-bold rounded-lg disabled:opacity-35 transition-colors"
+              className="inline-flex items-center gap-1 px-5 py-2.5 bg-[#102342] hover:bg-[#eb5526] text-white text-xs font-bold rounded-none disabled:opacity-35 transition-colors"
             >
               Continue <ChevronRight size={16} />
             </button>
@@ -708,7 +708,7 @@ export default function JoinUsPage() {
             <button
               onClick={handleSubmit}
               disabled={!validateStep() || submitting}
-              className="inline-flex items-center gap-1.5 px-6 py-2.5 bg-[#eb5526] hover:bg-[#d7461c] text-white text-xs font-bold rounded-lg disabled:opacity-35 transition-colors shadow-sm animate-pulse"
+              className="inline-flex items-center gap-1.5 px-6 py-2.5 bg-[#eb5526] hover:bg-[#d7461c] text-white text-xs font-bold rounded-none disabled:opacity-35 transition-colors shadow-sm animate-pulse"
             >
               {submitting ? 'Submitting Application...' : 'Submit Application'}
             </button>

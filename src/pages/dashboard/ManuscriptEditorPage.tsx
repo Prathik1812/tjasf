@@ -825,7 +825,7 @@ ${referencesXml}
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
           {/* Left Sidebar Filters */}
-          <div className="lg:col-span-1 space-y-5 bg-white border border-[#e6e5e0] rounded-lg p-5">
+          <div className="lg:col-span-1 space-y-5 bg-white border border-[#e6e5e0] rounded-none p-5">
             <div>
               <label className="block text-[10px] font-bold uppercase tracking-wider text-[#102342] mb-1.5">Refine results by keyword</label>
               <div className="relative">
@@ -843,14 +843,14 @@ ${referencesXml}
                       setKeywordInput('');
                     }
                   }}
-                  className="w-full border border-[#d8d8d1] rounded-lg pl-3 pr-8 py-2 text-xs outline-none focus:border-[#eb5526] bg-white text-[#27334a]"
+                  className="w-full border border-[#d8d8d1] rounded-none pl-3 pr-8 py-2 text-xs outline-none focus:border-[#eb5526] bg-white text-[#27334a]"
                 />
                 <Search size={14} className="absolute right-2.5 top-2.5 text-[#667082]" />
               </div>
               {refineKeywords.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mt-2.5">
                   {refineKeywords.map((tag) => (
-                    <span key={tag} className="inline-flex items-center gap-1 bg-[#f1f0ec] text-[#102342] text-[10px] font-medium px-2 py-0.5 rounded">
+                    <span key={tag} className="inline-flex items-center gap-1 bg-[#f1f0ec] text-[#102342] text-[10px] font-medium px-2 py-0.5 rounded-none">
                       {tag}
                       <button onClick={() => setRefineKeywords(refineKeywords.filter(k => k !== tag))} className="text-[#667082] hover:text-red-500">
                         <X size={10} />
@@ -870,7 +870,7 @@ ${referencesXml}
                   <select
                     value={hIndexFilter || ''}
                     onChange={(e) => setHIndexFilter(e.target.value ? Number(e.target.value) : null)}
-                    className="w-full border border-[#d8d8d1] rounded px-2.5 py-1.5 bg-white text-[#27334a]"
+                    className="w-full border border-[#d8d8d1] rounded-none px-2.5 py-1.5 bg-white text-[#27334a]"
                   >
                     <option value="">All H-Index levels</option>
                     <option value="2">H-Index ≥ 2</option>
@@ -884,7 +884,7 @@ ${referencesXml}
                   <select
                     value={minPubsFilter || ''}
                     onChange={(e) => setMinPubsFilter(e.target.value ? Number(e.target.value) : null)}
-                    className="w-full border border-[#d8d8d1] rounded px-2.5 py-1.5 bg-white text-[#27334a]"
+                    className="w-full border border-[#d8d8d1] rounded-none px-2.5 py-1.5 bg-white text-[#27334a]"
                   >
                     <option value="">Any number of publications</option>
                     <option value="1">At least 1 publication</option>
@@ -903,13 +903,13 @@ ${referencesXml}
                   setMinPubsFilter(null);
                   setEditorSearch('');
                 }}
-                className="flex-1 px-3 py-2 border border-[#d8d8d1] text-center text-[11px] font-bold text-[#102342] hover:bg-gray-50 rounded cursor-pointer"
+                className="flex-1 px-3 py-2 border border-[#d8d8d1] text-center text-[11px] font-bold text-[#102342] hover:bg-gray-50 rounded-none cursor-pointer"
               >
                 Clear all
               </button>
               <button
                 onClick={() => toast.info('Search results updated!')}
-                className="flex-1 px-3 py-2 bg-[#eb5526] hover:bg-[#d7461c] text-center text-[11px] font-bold text-white rounded cursor-pointer"
+                className="flex-1 px-3 py-2 bg-[#eb5526] hover:bg-[#d7461c] text-center text-[11px] font-bold text-white rounded-none cursor-pointer"
               >
                 Update results
               </button>
@@ -919,7 +919,7 @@ ${referencesXml}
           {/* Editor Cards List */}
           <div className="lg:col-span-3 space-y-4">
             {recommendedEditors.length === 0 ? (
-              <div className="bg-white border border-[#e6e5e0] rounded-lg p-8 text-center text-[#667082]">
+              <div className="bg-white border border-[#e6e5e0] rounded-none p-8 text-center text-[#667082]">
                 No editors matching the active keyword filters were found. Try removing some filters or search keywords.
               </div>
             ) : (
@@ -936,7 +936,7 @@ ${referencesXml}
                     ];
 
                 return (
-                  <div key={e.id} className="bg-white rounded-lg border border-[#e6e5e0] p-5 grid grid-cols-1 md:grid-cols-3 gap-6 shadow-sm hover:shadow-md transition-shadow">
+                  <div key={e.id} className="bg-white rounded-none border border-[#e6e5e0] p-5 grid grid-cols-1 md:grid-cols-3 gap-6 shadow-sm hover:shadow-md transition-shadow">
                     
                     {/* Left & center columns: Profile & Pubs */}
                     <div className="md:col-span-2 space-y-4">
@@ -944,7 +944,7 @@ ${referencesXml}
                         <div className="flex items-center gap-2">
                           <h2 className="font-bold text-base text-[#102342]">{e.full_name}</h2>
                           {e.matchScore > 10 && (
-                            <span className="bg-green-100 text-green-800 text-[9px] font-bold px-1.5 py-0.5 rounded flex items-center gap-0.5">
+                            <span className="bg-green-100 text-green-800 text-[9px] font-bold px-1.5 py-0.5 rounded-none flex items-center gap-0.5">
                               <Star size={8} fill="currentColor" /> {e.matchScore >= 20 ? 'Strong Match' : 'Keyword Match'}
                             </span>
                           )}
@@ -959,7 +959,7 @@ ${referencesXml}
                           {(e.keywords && e.keywords.length > 0 ? e.keywords : ['scientific research', 'computation']).map((kw: string) => {
                             const isMatch = refineKeywords.some(tag => kw.toLowerCase().includes(tag.toLowerCase()));
                             return (
-                              <span key={kw} className={`text-[10px] px-2 py-0.5 rounded font-medium ${isMatch ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-gray-100 text-[#27334a]'}`}>
+                              <span key={kw} className={`text-[10px] px-2 py-0.5 rounded-none font-medium ${isMatch ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-gray-100 text-[#27334a]'}`}>
                                 {kw}
                               </span>
                             );
@@ -1029,7 +1029,7 @@ ${referencesXml}
                           type="button"
                           onClick={() => inviteEditor(e.id)}
                           disabled={isInvited || updating}
-                          className={`w-full py-2 text-center text-xs font-bold rounded-lg cursor-pointer transition-colors ${
+                          className={`w-full py-2 text-center text-xs font-bold rounded-none cursor-pointer transition-colors ${
                             isInvited
                               ? 'bg-gray-100 text-gray-400 border border-gray-200'
                               : 'bg-[#eb5526] hover:bg-[#d7461c] text-white shadow-sm'
@@ -1104,7 +1104,7 @@ ${referencesXml}
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
           {/* Left Sidebar Filters */}
-          <div className="lg:col-span-1 space-y-5 bg-white border border-[#e6e5e0] rounded-lg p-5">
+          <div className="lg:col-span-1 space-y-5 bg-white border border-[#e6e5e0] rounded-none p-5">
             <div>
               <label className="block text-[10px] font-bold uppercase tracking-wider text-[#102342] mb-1.5">Refine results by keyword</label>
               <div className="relative">
@@ -1122,14 +1122,14 @@ ${referencesXml}
                       setKeywordInput('');
                     }
                   }}
-                  className="w-full border border-[#d8d8d1] rounded-lg pl-3 pr-8 py-2 text-xs outline-none focus:border-[#eb5526] bg-white text-[#27334a]"
+                  className="w-full border border-[#d8d8d1] rounded-none pl-3 pr-8 py-2 text-xs outline-none focus:border-[#eb5526] bg-white text-[#27334a]"
                 />
                 <Search size={14} className="absolute right-2.5 top-2.5 text-[#667082]" />
               </div>
               {refineKeywords.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mt-2.5">
                   {refineKeywords.map((tag) => (
-                    <span key={tag} className="inline-flex items-center gap-1 bg-[#f1f0ec] text-[#102342] text-[10px] font-medium px-2 py-0.5 rounded">
+                    <span key={tag} className="inline-flex items-center gap-1 bg-[#f1f0ec] text-[#102342] text-[10px] font-medium px-2 py-0.5 rounded-none">
                       {tag}
                       <button onClick={() => setRefineKeywords(refineKeywords.filter(k => k !== tag))} className="text-[#667082] hover:text-red-500">
                         <X size={10} />
@@ -1149,7 +1149,7 @@ ${referencesXml}
                   <select
                     value={hIndexFilter || ''}
                     onChange={(e) => setHIndexFilter(e.target.value ? Number(e.target.value) : null)}
-                    className="w-full border border-[#d8d8d1] rounded px-2.5 py-1.5 bg-white text-[#27334a]"
+                    className="w-full border border-[#d8d8d1] rounded-none px-2.5 py-1.5 bg-white text-[#27334a]"
                   >
                     <option value="">All H-Index levels</option>
                     <option value="2">H-Index ≥ 2</option>
@@ -1163,7 +1163,7 @@ ${referencesXml}
                   <select
                     value={minPubsFilter || ''}
                     onChange={(e) => setMinPubsFilter(e.target.value ? Number(e.target.value) : null)}
-                    className="w-full border border-[#d8d8d1] rounded px-2.5 py-1.5 bg-white text-[#27334a]"
+                    className="w-full border border-[#d8d8d1] rounded-none px-2.5 py-1.5 bg-white text-[#27334a]"
                   >
                     <option value="">Any number of publications</option>
                     <option value="1">At least 1 publication</option>
@@ -1182,13 +1182,13 @@ ${referencesXml}
                   setMinPubsFilter(null);
                   setReviewerSearch('');
                 }}
-                className="flex-1 px-3 py-2 border border-[#d8d8d1] text-center text-[11px] font-bold text-[#102342] hover:bg-gray-50 rounded cursor-pointer"
+                className="flex-1 px-3 py-2 border border-[#d8d8d1] text-center text-[11px] font-bold text-[#102342] hover:bg-gray-50 rounded-none cursor-pointer"
               >
                 Clear all
               </button>
               <button
                 onClick={() => toast.info('Search results updated!')}
-                className="flex-1 px-3 py-2 bg-[#eb5526] hover:bg-[#d7461c] text-center text-[11px] font-bold text-white rounded cursor-pointer"
+                className="flex-1 px-3 py-2 bg-[#eb5526] hover:bg-[#d7461c] text-center text-[11px] font-bold text-white rounded-none cursor-pointer"
               >
                 Update results
               </button>
@@ -1198,7 +1198,7 @@ ${referencesXml}
           {/* Reviewer Cards List */}
           <div className="lg:col-span-3 space-y-4">
             {recommendedReviewers.length === 0 ? (
-              <div className="bg-white border border-[#e6e5e0] rounded-lg p-8 text-center text-[#667082]">
+              <div className="bg-white border border-[#e6e5e0] rounded-none p-8 text-center text-[#667082]">
                 No reviewers matching the active keyword filters were found. Try removing some filters or search keywords.
               </div>
             ) : (
@@ -1216,7 +1216,7 @@ ${referencesXml}
                     ];
 
                 return (
-                  <div key={r.id} className="bg-white rounded-lg border border-[#e6e5e0] p-5 grid grid-cols-1 md:grid-cols-3 gap-6 shadow-sm hover:shadow-md transition-shadow">
+                  <div key={r.id} className="bg-white rounded-none border border-[#e6e5e0] p-5 grid grid-cols-1 md:grid-cols-3 gap-6 shadow-sm hover:shadow-md transition-shadow">
                     
                     {/* Left & center columns: Profile & Pubs */}
                     <div className="md:col-span-2 space-y-4">
@@ -1224,7 +1224,7 @@ ${referencesXml}
                         <div className="flex items-center gap-2">
                           <h2 className="font-bold text-base text-[#102342]">{r.full_name}</h2>
                           {r.matchScore > 10 && (
-                            <span className="bg-green-100 text-green-800 text-[9px] font-bold px-1.5 py-0.5 rounded flex items-center gap-0.5">
+                            <span className="bg-green-100 text-green-800 text-[9px] font-bold px-1.5 py-0.5 rounded-none flex items-center gap-0.5">
                               <Star size={8} fill="currentColor" /> {r.matchScore >= 20 ? 'Strong Match' : 'Domain Match'}
                             </span>
                           )}
@@ -1239,7 +1239,7 @@ ${referencesXml}
                           {(r.keywords && r.keywords.length > 0 ? r.keywords : ['scientific research', 'computation']).map((kw: string) => {
                             const isMatch = refineKeywords.some(tag => kw.toLowerCase().includes(tag.toLowerCase()));
                             return (
-                              <span key={kw} className={`text-[10px] px-2 py-0.5 rounded font-medium ${isMatch ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-gray-100 text-[#27334a]'}`}>
+                              <span key={kw} className={`text-[10px] px-2 py-0.5 rounded-none font-medium ${isMatch ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-gray-100 text-[#27334a]'}`}>
                                 {kw}
                               </span>
                             );
@@ -1318,7 +1318,7 @@ ${referencesXml}
                               setShortlist([...shortlist, r.id]);
                             }
                           }}
-                          className={`w-full py-2 text-center text-xs font-bold rounded-lg cursor-pointer transition-colors ${
+                          className={`w-full py-2 text-center text-xs font-bold rounded-none cursor-pointer transition-colors ${
                             isShortlisted
                               ? 'bg-gray-100 hover:bg-gray-200 text-[#102342]'
                               : 'bg-[#eb5526] hover:bg-[#d7461c] text-white shadow-sm'
@@ -1340,7 +1340,7 @@ ${referencesXml}
         {shortlist.length > 0 && (
           <div className="fixed bottom-0 left-0 right-0 bg-[#102342] border-t border-gray-700 text-white py-4 px-8 flex items-center justify-between shadow-2xl z-50 animate-in slide-in-from-bottom duration-300">
             <div className="flex items-center gap-3">
-              <span className="bg-[#eb5526] text-white text-[10px] font-bold px-2 py-0.5 rounded animate-pulse">
+              <span className="bg-[#eb5526] text-white text-[10px] font-bold px-2 py-0.5 rounded-none animate-pulse">
                 Shortlisted
               </span>
               <p className="text-xs text-gray-200">
@@ -1350,14 +1350,14 @@ ${referencesXml}
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setShowShortlistModal(true)}
-                className="px-4 py-2 border border-gray-400 hover:border-white text-xs font-bold rounded-lg cursor-pointer transition-colors"
+                className="px-4 py-2 border border-gray-400 hover:border-white text-xs font-bold rounded-none cursor-pointer transition-colors"
               >
                 View Shortlist
               </button>
               <button
                 onClick={inviteShortlisted}
                 disabled={updating}
-                className="px-5 py-2 bg-[#eb5526] hover:bg-[#d7461c] text-xs font-bold rounded-lg cursor-pointer transition-colors shadow-md disabled:opacity-50"
+                className="px-5 py-2 bg-[#eb5526] hover:bg-[#d7461c] text-xs font-bold rounded-none cursor-pointer transition-colors shadow-md disabled:opacity-50"
               >
                 Send Bulk Invitations
               </button>
@@ -1368,7 +1368,7 @@ ${referencesXml}
         {/* Shortlist Detail Modal Overlay */}
         {showShortlistModal && (
           <div className="fixed inset-0 bg-[#102342]/70 backdrop-blur-sm flex items-center justify-center z-[100] p-4">
-            <div className="bg-white rounded-lg border border-[#e6e5e0] max-w-lg w-full overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+            <div className="bg-white rounded-none border border-[#e6e5e0] max-w-lg w-full overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-200">
               <div className="p-5 bg-gray-50 border-b border-[#e6e5e0] flex items-center justify-between">
                 <h3 className="font-bold text-[#102342] text-sm">Reviewer Shortlist ({shortlist.length})</h3>
                 <button onClick={() => setShowShortlistModal(false)} className="text-[#667082] hover:text-[#102342]">
@@ -1397,14 +1397,14 @@ ${referencesXml}
               <div className="p-4 bg-gray-50 border-t border-[#e6e5e0] flex justify-end gap-3">
                 <button
                   onClick={() => setShowShortlistModal(false)}
-                  className="px-4 py-2 border border-[#d8d8d1] text-xs font-bold text-[#102342] rounded hover:bg-gray-100 cursor-pointer"
+                  className="px-4 py-2 border border-[#d8d8d1] text-xs font-bold text-[#102342] rounded-none hover:bg-gray-100 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={inviteShortlisted}
                   disabled={updating}
-                  className="px-5 py-2 bg-[#eb5526] hover:bg-[#d7461c] text-xs font-bold text-white rounded cursor-pointer transition-colors shadow-sm disabled:opacity-50"
+                  className="px-5 py-2 bg-[#eb5526] hover:bg-[#d7461c] text-xs font-bold text-white rounded-none cursor-pointer transition-colors shadow-sm disabled:opacity-50"
                 >
                   Send Invitations ({shortlist.length})
                 </button>

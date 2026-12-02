@@ -211,12 +211,12 @@ export default function EditorWorkspacePage() {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Search manuscripts by tracking code (e.g. 2026-CSE-...), title, author, or discipline..."
-          className="w-full pl-10 pr-16 py-2.5 bg-white border border-[#d8d8d1] rounded-lg text-sm text-[#27334a] placeholder-[#7e8da4] focus:outline-none focus:border-[#eb5526] shadow-sm"
+          className="w-full pl-10 pr-16 py-2.5 bg-white border border-[#d8d8d1] rounded-none text-sm text-[#27334a] placeholder-[#7e8da4] focus:outline-none focus:border-[#eb5526] shadow-sm"
         />
         {searchTerm && (
           <button
             onClick={() => setSearchTerm('')}
-            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#7e8da4] hover:text-[#102342] bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded"
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#7e8da4] hover:text-[#102342] bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded-none"
           >
             Clear
           </button>
@@ -225,7 +225,7 @@ export default function EditorWorkspacePage() {
 
       {/* Pending Editorial Invitations */}
       {pendingInvitations.length > 0 && (
-        <div className="bg-amber-50/20 border border-amber-200 rounded-lg p-5 space-y-3">
+        <div className="bg-amber-50/20 border border-amber-200 rounded-none p-5 space-y-3">
           <h2 className="font-semibold text-[#102342] text-sm flex items-center gap-2">
             ✉ Pending Editorial Invitations ({pendingInvitations.length})
           </h2>
@@ -235,12 +235,12 @@ export default function EditorWorkspacePage() {
               const ms = inv.manuscripts;
               if (!ms) return null;
               return (
-                <div key={inv.id} className="bg-white rounded-lg border border-[#e6e5e0] p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div key={inv.id} className="bg-white rounded-none border border-[#e6e5e0] p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                   <div>
                     <h3 className="font-bold text-xs text-[#102342] flex items-center gap-2">
                       {ms.title}
                       {ms.fast_track && (
-                        <span className="bg-[#eb5526] text-white text-[8px] font-bold px-1.5 py-0.5 rounded uppercase">
+                        <span className="bg-[#eb5526] text-white text-[8px] font-bold px-1.5 py-0.5 rounded-none uppercase">
                           Fast-Track
                         </span>
                       )}
@@ -252,13 +252,13 @@ export default function EditorWorkspacePage() {
                   <div className="flex gap-2 shrink-0">
                     <button
                       onClick={() => handleAcceptInvitation(inv.id, ms.id)}
-                      className="px-3.5 py-1.5 bg-[#eb5526] hover:bg-[#d7461c] text-white text-xs font-bold rounded-lg cursor-pointer"
+                      className="px-3.5 py-1.5 bg-[#eb5526] hover:bg-[#d7461c] text-white text-xs font-bold rounded-none cursor-pointer"
                     >
                       Accept Assignment
                     </button>
                     <button
                       onClick={() => handleDeclineInvitation(inv.id)}
-                      className="px-3.5 py-1.5 border border-[#d8d8d1] text-[#27334a] hover:bg-gray-50 text-xs font-bold rounded-lg cursor-pointer"
+                      className="px-3.5 py-1.5 border border-[#d8d8d1] text-[#27334a] hover:bg-gray-50 text-xs font-bold rounded-none cursor-pointer"
                     >
                       Decline
                     </button>
@@ -272,7 +272,7 @@ export default function EditorWorkspacePage() {
 
       <div className="flex gap-2 flex-wrap">
         {['all', 'submitted', 'technical_screening', 'desk_review', 'under_review', 'revision_requested', 'accepted', 'rejected', 'published'].map((s) => (
-          <button key={s} onClick={() => setFilter(s)} className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors capitalize ${filter === s ? 'bg-[#eb5526] text-white' : 'bg-white border border-[#e6e5e0] text-[#667082] hover:bg-[#f1f0ec]'}`}>
+          <button key={s} onClick={() => setFilter(s)} className={`px-3 py-1.5 text-xs font-semibold rounded-none transition-colors capitalize ${filter === s ? 'bg-[#eb5526] text-white' : 'bg-white border border-[#e6e5e0] text-[#667082] hover:bg-[#f1f0ec]'}`}>
             {s === 'all' ? 'All' : s.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}
           </button>
         ))}
@@ -281,13 +281,13 @@ export default function EditorWorkspacePage() {
       {loading ? (
         <p className="text-[#667082]">Loading...</p>
       ) : searchFiltered.length === 0 ? (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-12 text-center">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-12 text-center">
           <BookOpen size={40} className="mx-auto text-[#d8d8d1] mb-4" />
           <p className="text-[#667082] text-lg">No manuscripts found {searchTerm ? `matching "${searchTerm}"` : ''}</p>
           {searchTerm && (
             <button
               onClick={() => setSearchTerm('')}
-              className="mt-3 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-xs font-bold rounded text-[#102342]"
+              className="mt-3 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-xs font-bold rounded-none text-[#102342]"
             >
               Clear Filter
             </button>
@@ -296,11 +296,11 @@ export default function EditorWorkspacePage() {
       ) : (
         <div className="space-y-3">
           {searchFiltered.map((m) => (
-            <Link key={m.id} to={`/dashboard/editor/${m.id}`} className="block bg-white rounded-lg border border-[#e6e5e0] p-5 hover:shadow-md transition-shadow">
+            <Link key={m.id} to={`/dashboard/editor/${m.id}`} className="block bg-white rounded-none border border-[#e6e5e0] p-5 hover:shadow-md transition-shadow">
               <div className="flex items-center justify-between">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                    <span className="font-mono text-xs bg-orange-50 text-[#eb5526] px-2.5 py-0.5 rounded font-bold border border-orange-200">
+                    <span className="font-mono text-xs bg-orange-50 text-[#eb5526] px-2.5 py-0.5 rounded-none font-bold border border-orange-200">
                       {getManuscriptDisplayCode(m)}
                     </span>
                     {m.subject_name && (
@@ -309,7 +309,7 @@ export default function EditorWorkspacePage() {
                       </span>
                     )}
                     {m.fast_track && (
-                      <span className="shrink-0 bg-[#eb5526] text-white text-[9px] font-bold px-1.5 py-0.5 rounded tracking-wide uppercase">
+                      <span className="shrink-0 bg-[#eb5526] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-none tracking-wide uppercase">
                         Fast-Track
                       </span>
                     )}

@@ -97,10 +97,10 @@ export default function ManageIssuesPage() {
           <p className="text-[#667082] text-sm mt-1">Create volumes, define issues, and manage release states</p>
         </div>
         <div className="flex gap-2.5">
-          <button onClick={() => setShowVolumeForm(!showVolumeForm)} className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#d8d8d1] text-[#102342] text-xs font-bold rounded-lg hover:bg-[#f1f0ec] bg-white">
+          <button onClick={() => setShowVolumeForm(!showVolumeForm)} className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#d8d8d1] text-[#102342] text-xs font-bold rounded-none hover:bg-[#f1f0ec] bg-white">
             <Archive size={15} /> New Volume
           </button>
-          <button onClick={() => { if (volumes.length > 0 && !selectedVolId) setSelectedVolId(volumes[0].id); setShowIssueForm(!showIssueForm); }} className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#eb5526] text-white text-xs font-bold rounded-lg hover:bg-[#d7461c]">
+          <button onClick={() => { if (volumes.length > 0 && !selectedVolId) setSelectedVolId(volumes[0].id); setShowIssueForm(!showIssueForm); }} className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#eb5526] text-white text-xs font-bold rounded-none hover:bg-[#d7461c]">
             <Plus size={16} /> New Issue
           </button>
         </div>
@@ -108,38 +108,38 @@ export default function ManageIssuesPage() {
 
       {/* Forms */}
       {showVolumeForm && (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-5 space-y-3">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-5 space-y-3">
           <h2 className="text-sm font-bold text-[#102342]">Create New Volume</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <input type="number" placeholder="Volume Number *" value={volNum} onChange={(e) => setVolNum(e.target.value)} className="border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
-            <input type="number" placeholder="Year *" value={volYear} onChange={(e) => setVolYear(e.target.value)} className="border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
-            <input type="text" placeholder="Title/Topic (optional)" value={volTitle} onChange={(e) => setVolTitle(e.target.value)} className="border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
+            <input type="number" placeholder="Volume Number *" value={volNum} onChange={(e) => setVolNum(e.target.value)} className="border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
+            <input type="number" placeholder="Year *" value={volYear} onChange={(e) => setVolYear(e.target.value)} className="border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
+            <input type="text" placeholder="Title/Topic (optional)" value={volTitle} onChange={(e) => setVolTitle(e.target.value)} className="border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
           </div>
-          <button onClick={addVolume} className="px-4 py-2 bg-[#102342] text-white text-xs font-bold rounded-lg hover:bg-[#1d3556]">Save Volume</button>
+          <button onClick={addVolume} className="px-4 py-2 bg-[#102342] text-white text-xs font-bold rounded-none hover:bg-[#1d3556]">Save Volume</button>
         </div>
       )}
 
       {showIssueForm && (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-5 space-y-3">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-5 space-y-3">
           <h2 className="text-sm font-bold text-[#102342]">Create New Issue</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <select value={selectedVolId} onChange={(e) => setSelectedVolId(e.target.value)} className="border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526] bg-white">
+            <select value={selectedVolId} onChange={(e) => setSelectedVolId(e.target.value)} className="border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526] bg-white">
               <option value="">Choose Volume *</option>
               {volumes.map((v) => <option key={v.id} value={v.id}>Volume {v.number} ({v.year})</option>)}
             </select>
-            <input type="number" placeholder="Issue Number *" value={issNum} onChange={(e) => setIssNum(e.target.value)} className="border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
-            <input type="text" placeholder="Issue Title (e.g. Frontiers in ML)" value={issTitle} onChange={(e) => setIssTitle(e.target.value)} className="border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
-            <input type="text" placeholder="Cover Image URL" value={issCover} onChange={(e) => setIssCover(e.target.value)} className="border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
-            <input type="date" placeholder="Pub Date" value={issPubDate} onChange={(e) => setIssPubDate(e.target.value)} className="border border-[#d8d8d1] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
+            <input type="number" placeholder="Issue Number *" value={issNum} onChange={(e) => setIssNum(e.target.value)} className="border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
+            <input type="text" placeholder="Issue Title (e.g. Frontiers in ML)" value={issTitle} onChange={(e) => setIssTitle(e.target.value)} className="border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
+            <input type="text" placeholder="Cover Image URL" value={issCover} onChange={(e) => setIssCover(e.target.value)} className="border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
+            <input type="date" placeholder="Pub Date" value={issPubDate} onChange={(e) => setIssPubDate(e.target.value)} className="border border-[#d8d8d1] rounded-none px-3 py-2 text-sm outline-none focus:border-[#eb5526]" />
           </div>
-          <button onClick={addIssue} className="px-4 py-2 bg-[#eb5526] text-white text-xs font-bold rounded-lg hover:bg-[#d7461c]">Save Issue</button>
+          <button onClick={addIssue} className="px-4 py-2 bg-[#eb5526] text-white text-xs font-bold rounded-none hover:bg-[#d7461c]">Save Issue</button>
         </div>
       )}
 
       {loading ? (
         <p className="text-[#667082]">Loading archives...</p>
       ) : volumes.length === 0 ? (
-        <div className="bg-white rounded-lg border border-[#e6e5e0] p-12 text-center">
+        <div className="bg-white rounded-none border border-[#e6e5e0] p-12 text-center">
           <BookOpen size={40} className="mx-auto text-[#d8d8d1] mb-4" />
           <p className="text-[#667082] text-lg">No volumes created yet</p>
           <p className="text-[#667082] text-sm mt-1">Create a volume first before publishing issues.</p>
@@ -149,7 +149,7 @@ export default function ManageIssuesPage() {
           {volumes.map((vol) => {
             const volIssues = issues.filter((i) => i.volume_id === vol.id);
             return (
-              <div key={vol.id} className="bg-white rounded-lg border border-[#e6e5e0] p-6 space-y-4">
+              <div key={vol.id} className="bg-white rounded-none border border-[#e6e5e0] p-6 space-y-4">
                 <div className="flex items-center justify-between border-b border-[#f1f0ec] pb-3">
                   <div>
                     <h2 className="font-['Playfair_Display'] text-xl font-semibold text-[#102342]">
@@ -164,7 +164,7 @@ export default function ManageIssuesPage() {
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                     {volIssues.map((iss) => (
-                      <div key={iss.id} className="border border-[#e6e5e0] p-4 rounded-lg flex flex-col justify-between bg-[#fbfaf8]">
+                      <div key={iss.id} className="border border-[#e6e5e0] p-4 rounded-none flex flex-col justify-between bg-[#fbfaf8]">
                         <div className="flex justify-between items-start gap-2">
                           <div>
                             <span className="text-[10px] font-bold text-[#eb5526] uppercase">Issue {iss.number}</span>
@@ -174,7 +174,7 @@ export default function ManageIssuesPage() {
                           <button onClick={() => deleteIssue(iss.id)} className="text-red-400 hover:text-red-600"><Trash2 size={14} /></button>
                         </div>
                         <div className="flex items-center justify-between border-t border-[#e6e5e0] mt-4 pt-3">
-                          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${iss.is_published ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700'}`}>
+                          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-none ${iss.is_published ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700'}`}>
                             {iss.is_published ? 'Published' : 'Draft'}
                           </span>
                           <button onClick={() => togglePublishIssue(iss)} className="text-xs text-[#eb5526] font-bold hover:underline">

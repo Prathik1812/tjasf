@@ -69,9 +69,9 @@ export default function ManageHomepagePage() {
       {loading ? (
         <p className="text-[#667082]">Loading content configuration...</p>
       ) : (
-        <form onSubmit={handleSave} className="bg-white rounded-lg border border-[#e6e5e0] p-6 space-y-6 max-w-[800px]">
+        <form onSubmit={handleSave} className="bg-white rounded-none border border-[#e6e5e0] p-6 space-y-6 max-w-[800px]">
           {message && (
-            <div className={`p-3 rounded-lg text-sm ${message.startsWith('Error') ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`}>
+            <div className={`p-3 rounded-none text-sm ${message.startsWith('Error') ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`}>
               {message}
             </div>
           )}
@@ -85,14 +85,14 @@ export default function ManageHomepagePage() {
                     rows={4}
                     value={content[k.key] || ''}
                     onChange={(e) => handleChange(k.key, e.target.value)}
-                    className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2 text-sm outline-none focus:border-[#eb5526] resize-none"
+                    className="w-full border border-[#d8d8d1] rounded-none px-4 py-2 text-sm outline-none focus:border-[#eb5526] resize-none"
                   />
                 ) : (
                   <input
                     type="text"
                     value={content[k.key] || ''}
                     onChange={(e) => handleChange(k.key, e.target.value)}
-                    className="w-full border border-[#d8d8d1] rounded-lg px-4 py-2.5 text-sm outline-none focus:border-[#eb5526]"
+                    className="w-full border border-[#d8d8d1] rounded-none px-4 py-2.5 text-sm outline-none focus:border-[#eb5526]"
                   />
                 )}
               </div>
@@ -102,7 +102,7 @@ export default function ManageHomepagePage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2.5 bg-[#eb5526] text-white text-xs font-bold rounded-lg hover:bg-[#d7461c] disabled:opacity-50"
+            className="px-6 py-2.5 bg-[#eb5526] text-white text-xs font-bold rounded-none hover:bg-[#d7461c] disabled:opacity-50"
           >
             {saving ? 'Saving...' : 'Save Changes'}
           </button>
