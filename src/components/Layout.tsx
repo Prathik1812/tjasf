@@ -29,7 +29,7 @@ export default function Layout() {
     <div className="min-h-screen flex flex-col bg-[#fbfaf8] overflow-x-clip">
       <div className="bg-[#08172f] text-[#dbe1eb] text-[11px] tracking-wide">
         <div className="max-w-[1160px] mx-auto px-6 lg:px-8 flex items-center justify-between h-9 gap-4">
-          <span className="truncate">Advancing knowledge across scientific frontiers</span>
+          <span className="truncate">The Journal of Advanced Scientific Frontiers</span>
           <div className="flex items-center gap-4 sm:gap-6 shrink-0">
             <Link to="/search" className="hover:text-white transition-colors inline-flex items-center gap-1">
               <Search size={12} /> Search
